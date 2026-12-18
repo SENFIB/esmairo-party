@@ -1,3 +1,4 @@
 export const APP_NAME='SENParty';
+export const APP_VERSION='2.0.1';
 export const DEFAULT_WORKER_URL='';
-export const API_BASE=(document.querySelector('meta[name="api-base"]')?.content||localStorage.getItem('sen-license-api')||DEFAULT_WORKER_URL).replace(/\/$/,'');
+export function getApiBase(){return (document.querySelector('meta[name="esmairo-api-base"]')?.content||DEFAULT_WORKER_URL).trim().replace(/\/$/,'')}
