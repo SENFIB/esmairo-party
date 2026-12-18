@@ -6,7 +6,12 @@ const http = require('http');
 const crypto = require('crypto');
 const { spawn, execFile } = require('child_process');
 const { startLocal } = require('./localserver');
-const SITE_URL = 'https://senparty.efmfib-1373.workers.dev';
+/* آدرس سایت از site.config.json (توسط ساخت خودکار کنار برنامه کپی می‌شود) */
+let SITE_URL = 'https://senparty.efmfib-1373.workers.dev';
+try {
+  const siteCfg = require('./site.config.json');
+  if (siteCfg && /^https:\/\/\S+$/i.test(String(siteCfg.site || ''))) SITE_URL = String(siteCfg.site).replace(/\/+$/, '');
+} catch (e) { /* آدرس پیش‌فرض بالا */ }
 const APP = 'ESMAIRO Party';
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.commandLine.appendSwitch('disable-features', 'WebRtcHideLocalIpsWithMdns');

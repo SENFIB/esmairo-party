@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ESMAIRO Party Admin</title>
+<style>
+  html,body{height:100%}
+  body{margin:0;display:grid;place-items:center;color:#eaf4ff;font:15px/1.9 Tahoma,sans-serif;
+    background:radial-gradient(700px 420px at 80% -10%,#1b5cff33,transparent 60%),
+      radial-gradient(600px 400px at -10% 110%,#35c5ff26,transparent 60%),#04122b}
+  .c{text-align:center;padding:26px;max-width:420px}
+  img{width:88px;height:88px;border-radius:22px;box-shadow:0 14px 40px #0008}
+  h1{font-size:18px;margin:16px 0 6px}
+  p{color:#a9c6e4;font-size:13.5px;margin:0 0 18px}
+  a{display:inline-block;text-decoration:none;font-weight:700;color:#eaf9ff;padding:12px 24px;border-radius:14px;
+    background:linear-gradient(135deg,#7ad9ff,#2f7bff 55%,#1a49c4);box-shadow:0 10px 26px #1d5bff4d}
+  small{display:block;margin-top:16px;color:#7fa4c8;font-size:11.5px;direction:ltr;word-break:break-all}
+</style>
+</head>
+<body>
+  <div class="c">
+    <img src="icon.png" alt="">
+    <h1>اتصال برقرار نشد</h1>
+    <p>اینترنت را بررسی کن و دوباره تلاش کن.</p>
+    <a id="retry" href="#">تلاش دوباره</a>
+    <small id="addr"></small>
+  </div>
+<script>
+  var site = 'https://senparty.efmfib-1373.workers.dev/admin';
+  var a = document.getElementById('retry');
+  a.href = site + '?t=' + Date.now();
+  document.getElementById('addr').textContent = site;
+</script>
+</body>
+</html>

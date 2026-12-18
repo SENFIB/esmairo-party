@@ -1,0 +1,77 @@
+name: Build ESMAIRO Party (Web)
+
+on:
+  push:
+    branches: [main, 'arena/**']
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Website bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build icons and website package
+        run: |
+          npm install --no-audit --no-fund
+          node tools/patch-mobile-config.js
+          node tools/gen-icons.js web main
+          node tools/gen-icons.js web admin
+          rm -rf web/ESMAIRO-Party
+          mkdir -p web/ESMAIRO-Party
+          cp -r public/. web/ESMAIRO-Party/
+          cat > web/ESMAIRO-Party/README.txt <<'EOF'
+          ESMAIRO Party — نسخهٔ وب (SENParty)
+          -----------------------------------
+          همهٔ فایل‌های این پوشه، خودِ سایت هستند.
+          می‌توانی همین پوشه را روی هر هاست یا روی Cloudflare Pages / Workers بگذاری.
+          آدرس پنل مدیریت: /admin
+          آدرس اصلی سایت: https://senparty.efmfib-1373.workers.dev
+          EOF
+          cd web
+          zip -qr ../ESMAIRO-Party-Web.zip ESMAIRO-Party
+          cd ..
+          ls -lh ESMAIRO-Party-Web.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ESMAIRO-Party-Web
+          path: ESMAIRO-Party-Web.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  deploy:
+    name: Deploy to Cloudflare (optional)
+    needs: web
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Deploy with wrangler
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN is not set — deployment skipped, the web artifact is still available."
+            exit 0
+          fi
+          npm install --no-audit --no-fund
+          npx wrangler deploy

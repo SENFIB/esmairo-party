@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0f">
+<meta name="theme-color" content="#04173A">
 <title>SENParty · مدیریت</title>
 <link rel="manifest" href="/admin-app.json">
 <link rel="icon" href="/admin-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/admin-favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/admin-apple-touch-icon.png">
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -79,10 +81,31 @@ h3{font-size:16px;margin-bottom:6px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 64 64"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc7a"/><stop offset="1" stop-color="#b8902a"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#gg)"/><path d="M22 17l23 15-23 15z" fill="#14110a"/><path d="M52 25q3 7 0 14" stroke="#14110a" stroke-width="3" fill="none" stroke-linecap="round"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lgBg" x1=".08" y1="0" x2=".92" y2="1"><stop offset="0" stop-color="#0B4189"/><stop offset=".4" stop-color="#06254F"/><stop offset=".75" stop-color="#04173A"/><stop offset="1" stop-color="#01091B"/></linearGradient>
+<radialGradient id="lgHalo" cx=".44" cy=".26" r=".68"><stop offset="0" stop-color="#63CCFF" stop-opacity=".42"/><stop offset=".55" stop-color="#2F7BFF" stop-opacity=".12"/><stop offset="1" stop-color="#2F7BFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="lgBub" gradientUnits="userSpaceOnUse" x1="120" y1="110" x2="420" y2="380"><stop offset="0" stop-color="#7FDFFF"/><stop offset=".26" stop-color="#43A8FF"/><stop offset=".66" stop-color="#2569F4"/><stop offset="1" stop-color="#123CA8"/></linearGradient>
+<linearGradient id="lgGloss" gradientUnits="userSpaceOnUse" x1="256" y1="112" x2="256" y2="250"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".46"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="lgPlay" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".72" stop-color="#F4FCFF"/><stop offset="1" stop-color="#CDECFF"/></linearGradient>
+<linearGradient id="lgBadge" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#F2FDFF"/><stop offset=".45" stop-color="#A8E9FF"/><stop offset="1" stop-color="#4F9EFF"/></linearGradient>
+<clipPath id="lgClip"><circle cx="396" cy="396" r="72"/></clipPath>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#lgBg)"/>
+<rect width="512" height="512" rx="116" fill="url(#lgHalo)"/>
+<path d="M168 336 L146 424 C142 440 154 449 168 440 L252 352 Z" fill="url(#lgBub)"/>
+<rect x="84" y="112" width="344" height="244" rx="70" fill="url(#lgBub)"/>
+<path d="M84 182 A70 70 0 0 1 154 112 H358 A70 70 0 0 1 428 182 V214 C332 178 180 178 84 216 Z" fill="url(#lgGloss)"/>
+<path d="M84 182 A70 70 0 0 1 154 112 H358 A70 70 0 0 1 428 182" fill="none" stroke="#E2FAFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+<path d="M212 168 L212 304 L334 236 Z" fill="url(#lgPlay)" stroke="url(#lgPlay)" stroke-width="22" stroke-linejoin="round"/>
+<path d="M228 194 L228 278 L310 236 Z" fill="#2F86FF" opacity=".18"/>
+<circle cx="396" cy="396" r="80" fill="#071B3D" stroke="#071B3D" stroke-width="14"/>
+<circle cx="396" cy="396" r="72" fill="url(#lgBadge)"/>
+<g clip-path="url(#lgClip)" fill="#08224C"><circle cx="396" cy="373" r="26"/><path d="M338 474 C338 418 360 396 396 396 C432 396 454 418 454 474 Z"/></g>
+</symbol></svg>
 <div class="wrap">
 <div id="vLogin" class="login glass">
-  <svg><use href="#lg"/></svg>
+  <svg style="width:58px;height:58px"><use href="#lg"/></svg>
   <h1 class="bn">SENParty</h1>
   <p class="muted">پنل مدیریت</p>
   <input id="keyIn" type="password" placeholder="کلید مدیریت (ADMIN_KEY)" autocomplete="off" dir="ltr">

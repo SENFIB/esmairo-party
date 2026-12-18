@@ -1,0 +1,14 @@
+# dependencies & build output
+node_modules/
+.wrangler/
+app-windows/site/
+app-windows/out/
+app-windows-admin/out/
+app-android/android/
+app-android/www/nodejs/
+app-android-admin/android/
+dist/
+web/
+*.log
+.DS_Store
+Thumbs.db

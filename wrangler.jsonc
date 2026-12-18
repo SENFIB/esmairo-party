@@ -1,5 +1,6 @@
 {
   "name": "senparty",
+  "account_id": "f6644c1045c409103a7ff370048706a5",
   "main": "src/server.js",
   "compatibility_date": "2025-01-01",
   "assets": {

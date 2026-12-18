@@ -1,94 +1,27 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl" data-theme="dark">
+<!doctype html>
+<html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SENParty Admin</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
-<link rel="stylesheet" href="/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENParty · مدیریت</title>
+<meta http-equiv="refresh" content="0; url=/admin">
+<link rel="canonical" href="/admin">
+<link rel="icon" href="/admin-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/admin-apple-touch-icon.png">
 <style>
-.wrap{max-width:900px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:16px}
-.wrap .glass{padding:18px;display:flex;flex-direction:column;gap:10px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:8px;border-bottom:1px solid var(--glass-b);text-align:right}
-textarea{width:100%;min-height:120px;direction:ltr;font-family:monospace;padding:10px;border-radius:14px;
-  border:1px solid var(--glass-b);background:var(--input);color:var(--text)}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#04122b;color:#eaf4ff;
+    font:15px/1.9 Tahoma,sans-serif;text-align:center}
+  img{width:86px;height:86px;border-radius:22px;box-shadow:0 14px 40px #0008}
+  p{color:#a9c6e4;font-size:13px;margin:12px 0}
+  a{color:#8fe0ff}
 </style>
 </head>
 <body>
-<div class="bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-<div class="wrap">
-  <h1 class="logo">SENParty Admin</h1>
-
-  <div class="glass">
-    <input id="key" type="password" placeholder="کلید ادمین (ADMIN_KEY)">
-    <button id="loadBtn" class="gold">ورود و بارگذاری</button>
-    <div id="err" class="err"></div>
+  <div>
+    <img src="/admin-icon.svg" alt="">
+    <p>در حال رفتن به پنل مدیریت…</p>
+    <p><a href="/admin">ورود به پنل ادمین</a></p>
   </div>
-
-  <div class="glass">
-    <b>ساخت کد فعال‌سازی</b>
-    <div class="row">
-      <input id="count" type="number" value="1" min="1" max="100" placeholder="تعداد">
-      <input id="days" type="number" value="30" min="1" max="365" placeholder="روز">
-      <button id="genBtn" class="gold">بساز</button>
-    </div>
-    <textarea id="out" readonly placeholder="کدهای ساخته‌شده اینجا می‌آید"></textarea>
-  </div>
-
-  <div class="glass">
-    <b>کاربران</b>
-    <div style="overflow-x:auto"><table id="usersTbl"></table></div>
-  </div>
-
-  <div class="glass">
-    <b>کدهای استفاده‌نشده</b>
-    <textarea id="unused" readonly></textarea>
-  </div>
-</div>
-
-<script>
-const $ = (id) => document.getElementById(id);
-$('key').value = sessionStorage.getItem('adm') || '';
-
-async function adm(path, body) {
-  const r = await fetch('/api/admin/' + path, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-admin-key': $('key').value },
-    body: JSON.stringify(body || {})
-  });
-  const d = await r.json();
-  if (d.error) throw new Error(d.error);
-  sessionStorage.setItem('adm', $('key').value);
-  return d;
-}
-const dateFa = (t) => (t ? new Date(t).toLocaleDateString('fa-IR') : '—');
-
-async function load() {
-  $('err').textContent = '';
-  try {
-    const d = await adm('list');
-    const rows = d.users.sort((a, b) => b.created - a.created).map((u) => {
-      const active = u.expires > Date.now();
-      return `<tr><td>${u.name}</td><td>${u.username}</td><td>${active ? '✅' : '❌'} ${dateFa(u.expires)}</td>
-        <td><button onclick="ext('${u.username}',30)">+30 روز</button></td></tr>`;
-    });
-    $('usersTbl').innerHTML = '<tr><th>اسم</th><th>نام کاربری</th><th>انقضا</th><th></th></tr>' + rows.join('');
-    $('unused').value = d.codes.filter((c) => !c.usedBy).map((c) => `${c.code}   (${c.days} روز)`).join('\n');
-  } catch (e) { $('err').textContent = e.message; }
-}
-async function ext(u, days) {
-  try { await adm('extend', { username: u, days }); load(); } catch (e) { $('err').textContent = e.message; }
-}
-$('loadBtn').onclick = load;
-$('genBtn').onclick = async () => {
-  try {
-    const d = await adm('gen', { count: $('count').value, days: $('days').value });
-    $('out').value = d.codes.join('\n');
-    load();
-  } catch (e) { $('err').textContent = e.message; }
-};
-if ($('key').value) load();
-</script>
+<script>location.replace('/admin');</script>
 </body>
 </html>

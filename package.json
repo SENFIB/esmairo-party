@@ -2,6 +2,14 @@
   "name": "senparty",
   "version": "2.0.0",
   "private": true,
-  "scripts": { "deploy": "wrangler deploy" },
-  "devDependencies": { "wrangler": "^4.0.0" }
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "icons": "node tools/gen-icons.js web && node tools/gen-icons.js web admin",
+    "icons:preview": "node tools/gen-icons.js preview docs/icon-preview.png"
+  },
+  "devDependencies": {
+    "png-to-ico": "^2.1.8",
+    "sharp": "^0.33.5",
+    "wrangler": "^4.0.0"
+  }
 }

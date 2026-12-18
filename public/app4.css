@@ -33,7 +33,7 @@ h1,h2,h3{margin:0}
 svg{width:22px;height:22px;fill:currentColor;flex:none}
 svg.s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 svg.sm{width:14px;height:14px}
-.bigLogo{width:84px;height:84px;filter:drop-shadow(0 8px 24px #d4af3755)}
+.bigLogo{width:84px;height:84px;filter:drop-shadow(0 8px 24px #2f7bff66)}
 /* هدر */
 #hdr{
   position:sticky;top:0;z-index:30;height:calc(var(--hh) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;

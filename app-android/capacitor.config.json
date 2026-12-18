@@ -5,7 +5,9 @@
   "server": {
     "url": "https://senparty.efmfib-1373.workers.dev",
     "cleartext": true,
-    "allowNavigation": ["*"]
+    "allowNavigation": [
+      "*"
+    ]
   },
   "plugins": {
     "NodeJS": {
