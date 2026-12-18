@@ -1,2 +1,2 @@
 import {h} from '../utils.js';
-export function createLicensesView({t,onUpdated=()=>{}}){const root=h('section',{class:'licenses-view'});root.append(h('h1',{text:t('licenses')}));root.addEventListener('licenses:updated',onUpdated);return root}
+export function createLicensesView({onUpdated}={}){const root=h('section',{'data-view':'licenses'});if(onUpdated)root.addEventListener('view:updated',onUpdated);return root}
