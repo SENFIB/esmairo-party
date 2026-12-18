@@ -103,7 +103,7 @@ h3{font-size:16px;margin-bottom:6px}
   </nav>
   <section id="tUsers">
     <div class="stats" id="stats"></div>
-    <div class="field"><input id="q" placeholder="جست‌وجوی نام کاربر یا کد لایسنس..." autocomplete="off"></div>
+    <div class="row" style="margin-bottom:8px"><button id="selectAll">انتخاب همهٔ نتایج</button><button id="bulkDelete" class="danger">حذف انتخاب‌شده‌ها (۰)</button></div><div class="field"><input id="q" placeholder="جست‌وجوی نام کاربر یا کد لایسنس..." autocomplete="off"></div>
     <div id="uList"></div>
   </section>
   <section id="tOrders" class="hide"><div class="glass" id="oStats" style="margin-bottom:12px"></div><div id="oList"></div></section>
@@ -156,6 +156,7 @@ h3{font-size:16px;margin-bottom:6px}
       <div class="sub">متن‌های دیگر</div>
       <div class="field"><label>متن تماس در صفحهٔ فعال‌سازی اشتراک</label><input id="s_contact" maxlength="300" placeholder="مثلاً: برای خرید به @آیدی پیام بده"></div>
       <div class="field"><label>آدرس سایت (دکمهٔ «دیدن سایت ما» در نسخهٔ رایگان به این آدرس می‌رود؛ باید با https:// شروع شود؛ خالی = آدرس پیش‌فرض)</label><input id="s_site" dir="ltr" maxlength="200" placeholder="https://example.com"></div>
+      <div class="glass"><h3>💳 خرید و قیمت‌گذاری</h3><p class="muted small">قیمت‌ها به شکل ماه:قیمت و با ویرگول جدا شوند. مثال تومان: 1:99000,3:265000</p><div class="field"><label><input type="checkbox" id="purchaseOn"> فعال بودن خرید اشتراک</label></div><div class="field"><label>قیمت‌ها به تومان</label><input id="s_plansIrt" dir="ltr" placeholder="1:99000,3:265000,6:499000,9:699000,12:890000"></div><div class="field"><label>قیمت USDT</label><input id="s_plansUsdt" dir="ltr" placeholder="1:2.99,3:7.99,6:14.99,9:20.99,12:26.99"></div><div class="field"><label>روزهای استفادهٔ رایگان در حالت توقف خرید (۰ تا ۳۰)</label><input id="s_freeDays" type="number" min="0" max="30" value="0"></div></div>
       <button class="btn" id="sSave">ذخیره</button>
     </div>
     <div class="glass">
@@ -224,7 +225,7 @@ $('#lFt').onchange=(e)=>setLook({ft:+e.target.value});
 $('#lReset').onclick=()=>{look={};localStorage.removeItem(LK);applyLook();toast('بازگشت به پیش‌فرض')};
 $('#thm').onclick=()=>setLook({th:(look.th||'dark')==='dark'?'light':'dark'});
 applyLook();
-const CK=['brand','brandEn','brandAr','power','powerEn','powerAr','contact','site'];
+const CK=['brand','brandEn','brandAr','power','powerEn','powerAr','contact','site','plansIrt','plansUsdt'];
 let cfg={};CK.forEach((k)=>cfg[k]='');
 function showBrand(){
   const b=cfg.brand||'SENParty';
@@ -238,10 +239,10 @@ async function loadCfg(){
   try{const c=await(await fetch('/api/config',{cache:'no-store'})).json();CK.forEach((k)=>cfg[k]=c[k]||'')}catch{}
   showBrand();
 }
-function fillCfg(){CK.forEach((k)=>{$('#s_'+k).value=cfg[k]||''})}
+function fillCfg(){CK.forEach((k)=>{$('#s_'+k).value=cfg[k]||''});$('#purchaseOn').checked=cfg.purchaseOn!==false;$('#s_freeDays').value=cfg.freeDays||0}
 ['brand','power'].forEach((k)=>$('#s_'+k).addEventListener('input',()=>{cfg[k]=$('#s_'+k).value.trim();showBrand()}));
 $('#sSave').onclick=async()=>{
-  const b={};CK.forEach((k)=>{b[k]=$('#s_'+k).value});
+  const b={};CK.forEach((k)=>{b[k]=$('#s_'+k).value});b.purchaseOn=$('#purchaseOn').checked;b.freeDays=parseInt($('#s_freeDays').value)||0;
   const site=b.site.trim();
   if(site&&!/^https?:\/\/[^\s"']{3,}$/i.test(site)){toast('آدرس سایت باید با https:// شروع شود');return}
   b.site=site;
@@ -296,7 +297,7 @@ function renderUsers(){
     const exp=i.st==='unl'||u.exp<=0?'—':dateFa(u.exp);
     const tr=u.tr&&!u.paid?'<span class="badge b-warn">🎁 آزمایشی</span>':'';
     const lic=cs.length?cs.map((c)=>`<span class="cd"><code>${esc(c.code)}</code><small>${fa(c.days)} روز · ${dateFa(c.used.at)}</small><button data-cc="${esc(c.code)}">کپی</button></span>`).join(''):'<span class="muted">بدون کد (هفتهٔ رایگان، خرید خودکار، یا اشتراک دستی)</span>';
-    return `<div class="glass u"><div class="uh"><span class="un" dir="auto">${n}</span><span class="row">${tr}<span class="badge ${i.cls}">${i.txt}</span></span></div>
+    return `<div class="glass u"><div class="uh"><span class="row"><input type="checkbox" class="pickUser" value="${n}" aria-label="انتخاب کاربر"> <span class="un" dir="auto">${n}</span></span><span class="row">${tr}<span class="badge ${i.cls}">${i.txt}</span></span></div>
 <div class="info"><span>مانده: <b>${left}</b></span><span>پایان: <b>${exp}</b></span><span>ساخت حساب: <b>${dateFa(u.created)}</b></span></div>
 <div class="lic"><b>🔑 کد لایسنس:</b> ${lic}</div>
 <div class="acts" data-u="${n}"><button data-a="add30">+۳۰ روز</button><button data-a="custom">روز دلخواه (اضافه)</button><button data-a="exact">${i.st==='unl'?'⏳ برگرداندن به محدود':'📅 تنظیم دقیق روز'}</button><button data-a="unl">∞ نامحدود</button><button data-a="pass">رمز جدید</button><button data-a="revoke" class="danger">لغو اشتراک</button><button data-a="del" class="danger">حذف کاربر</button></div></div>`;
@@ -360,6 +361,7 @@ $('#keyIn').addEventListener('keydown',(e)=>{if(e.key==='Enter')enter()});
 $('#out').onclick=logout;
 $('#refresh').onclick=()=>{reload();loadCfg().then(fillCfg);toast('تازه شد')};
 $('#q').addEventListener('input',(e)=>{q=e.target.value.trim().toLowerCase();renderUsers()});
+$('#selectAll').onclick=()=>{$$('.pickUser').forEach(x=>x.checked=true);$('#bulkDelete').textContent='حذف انتخاب‌شده‌ها ('+$$('.pickUser:checked').length+')'};$('#bulkDelete').onclick=async()=>{const names=$$('.pickUser:checked').map(x=>x.value);if(!names.length)return toast('حسابی انتخاب نشده');if(!confirm('حذف دائمی '+names.length+' حساب؟'))return;for(const u of names)await call('delUser',{u});toast('حساب‌های انتخاب‌شده حذف شدند');await reload()};$('#uList').addEventListener('change',e=>{if(e.target.matches('.pickUser'))$('#bulkDelete').textContent='حذف انتخاب‌شده‌ها ('+$$('.pickUser:checked').length+')'});
 $('#stats').addEventListener('click',(e)=>{const s=e.target.closest('[data-f]');if(s){flt=s.dataset.f;renderStats();renderUsers()}});
 $('#uList').addEventListener('click',(e)=>{
   const c=e.target.closest('button[data-cc]');if(c){copy(c.dataset.cc);return}

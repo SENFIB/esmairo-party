@@ -40,11 +40,12 @@ const ORD_MS=3*3600e3;
 const DEV_RE=/^[a-f0-9]{64}$/;
 const addrOk=(env)=>/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(String(env.USDT_ADDRESS||''));
 const pairs=(s,d)=>String(s||d).split(',').map((x)=>x.split(':').map(Number)).filter(([m,p])=>m>0&&p>0);
-const planList=(env)=>{
-  const o=pairs(env.PLANS,'1:2.99,3:7.99,6:14.99,9:20.99,12:26.99').map(([m,p])=>({m,usdt:p,days:m===12?365:m*30}));
+const planList=(env,cfg={})=>{
+  const fallback=env.PLANS||'1:2.99,3:7.99,6:14.99,9:20.99,12:26.99';
+  const o=pairs(cfg.plansUsdt||fallback,'').map(([m,p])=>({m,usdt:p,days:m===12?365:m*30}));
   return o.length?o:[{m:1,usdt:2.99,days:30}];
 };
-const irtMap=(env)=>Object.fromEntries(pairs(env.PLANS_IRT,'1:99000,3:265000,6:499000,9:699000,12:890000'));
+const irtMap=(env,cfg={})=>Object.fromEntries(pairs(cfg.plansIrt||env.PLANS_IRT||'1:99000,3:265000,6:499000,9:699000,12:890000',''));
 async function tronIncoming(env,minTs){
   try{
     const h={accept:'application/json'};
@@ -62,7 +63,7 @@ async function api(req,env,url){
   const devH=String(req.headers.get('x-sen-dev')||'');
   const dev=DEV_RE.test(devH)?devH:'';
   const FREE=isFree(req);
-  if(p==='/api/config'){let c={};try{c=await getCfg(env)}catch{}return json({contact:c.contact||env.CONTACT_TEXT||'',brand:c.brand||'',brandEn:c.brandEn||'',brandAr:c.brandAr||'',power:c.power||'',powerEn:c.powerEn||'',powerAr:c.powerAr||'',site:c.site||''})}
+  if(p==='/api/config'){let c={};try{c=await getCfg(env)}catch{}return json({contact:c.contact||env.CONTACT_TEXT||'',brand:c.brand||'',brandEn:c.brandEn||'',brandAr:c.brandAr||'',power:c.power||'',powerEn:c.powerEn||'',powerAr:c.powerAr||'',site:c.site||'',purchaseOn:c.purchaseOn!==false,freeDays:c.freeDays||0,plansIrt:c.plansIrt||env.PLANS_IRT||'1:99000,3:265000,6:499000,9:699000,12:890000',plansUsdt:c.plansUsdt||env.PLANS||'1:2.99,3:7.99,6:14.99,9:20.99,12:26.99'})}
   if(p==='/api/debug')return json({v:4,adminKeySet:!!env.ADMIN_KEY,tokenSecretSet:!!env.TOKEN_SECRET,turnSet:!!(env.TURN_HOST&&env.TURN_USER&&env.TURN_PASS),ed:edOf(req)});
   if(p.startsWith('/api/admin/')){
     const aip=req.headers.get('cf-connecting-ip')||'x';
@@ -90,10 +91,11 @@ async function api(req,env,url){
   if(p==='/api/me'){const r=await rpc(env,{op:'me',...ctx});return json(r,r.err?401:200)}
   if(p==='/api/redeem'){const r=await rpc(env,{op:'redeem',...ctx,code:body.code});return json(r,r.err?code(r):200)}
   if(p==='/api/nick'){const r=await rpc(env,{op:'setNick',...ctx,nick:body.nick});return json(r,r.err?code(r):200)}
-  if(p==='/api/plans'){const on=addrOk(env);return json({on,addr:on?env.USDT_ADDRESS:'',plans:planList(env),irt:irtMap(env)})}
+  if(p==='/api/purchase-email'){const e=String(body.email||'').trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return json({err:'bad_email'},400);const r=await rpc(env,{op:'mailRate',...ctx});return r.err?json(r,429):json({ok:1})}
+  if(p==='/api/plans'){const cfg=await getCfg(env),on=addrOk(env)&&cfg.purchaseOn!==false;return json({on,addr:on?env.USDT_ADDRESS:'',plans:planList(env,cfg),irt:irtMap(env,cfg)})}
   if(p==='/api/order'){
-    if(!addrOk(env))return json({err:'pay_off'},400);
-    const pl=planList(env).find((x)=>x.m===parseInt(body.months));
+    const cfg=await getCfg(env);if(!addrOk(env)||cfg.purchaseOn===false)return json({err:'pay_off'},400);
+    const pl=planList(env,cfg).find((x)=>x.m===parseInt(body.months));
     if(!pl)return json({err:'bad_plan'},400);
     const r=await rpc(env,{op:'order',...ctx,months:pl.m,days:pl.days,base:pl.usdt});
     return r.err?json(r,code(r)):json({ok:1,order:r.order,addr:env.USDT_ADDRESS});
@@ -213,10 +215,11 @@ export class AuthDO{
     };
     const cl=(x,n)=>String(x||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,n);
     switch(b.op){
+      case'mailRate':{const u=await st.get(key(b.u));if(!u)return{err:'relogin'};const k='mail:'+String(b.u).toLowerCase(),last=await st.get(k);if(last&&now-last<864e5)return{err:'rate'};await st.put(k,now);return{ok:1}}
       case'cfg':return{cfg:(await st.get('cfg'))||{}};
       case'setCfg':{
         const su=cl(b.site,200);
-        const c={brand:cl(b.brand,30),brandEn:cl(b.brandEn,30),brandAr:cl(b.brandAr,30),power:cl(b.power,80),powerEn:cl(b.powerEn,80),powerAr:cl(b.powerAr,80),contact:cl(b.contact,300),site:/^https?:\/\/[^\s"']{3,}$/i.test(su)?su:''};
+        const old=(await st.get('cfg'))||{};const c={...old,brand:cl(b.brand,30),brandEn:cl(b.brandEn,30),brandAr:cl(b.brandAr,30),power:cl(b.power,80),powerEn:cl(b.powerEn,80),powerAr:cl(b.powerAr,80),contact:cl(b.contact,300),site:/^https?:\/\/[^\s"']{3,}$/i.test(su)?su:'',purchaseOn:b.purchaseOn!==false,freeDays:Math.max(0,Math.min(30,parseInt(b.freeDays)||0)),plansIrt:cl(b.plansIrt||old.plansIrt,300),plansUsdt:cl(b.plansUsdt||old.plansUsdt,300)};
         await st.put('cfg',c);
         return{ok:1,cfg:c};
       }

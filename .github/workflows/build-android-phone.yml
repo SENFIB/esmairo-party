@@ -82,7 +82,7 @@ jobs:
           cat > /tmp/ed.js <<'EOF'
           const fs=require('fs'),c=JSON.parse(fs.readFileSync('capacitor.config.json','utf8')),ed=process.env.ED,ua='SEN'+ed.toUpperCase();
           if(ed==='pro')c.appId='com.sen.party.pro';
-          c.appName='ESMAIRO Party';
+          c.appName='SENParty';
           c.appendUserAgent=ua;
           c.android=Object.assign({},c.android||{},{appendUserAgent:ua,allowMixedContent:true});
           fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2));
@@ -103,7 +103,7 @@ jobs:
         continue-on-error: true
         run: |
           cd app-android/android/app/src/main/res
-          EN='ESMAIRO Party'; FA='اسمایرو پارتی'
+          EN='SENParty'; FA='سن‌پارتی'
           sed -i "s#<string name=\"app_name\">[^<]*</string>#<string name=\"app_name\">$EN</string>#;s#<string name=\"title_activity_main\">[^<]*</string>#<string name=\"title_activity_main\">$EN</string>#" values/strings.xml
           mkdir -p values-fa
           printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">%s</string>\n    <string name="title_activity_main">%s</string>\n</resources>\n' "$FA" "$FA" > values-fa/strings.xml

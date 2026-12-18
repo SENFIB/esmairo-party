@@ -885,7 +885,8 @@ if(!b||!m||b._ok)return;b._ok=1;
 function cur(){return (SEN.st&&SEN.st.lang)||LSg('sen-lang','fa')}
 function lab(){
 var l=cur(),tx=document.getElementById('langTxt');
-if(tx)tx.textContent={fa:'فا',en:'EN',ar:'ع'}[l]||l;
+if(tx)tx.textContent={fa:'فارسی',en:'English',ar:'العربية'}[l]||l;
+b.setAttribute('aria-label',({fa:'زبان: فارسی',en:'Language: English',ar:'اللغة: العربية'}[l]||l));
 [].forEach.call(m.querySelectorAll('button'),function(x){x.classList.toggle('on',x.getAttribute('data-l')===l)});
 }
 b.addEventListener('click',function(e){

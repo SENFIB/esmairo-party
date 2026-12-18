@@ -1,4 +1,4 @@
-name: ESMAIRO Party Windows
+name: SENParty Windows
 on:
   push:
     branches: [main]
@@ -33,13 +33,13 @@ jobs:
         run: |
           ICON=""
           if [ -f icon.ico ]; then ICON="--icon=icon.ico"; fi
-          npx @electron/packager . "ESMAIRO Party" --platform=win32 --arch=x64 --out=out --overwrite $ICON --win32metadata.ProductName="ESMAIRO Party" --win32metadata.FileDescription="ESMAIRO Party"
+          npx @electron/packager . "SENParty" --platform=win32 --arch=x64 --out=out --overwrite $ICON --win32metadata.ProductName="SENParty" --win32metadata.FileDescription="SENParty"
       - name: Rename folder
         shell: bash
         run: |
           mkdir -p dist
-          cp -r "app-windows/out/ESMAIRO Party-win32-x64" "dist/ESMAIRO Party"
+          cp -r "app-windows/out/SENParty-win32-x64" "dist/SENParty"
       - uses: actions/upload-artifact@v4
         with:
-          name: ESMAIRO Party
+          name: SENParty
           path: dist
