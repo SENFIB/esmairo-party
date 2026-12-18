@@ -196,7 +196,7 @@ HandBrake، MKVToolNix، ffmpeg و VLC برای تبدیل و بررسی فای�
 **SENParty** is a free watch-party and listen-together app for 1–10 friends. Anyone in the room can play, pause or seek and it applies to everyone.
 
 - Modes: synced local file, direct link, live stream over WebRTC, and offline LAN/hotspot mode.
-- Apps: Windows (Electron) and Android (Capacitor), built by GitHub Actions. Server: Cloudflare Workers and Durable Objects.
+- Apps: main and admin, for Windows (Electron) and Android (Capacitor), built by GitHub Actions. Every push produces 5 downloads: main Android APK, admin Android APK, main Windows folder, admin Windows folder and a web zip. Server: Cloudflare Workers and Durable Objects.
 - UI languages: Persian, English, Arabic.
 - Subscription: activation codes from `/admin`, a 7-day free trial in the apps only, and USDT (TRC20) auto-checked payments for English and Arabic users. Persian users request a plan by email.
 - Extras: roles (admin and deputy), audio and subtitle track selection, 50+ music visual effects, lyrics, star-rating polls, a media library and a lock mode.
