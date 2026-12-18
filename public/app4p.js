@@ -16,7 +16,7 @@ SEN.addI18n({
     'bu.pick': 'مدت اشتراک', 'bu.save': '{p}٪ تخفیف', 'bu.perIrt': '{x} تومان / ماه',
     'bu.email': 'ایمیل تو', 'bu.badEmail': 'ایمیل درست نیست', 'bu.textLbl': 'متنی که ارسال می‌شود',
     'bu.send': '📧 ارسال', 'bu.load': 'در حال بارگذاری…', 'bu.retry': 'تلاش دوباره',
-    'bu.mailSub': 'درخواست اشتراک SENParty — {u}',
+    'bu.mailSub': 'خرید اشتراک برنامه',
     'bu.mailBody': 'سلام\nمی‌خواهم اشتراک Premium نرم‌افزار SENParty را تهیه کنم.\n\nنام کاربری: {u}\nایمیل من: {e}\nمدت اشتراک: {m}\n\nلطفاً روش پرداخت و فعال‌سازی را برایم ارسال کنید.\nسپاس',
     'fb.title': 'بازخورد', 'fb.btn': '✉️ ارسال بازخورد', 'fb.intro': 'نظر، پیشنهاد یا مشکلت را بنویس. ایمیل، موضوع و متن را پر کن و ارسال را بزن.',
     'fb.subj': 'موضوع', 'fb.text': 'متن پیام', 'fb.send': '📧 ارسال', 'fb.need': 'ایمیل، موضوع و متن را کامل بنویس',
@@ -139,6 +139,7 @@ function fa(body, g) {
     if (!live(body, g)) return;
     body.textContent = '';
     if (r && r.err === 'relogin') { SEN.logout(); return; }
+    if (!r || r.on === false) { body.append(h('p', 'err', 'خرید اشتراک در حال حاضر غیرفعال است.')); return; }
     faView(body, (r && r.irt) || {});
   });
 }
@@ -174,7 +175,12 @@ function faView(body, irt) {
     const e = em.value.trim();
     if (!okEmail(e)) { err.textContent = t('bu.badEmail'); return; }
     err.textContent = '';
-    mail(t('bu.mailSub', { u }), text());
+    bs.disabled = true;
+    SEN.api('purchase-email', { email: e }).then((r) => {
+      bs.disabled = false;
+      if (!r || r.err) { err.textContent = r && r.err === 'rate' ? 'هر ۲۴ ساعت فقط یک درخواست خرید مجاز است.' : SEN.errText((r && r.err) || 'net'); return; }
+      mail(t('bu.mailSub'), text());
+    }).catch(() => { bs.disabled = false; err.textContent = SEN.errText('net'); });
   };
   w.append(h('p', 'muted small', t('bu.fIntro')), h('div', 'lbl', t('bu.pick')), list, h('label', 'lbl', t('bu.email')), em, h('label', 'lbl', t('bu.textLbl')), pv, err, bs);
   body.append(w);
@@ -369,6 +375,14 @@ function labels() {
 SEN.buy = { open() { if (ED) { SEN.toast(t('pm.noEd')); return; } labels(); mount($('#buyBody')); SEN.openModal('mBuy'); } };
 SEN.prem = { open(note) { if (ED) { SEN.toast(t('pm.noEd')); return; } labels(); premView(note); SEN.openModal('mPrem'); } };
 SEN.fb = { open() { labels(); fbView(); SEN.openModal('mFb'); } };
+/* Multi-calendar utility, exposed alongside the other Tools sources. */
+const calText={fa:{t:'تقویم',d:'نمایش هم‌زمان تاریخ میلادی، شمسی و قمری'},en:{t:'Calendar',d:'View Gregorian, Persian and Islamic dates'},ar:{t:'التقويم',d:'عرض التواريخ الميلادية والفارسية والهجرية'}};
+const calendarEntry={id:'calendar',icon:'🗓️',get t(){return(calText[lang()]||calText.en).t},get d(){return(calText[lang()]||calText.en).d},run(){
+ const m=h('div','modal');m.style.zIndex='1000';const sheet=h('div','sheet glass'),head=h('div','shead'),title=h('h3',null,this.t),close=h('button','ib','×');close.type='button';head.append(title,close);const dates=h('div','bx');
+ const kinds=[['gregory','میلادی','Gregorian','ميلادي'],['persian','شمسی','Persian','فارسي'],['islamic','قمری','Hijri','هجري'],['hebrew','عبری','Hebrew','عبري']];
+ const draw=()=>{dates.textContent='';const now=new Date();kinds.forEach(([cal,faName,enName,arName])=>{try{const loc=lang()==='fa'?'fa-IR':lang()==='ar'?'ar-SA':'en-US';const dt=new Intl.DateTimeFormat(loc+'-u-ca-'+cal,{dateStyle:'full'}).format(now);const label=lang()==='fa'?faName:lang()==='ar'?arName:enName;dates.append(h('div','pl',label+' — '+dt))}catch{}})};draw();close.onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};sheet.append(head,dates);m.append(sheet);document.body.append(m);
+}};
+if(Array.isArray(SEN.sources)&&!SEN.sources.some(x=>x&&x.id==='calendar'))SEN.sources.push(calendarEntry);
 const need = (f) => {
   if (SEN.premium()) return;
   const k = 'pm.f_' + f, name = t(k);

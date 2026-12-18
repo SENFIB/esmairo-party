@@ -1,0 +1,2 @@
+import {h} from '../utils.js';
+export function createOverviewView({t,stats={},expiring=[],activity=[]}){const root=h('section',{class:'grid'}),cards=h('div',{class:'grid stats'});for(const k of ['total','active','expired','suspended','unlimited','soon']){const c=h('article',{class:'card stat'});c.append(h('b',{text:String(stats[k]??0)}),h('span',{text:t(k)}));cards.append(c)}root.append(cards);return root}
