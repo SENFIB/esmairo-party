@@ -133,7 +133,26 @@ jobs:
         run: |
           cd app-android-admin/android
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          set +e
+          ./gradlew assembleRelease --no-daemon --stacktrace > /tmp/g.log 2>&1
+          R=$?
+          tail -100 /tmp/g.log
+          { echo '## Android admin gradle log'; echo '```'; tail -150 /tmp/g.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$R" != "0" ]; then exit $R; fi
+
+      - name: Upload build diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admin-android-diagnostics
+          path: |
+            /tmp/g.log
+            app-android-admin/capacitor.config.json
+            app-android-admin/android/app/build.gradle
+            app-android-admin/android/variables.gradle
+            app-android-admin/android/app/src/main/AndroidManifest.xml
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Verify APK signature
         run: |
