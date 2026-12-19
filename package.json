@@ -5,7 +5,8 @@
   "scripts": {
     "deploy": "wrangler deploy",
     "icons": "node tools/gen-icons.js web && node tools/gen-icons.js web admin",
-    "icons:preview": "node tools/gen-icons.js preview docs/icon-preview.png"
+    "icons:preview": "node tools/gen-icons.js preview docs/icon-preview.png",
+    "build": "echo \"no build step - static assets deploy with wrangler\""
   },
   "devDependencies": {
     "png-to-ico": "^2.1.8",
