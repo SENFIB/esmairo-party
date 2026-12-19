@@ -53,6 +53,7 @@ public class ScreenSharePlugin extends Plugin {
   private int vh = 1280;
   private long lastSent = 0;
   private boolean closing = false;
+  private final Handler main = new Handler(Looper.getMainLooper());
 
   private final ImageReader.OnImageAvailableListener onFrame = new ImageReader.OnImageAvailableListener() {
     @Override public void onImageAvailable(ImageReader r) {
@@ -72,6 +73,7 @@ public class ScreenSharePlugin extends Plugin {
       try {
         Image.Plane plane = im.getPlanes()[0];
         ByteBuffer buf = plane.getBuffer();
+        buf.rewind();
         int rowStride = plane.getRowStride();
         int px = rowStride / 4;
         if (px < vw) px = vw;
@@ -88,9 +90,18 @@ public class ScreenSharePlugin extends Plugin {
         ByteArrayOutputStream bo = new ByteArrayOutputStream();
         out.compress(Bitmap.CompressFormat.JPEG, QUALITY, bo);
         if (out != frame) out.recycle();
-        JSObject data = new JSObject();
-        data.put("d", Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP));
-        notifyListeners("frame", data);
+        final String b64 = Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP);
+        main.post(new Runnable() {
+          @Override public void run() {
+            try {
+              JSObject data = new JSObject();
+              data.put("d", b64);
+              notifyListeners("frame", data);
+            } catch (Throwable t) {
+              /* bridge may be gone */
+            }
+          }
+        });
       } catch (Throwable t) {
         /* a single bad frame must never kill the stream */
       } finally {
@@ -174,7 +185,7 @@ public class ScreenSharePlugin extends Plugin {
       call.resolve(ok);
     } catch (Throwable t) {
       teardown(true);
-      call.reject("fail", String.valueOf(t.getMessage()));
+      call.reject("fail");
     }
   }
 
@@ -213,8 +224,10 @@ public class ScreenSharePlugin extends Plugin {
       try { getContext().stopService(new Intent(getContext(), ScreenShareService.class)); } catch (Throwable t) {}
     }
     closing = false;
-    try {
-      notifyListeners("stopped", new JSObject());
-    } catch (Throwable t) {}
+    main.post(new Runnable() {
+      @Override public void run() {
+        try { notifyListeners("stopped", new JSObject()); } catch (Throwable t) {}
+      }
+    });
   }
 }
