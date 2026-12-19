@@ -247,6 +247,7 @@ const D = {
   tokenSecretSet: ['Token secret configured', 'کلید توکن تنظیم شده', 'سر التوكن مضبوط'],
   turnSet: ['TURN (calls) configured', 'TURN (تماس) تنظیم شده', 'TURN (المكالمات) مضبوط'],
   publicInfo: ['Environment', 'محیط', 'البيئة'],
+  codesTab: ['Codes', 'کدها', 'الأكواد'],
   masked: ['masked', 'ماسک‌دار', 'مقنّع'],
   full: ['full', 'کامل', 'كامل'],
 };
