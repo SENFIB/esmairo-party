@@ -1,437 +1,1249 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#04173A">
+<meta name="theme-color" content="#070d19">
 <title>SENParty · مدیریت</title>
-<link rel="manifest" href="/admin-app.json?v=3">
+<link rel="manifest" href="/admin-app.json?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%22.08%22%20y1%3D%220%22%20x2%3D%22.92%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230B4189%22%2F%3E%3Cstop%20offset%3D%22.4%22%20stop-color%3D%22%2306254F%22%2F%3E%3Cstop%20offset%3D%22.75%22%20stop-color%3D%22%2304173A%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2301091B%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22halo%22%20cx%3D%22.44%22%20cy%3D%22.26%22%20r%3D%22.68%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2363CCFF%22%20stop-opacity%3D%22.42%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%232F7BFF%22%20stop-opacity%3D%22.12%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232F7BFF%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22sweep%22%20x1%3D%22.1%22%20y1%3D%220%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%22.12%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%22.02%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22bub%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22120%22%20y1%3D%22110%22%20x2%3D%22420%22%20y2%3D%22380%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237FDFFF%22%2F%3E%3Cstop%20offset%3D%22.26%22%20stop-color%3D%22%2343A8FF%22%2F%3E%3Cstop%20offset%3D%22.66%22%20stop-color%3D%22%232569F4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23123CA8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22gloss%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22256%22%20y1%3D%22112%22%20x2%3D%22256%22%20y2%3D%22250%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%22.46%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%22.1%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23FFFFFF%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22play%22%20x1%3D%22.2%22%20y1%3D%220%22%20x2%3D%22.8%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%3Cstop%20offset%3D%22.72%22%20stop-color%3D%22%23F4FCFF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23CDECFF%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22badge%22%20x1%3D%22.15%22%20y1%3D%220%22%20x2%3D%22.85%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F2FDFF%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23A8E9FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234F9EFF%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22shadow%22%20x%3D%22-40%25%22%20y%3D%22-40%25%22%20width%3D%22180%25%22%20height%3D%22180%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%2216%22%20stdDeviation%3D%2220%22%20flood-color%3D%22%23000B22%22%20flood-opacity%3D%22.62%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22pglow%22%20x%3D%22-70%25%22%20y%3D%22-70%25%22%20width%3D%22240%25%22%20height%3D%22240%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%2210%22%20result%3D%22b%22%2F%3E%3CfeMerge%3E%3CfeMergeNode%20in%3D%22b%22%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22bshadow%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%3CfeDropShadow%20dx%3D%220%22%20dy%3D%228%22%20stdDeviation%3D%2212%22%20flood-color%3D%22%2300081C%22%20flood-opacity%3D%22.55%22%2F%3E%3C%2Ffilter%3E%3CclipPath%20id%3D%22bclip%22%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22396%22%20r%3D%2272%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url%28%23halo%29%22%2F%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22url%28%23sweep%29%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22238%22%20r%3D%22198%22%20fill%3D%22none%22%20stroke%3D%22%237AD4FF%22%20stroke-opacity%3D%22.13%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%226.5%22%20y%3D%226.5%22%20width%3D%22499%22%20height%3D%22499%22%20rx%3D%22110%22%20fill%3D%22none%22%20stroke%3D%22%23A8ECFF%22%20stroke-opacity%3D%22.26%22%20stroke-width%3D%223%22%2F%3E%3Cg%20filter%3D%22url%28%23shadow%29%22%3E%3Cpath%20d%3D%22M168%20336%20L146%20424%20C142%20440%20154%20449%20168%20440%20L252%20352%20Z%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3Crect%20x%3D%2284%22%20y%3D%22112%22%20width%3D%22344%22%20height%3D%22244%22%20rx%3D%2270%22%20fill%3D%22url%28%23bub%29%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M84%20182%20A70%2070%200%200%201%20154%20112%20H358%20A70%2070%200%200%201%20428%20182%20V214%20C332%20178%20180%20178%2084%20216%20Z%22%20fill%3D%22url%28%23gloss%29%22%2F%3E%3Cpath%20d%3D%22M84%20182%20A70%2070%200%200%201%20154%20112%20H358%20A70%2070%200%200%201%20428%20182%22%20fill%3D%22none%22%20stroke%3D%22%23E2FAFF%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M84%20210%20V286%22%20fill%3D%22none%22%20stroke%3D%22%23BFEFFF%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M428%20210%20V286%22%20fill%3D%22none%22%20stroke%3D%22%23BFEFFF%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20filter%3D%22url%28%23pglow%29%22%3E%3Cpath%20d%3D%22M212%20168%20L212%20304%20L334%20236%20Z%22%20fill%3D%22url%28%23play%29%22%20stroke%3D%22url%28%23play%29%22%20stroke-width%3D%2222%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M228%20194%20L228%20278%20L310%20236%20Z%22%20fill%3D%22%232F86FF%22%20opacity%3D%22.18%22%2F%3E%3C%21--%20admin%20badge%3A%20person%20--%3E%3Cg%20filter%3D%22url%28%23bshadow%29%22%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22396%22%20r%3D%2280%22%20fill%3D%22%23071B3D%22%20stroke%3D%22%23071B3D%22%20stroke-width%3D%2214%22%2F%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22396%22%20r%3D%2272%22%20fill%3D%22url%28%23badge%29%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22396%22%20r%3D%2272%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-opacity%3D%22.7%22%20stroke-width%3D%223%22%2F%3E%3Cg%20clip-path%3D%22url%28%23bclip%29%22%20fill%3D%22%2308224C%22%3E%3Ccircle%20cx%3D%22396%22%20cy%3D%22373%22%20r%3D%2226%22%2F%3E%3Cpath%20d%3D%22M338%20474%20C338%20418%20360%20396%20396%20396%20C432%20396%20454%20418%20454%20474%20Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" type="image/svg+xml">
-<link rel="icon" href="/admin-icon.svg?v=3" type="image/svg+xml">
-<link rel="icon" href="/icons/admin-favicon-32.png?v=3" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/icons/admin-apple-touch-icon.png?v=3">
-<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<link rel="icon" href="/admin-icon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="/icons/admin-favicon-32.png?v=4" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/admin-apple-touch-icon.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var th='dark'; try{ th=localStorage.getItem('esmairo_hub_admin_theme')||'dark'; }catch(e){}
+  document.documentElement.dataset.theme = th==='light' ? 'light' : 'dark';
+  var l='fa'; try{ l=localStorage.getItem('esmairo_hub_admin_lang')||'fa'; }catch(e){}
+  if(['fa','en','ar'].indexOf(l)<0) l='fa';
+  document.documentElement.lang=l; document.documentElement.dir = l==='en' ? 'ltr' : 'rtl';
+})();
+</script>
 <style>
+/* Estedad — self-hosted (OFL) */
+@font-face{font-family:Estedad;font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/estedad/estedad-arabic-400-normal.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Estedad;font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/estedad/estedad-latin-400-normal.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Estedad;font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/estedad/estedad-arabic-500-normal.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Estedad;font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/estedad/estedad-latin-500-normal.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Estedad;font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/estedad/estedad-arabic-600-normal.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Estedad;font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/estedad/estedad-latin-600-normal.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Estedad;font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/estedad/estedad-arabic-700-normal.woff2?v=1) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:Estedad;font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/estedad/estedad-latin-700-normal.woff2?v=1) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 [hidden],.hide{display:none!important}
-:root{--gold:#3b82f6;--gold2:#9bd9ff;--gold3:#2563eb;--bg:#050e21;--card:#0b1a33;--card2:#102441;--line:#ffffff17;--text:#eaf3ff;--muted:#8fa6c4;--ok:#4cc38a;--bad:#ff6b6b;--warn:#ffb54a;--font:Vazirmatn,Tahoma,sans-serif;--fs:15px;--shadow:0 10px 40px #0008}
-:root[data-theme=light]{--bg:#eef5ff;--card:#ffffff;--card2:#e3eefc;--line:#00000018;--text:#0b1a33;--muted:#5b6f8a;--gold:#2563eb;--gold2:#5aa9ff;--gold3:#1d4ed8;--shadow:0 10px 30px #00000022}
-html,body{min-height:100%}
-body{font-family:var(--font);font-size:var(--fs);line-height:1.75;color:var(--text);-webkit-font-smoothing:antialiased;background:radial-gradient(900px 500px at 85% -10%,#2f7bff26,transparent 60%),radial-gradient(700px 500px at -10% 110%,#35c5ff1f,transparent 60%),var(--bg);background-attachment:fixed}
-button,input,select,textarea{font:inherit;color:inherit}
-svg{width:22px;height:22px;flex:none}
-*{scrollbar-width:thin;scrollbar-color:var(--gold3) transparent}
-.muted{color:var(--muted)}.small{font-size:12px}
-.glass{background:var(--card);background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:20px;padding:16px}
-.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;cursor:pointer;padding:0}
-.ib:hover,button:hover{border-color:var(--gold)}
-.wrap{max-width:1000px;margin:0 auto;padding:14px}
-input:not([type=color]):not([type=checkbox]),select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #3b82f622}
-textarea{min-height:110px;font-family:monospace;direction:ltr}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card2);border-radius:11px;padding:8px 12px}
-.btn{border:0;font-weight:800;padding:11px 18px;color:#04162f;background:linear-gradient(135deg,var(--gold2),var(--gold3));box-shadow:0 6px 18px #3b82f630}
-.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.5}
-.wide{width:100%}.danger{color:var(--bad)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
-.field label{font-size:13px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-@media(max-width:560px){.grid2,.grid3{grid-template-columns:1fr}}
-.sub{font-weight:800;font-size:14px;margin:8px 0 6px;color:var(--gold2)}
-.tabs{display:flex;gap:4px;margin:0 0 12px;padding:4px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
-.tabs button{flex:1 1 0;min-width:0;border:0;background:none;padding:6px 2px 8px;display:flex;flex-direction:column;align-items:center;color:var(--muted);font-weight:700;font-size:11.5px;white-space:nowrap;line-height:1.5;border-radius:12px}
-.tabs button em{font-style:normal;font-size:17px;line-height:1.4}
-.tabs button.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#04162f}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:12px}
-.stat{cursor:pointer;text-align:center;padding:9px;border-radius:16px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line)}
-.stat b{display:block;font-size:22px}
-.stat.on{border-color:var(--gold);box-shadow:0 0 0 2px #3b82f633}
-.u{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
-.uh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.un{font-weight:800;font-size:16px;word-break:break-all}
-.badge{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
-.b-ok{background:#3ecf8e22;color:var(--ok)}.b-bad{background:#ff6b6b22;color:var(--bad)}.b-warn{background:#ffb54a22;color:var(--warn)}.b-unl{background:#3b82f633;color:var(--gold2)}
-.info{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.info b{color:var(--text)}
-.lic{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;padding:9px 11px;border-radius:12px;background:var(--card2);border:1px dashed var(--line)}
-.cd{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cd code,.code code{direction:ltr;font-weight:700;letter-spacing:.5px;color:var(--gold2)}
-.cd small{color:var(--muted)}.cd button{padding:3px 9px;font-size:12px}
-.acts{display:flex;gap:6px;flex-wrap:wrap}.acts button{font-size:13px;padding:7px 10px;white-space:nowrap}
-.code{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 82%,transparent);margin-bottom:8px}
-.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px}
-.seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
-.seg button{flex:1;border:0;background:none;padding:7px 12px;color:var(--muted);font-weight:700;white-space:nowrap}
-.seg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#04162f}
-.sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.sw i{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
-.sw i.on{border-color:var(--text);box-shadow:0 0 0 2px var(--card)}
-input[type=color]{width:38px;height:34px;padding:0;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer}
-.prev{text-align:center;padding:14px;border-radius:14px;background:var(--card2);border:1px dashed var(--line);margin-bottom:12px}
-.prev b{display:block;font-size:20px;background:linear-gradient(135deg,var(--gold2),var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.prev span{color:var(--gold);font-size:13px}
-h3{font-size:16px;margin-bottom:6px}
+:root{
+  --bg:#070d19; --surface:#0e1628; --surface-2:#0a1222; --surface-3:#142038;
+  --surface-glass:rgba(14,22,40,.78);
+  --border:rgba(148,163,184,.16); --border-strong:rgba(96,165,250,.36);
+  --highlight:rgba(255,255,255,.06);
+  --text:#eff4ff; --text-soft:#c9d6ef; --muted:#8ea0c0;
+  --accent:#2563eb; --accent-hover:#3b82f6; --accent-2:#38bdf8;
+  --accent-soft:rgba(37,99,235,.16); --accent-text:#ffffff;
+  --teal:#0ea5e9;
+  --ok:#34d399; --ok-bg:rgba(52,211,153,.13); --ok-bd:rgba(52,211,153,.34);
+  --warn:#fbbf24; --warn-bg:rgba(251,191,36,.13); --warn-bd:rgba(251,191,36,.34);
+  --danger:#f87171; --danger-bg:rgba(248,113,113,.13); --danger-bd:rgba(248,113,113,.36);
+  --info:#60a5fa; --info-bg:rgba(96,165,250,.14); --info-bd:rgba(96,165,250,.34);
+  --violet:#7dd3fc; --violet-bg:rgba(56,189,248,.13); --violet-bd:rgba(56,189,248,.34);
+  --radius:16px; --radius-sm:11px; --radius-xs:8px;
+  --shadow:0 18px 46px rgba(2,6,23,.48), inset 0 1px 0 var(--highlight);
+  --shadow-sm:0 4px 18px rgba(2,6,23,.24), inset 0 1px 0 var(--highlight);
+  --sidebar-w:254px; --header-h:66px;
+  --font:Estedad,Vazirmatn,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --fs:14px;
+  --mono:ui-monospace,"Cascadia Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+[data-theme=light]{
+  --bg:#f1f5fb; --surface:#ffffff; --surface-2:#f7faff; --surface-3:#eaf0fa;
+  --surface-glass:rgba(255,255,255,.86);
+  --border:#d6e0ef; --border-strong:#b4c7e4;
+  --highlight:rgba(255,255,255,.9);
+  --text:#0f172a; --text-soft:#27344d; --muted:#556581;
+  --accent:#1d4ed8; --accent-hover:#2563eb; --accent-2:#0284c7;
+  --accent-soft:rgba(29,78,216,.09); --accent-text:#ffffff;
+  --ok:#047857; --ok-bg:rgba(5,150,105,.1); --ok-bd:rgba(5,150,105,.28);
+  --warn:#b45309; --warn-bg:rgba(217,119,6,.1); --warn-bd:rgba(217,119,6,.28);
+  --danger:#b91c1c; --danger-bg:rgba(220,38,38,.09); --danger-bd:rgba(220,38,38,.28);
+  --info:#1d4ed8; --info-bg:rgba(37,99,235,.09); --info-bd:rgba(37,99,235,.26);
+  --violet:#0369a1; --violet-bg:rgba(2,132,199,.09); --violet-bd:rgba(2,132,199,.26);
+  --shadow:0 18px 40px rgba(15,23,42,.11), inset 0 1px 0 var(--highlight);
+  --shadow-sm:0 3px 14px rgba(15,23,42,.055), inset 0 1px 0 var(--highlight);
+}
+h1,h2,h3{letter-spacing:0}
+html[dir=ltr] h1,html[dir=ltr] h2,html[dir=ltr] h3{letter-spacing:-.015em}
+html{color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
+body{
+  font-family:var(--font);font-size:var(--fs);line-height:1.65;color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(980px 540px at 8% -8%, rgba(37,99,235,.24), transparent 62%),
+    radial-gradient(780px 500px at 94% 6%, rgba(56,189,248,.14), transparent 60%),
+    radial-gradient(840px 480px at 50% 108%, rgba(29,78,216,.12), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+}
+[data-theme=light] body{
+  background:
+    radial-gradient(980px 540px at 8% -8%, rgba(37,99,235,.12), transparent 62%),
+    radial-gradient(780px 500px at 94% 8%, rgba(14,165,233,.1), transparent 60%),
+    var(--bg);
+}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;font:inherit;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+::selection{background:var(--accent-soft);color:var(--text)}
+*{scrollbar-width:thin;scrollbar-color:rgba(152,160,181,.28) transparent}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(152,160,181,.28);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:var(--sidebar-w) minmax(0,1fr);min-height:100vh}
+body:not(.authed) .app{display:none}
+body.authed .login-screen{display:none}
+.sidebar{
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px;
+  padding:16px 14px;background:var(--surface-glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
+  border-inline-end:1px solid var(--border);z-index:40
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{width:38px;height:38px;flex:none;filter:drop-shadow(0 4px 12px rgba(29,78,216,.3))}
+.brand-t{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.brand-t b{font-size:15.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand-t span{font-size:12px;color:var(--muted)}
+.sb-close{display:none;margin-inline-start:auto;width:26px;height:26px;border:0;border-radius:8px;background:none;color:var(--muted)}
+.sb-close:hover{background:var(--highlight);color:var(--text)}
+.tabs{display:flex;flex-direction:column;gap:4px}
+.tabs button{
+  display:flex;align-items:center;gap:10px;min-height:42px;width:100%;
+  border:1px solid transparent;background:none;border-radius:var(--radius-sm);
+  padding:8px 12px;color:var(--text-soft);font-weight:600;font-size:13.5px;text-align:start;
+  transition:border-color .15s,background .15s,transform .15s
+}
+.tabs button:hover{background:var(--highlight);border-color:var(--border)}
+.tabs button.on{
+  background:linear-gradient(135deg,rgba(59,130,246,.96),#1d4ed8);color:#fff;
+  border-color:rgba(147,197,253,.28);
+  box-shadow:0 6px 18px rgba(37,99,235,.34), inset 0 1px 0 rgba(255,255,255,.22)
+}
+.tabs button em{font-style:normal;display:grid;place-items:center;width:20px;height:20px;flex:none}
+.tabs button em svg{width:20px;height:20px}
+.side-foot{margin-top:auto;border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.side-note{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding-inline:4px}
+.side-note .dot{flex:none}
+.main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.topbar{
+  position:sticky;top:0;z-index:30;min-height:var(--header-h);display:flex;align-items:center;gap:12px;
+  padding:10px 22px;background:var(--surface-glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
+  border-bottom:1px solid var(--border)
+}
+.burger{display:none;width:38px;height:38px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-2);color:var(--text-soft)}
+.burger:hover{background:var(--surface-3);border-color:var(--border-strong);color:var(--text)}
+.tb-title{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.tb-title h1{font-size:18px;font-weight:700;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[dir=ltr] .tb-title h1{letter-spacing:-.015em}
+.tb-sub{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tb-sub .sep{width:3px;height:3px;border-radius:50%;background:var(--muted);opacity:.7}
+.top-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.content{width:100%;max-width:1340px;margin:0 auto;padding:20px 22px 28px;display:flex;flex-direction:column;gap:18px;flex:1}
+.foot{border-top:1px solid var(--border);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.foot .l{display:flex;align-items:center;gap:8px;min-width:0}
+.foot .l b{color:var(--text-soft);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-overlay{display:none}
+
+/* ---------- buttons ---------- */
+.btn{
+  min-height:40px;border:0;border-radius:var(--radius-sm);font-weight:600;font-size:13.5px;
+  padding:11px 18px;gap:7px;color:var(--accent-text);
+  background:linear-gradient(135deg,#3b82f6 0%,#2563eb 55%,#1d4ed8 100%);
+  box-shadow:0 6px 18px rgba(37,99,235,.34), inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .15s,box-shadow .15s,background .15s
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(37,99,235,.4), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.5;pointer-events:none}
+.btn .i{width:17px;height:17px}
+.btn-ghost{background:var(--surface-2);border:1px solid var(--border);color:var(--text-soft);box-shadow:none}
+.btn-ghost:hover{background:var(--surface-3);border-color:var(--border-strong);color:var(--text);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.btn-sm{min-height:30px;padding:5px 11px;font-size:12.5px;border-radius:9px}
+.btn-block{width:100%}
+button.danger{color:var(--danger);background:var(--danger-bg);border-color:var(--danger-bd)}
+button.danger:hover{border-color:var(--danger)}
+.ib{
+  width:38px;height:38px;padding:0;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text-soft);
+  transition:background .15s,border-color .15s,color .15s
+}
+.ib:hover{background:var(--surface-3);border-color:var(--border-strong);color:var(--text)}
+.ib .i{width:18px;height:18px}
+.ib-sm{width:26px;height:26px;border-radius:var(--radius-xs);border:0;background:none;color:var(--muted)}
+.ib-sm:hover{background:var(--highlight);color:var(--text)}
+.ib-sm .i{width:15px;height:15px}
+
+/* ---------- cards / grids ---------- */
+.glass{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);position:relative}
 .glass+.glass{margin-top:12px}
-#toast{position:fixed;bottom:20px;inset-inline:0;display:flex;justify-content:center;pointer-events:none;z-index:99}
-#toast span{background:#000d;color:#fff;border:1px solid var(--gold3);padding:9px 18px;border-radius:14px;opacity:0;transition:.25s}
-#toast span.on{opacity:1}
-.login{max-width:400px;margin:12vh auto 0;text-align:center;display:flex;flex-direction:column;gap:12px}
-.login h1{font-size:26px;background:linear-gradient(135deg,var(--gold2),var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.login svg{width:76px;height:76px;margin:auto;filter:drop-shadow(0 8px 24px #2f7bff66)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.section-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.section-head h2{font-size:15px;font-weight:700}
+.section-head h3{font-size:16px;font-weight:700}
+.section-head .sp{margin-inline-start:auto}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.hint{color:var(--muted);font-size:11.5px;line-height:1.6}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.sub{font-weight:600;font-size:13px;margin:10px 0 6px;color:var(--accent-2)}
+
+/* ---------- KPI ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{
+  cursor:pointer;text-align:start;padding:14px;border-radius:var(--radius);
+  background:linear-gradient(180deg,var(--surface),var(--surface-2));
+  border:1px solid var(--border);display:flex;flex-direction:column;gap:6px;
+  transition:border-color .15s,transform .15s,box-shadow .15s
+}
+.stat:hover{border-color:var(--border-strong);transform:translateY(-2px);box-shadow:0 8px 22px rgba(37,99,235,.2)}
+.stat.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.stat b{display:block;font-size:30px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat .kt{display:flex;align-items:center;gap:8px}
+.stat .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-2);border:1px solid var(--border);flex:none}
+.stat .ic .i{width:17px;height:17px}
+.stat .kl{font-size:12.5px;font-weight:600;color:var(--muted)}
+.stat .kn{font-size:12px;color:var(--muted)}
+.stat .ic.ok{background:var(--ok-bg);color:var(--ok)}
+.stat .ic.warn{background:var(--warn-bg);color:var(--warn)}
+.stat .ic.danger{background:var(--danger-bg);color:var(--danger)}
+.stat .ic.violet{background:var(--violet-bg);color:var(--violet)}
+.stat .ic.info{background:var(--info-bg);color:var(--info)}
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;margin-top:10px;border:1px solid var(--border);border-radius:var(--radius-sm)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.tbl th{
+  background:var(--surface-2);color:var(--muted);font-weight:700;text-align:start;
+  padding:9px 11px;border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;z-index:1
+}
+.tbl td{padding:9px 11px;border-bottom:1px solid var(--border);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:hover td{background:var(--highlight)}
+.tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .un{font-weight:700;font-size:13.5px;word-break:break-all}
+.tbl .sub2{font-size:11.5px;color:var(--muted);margin-top:2px}
+.tbl .acts{white-space:nowrap}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.search{position:relative;flex:1 1 240px;min-width:180px}
+.search .i{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--muted);width:16px;height:16px}
+.search input{padding-inline-start:38px}
+.pager{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:10px;flex-wrap:wrap}
+.pager .pg{font-size:12.5px;color:var(--muted)}
+.pager .btns{display:flex;gap:6px}
+
+/* ---------- chips / badges / bars ---------- */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
+.b-ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
+.b-warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
+.b-bad{background:var(--danger-bg);color:var(--danger);border-color:var(--danger-bd)}
+.b-info{background:var(--info-bg);color:var(--info);border-color:var(--info-bd)}
+.b-violet,.b-unl{background:var(--violet-bg);color:var(--violet);border-color:var(--violet-bd)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 3px var(--surface-3);display:inline-block;flex:none}
+.dot.ok{background:var(--ok);box-shadow:0 0 0 3px var(--ok-bg),0 0 10px var(--ok);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.bar-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(80px,2fr) auto;align-items:center;gap:10px;margin:10px 0}
+.bar-row .lbl{font-size:13px;color:var(--text-soft);display:flex;gap:6px;align-items:center}
+.bar-row .val{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;min-width:34px;text-align:end}
+.bar{height:10px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent-hover),var(--accent));transition:width .3s}
+.bar.ok>i{background:linear-gradient(90deg,#34d399,#0ea5a4)}
+.bar.warn>i{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.bar.danger>i{background:linear-gradient(90deg,#f87171,#ef4444)}
+.bar.violet>i{background:linear-gradient(90deg,#38bdf8,#6366f1)}
+
+/* ---------- forms ---------- */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.field label{font-size:13px;color:var(--muted);font-weight:600}
+input:not([type=color]):not([type=checkbox]),select,textarea{
+  width:100%;min-height:40px;background:var(--surface-2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:10px 13px;outline:none;color:var(--text);
+  transition:border-color .15s,box-shadow .15s
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+::placeholder{color:var(--muted);opacity:.75}
+textarea{min-height:110px;font-family:var(--mono);direction:ltr}
+.err{color:var(--danger);font-size:13px;min-height:18px}
+input[type=color]{width:38px;height:34px;padding:0;border:1px solid var(--border);border-radius:10px;background:none;cursor:pointer}
+input[type=checkbox]{accent-color:#2563eb}
+.pw{position:relative}
+.pw input{padding-inline-end:46px}
+.pw button{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:34px;height:30px;border-radius:8px;border:0;background:none;color:var(--muted)}
+.pw button:hover{background:var(--highlight);color:var(--text)}
+.pw button .i{width:16px;height:16px}
+.sw{position:relative;display:inline-flex;width:40px;height:22px;appearance:none;-webkit-appearance:none;background:var(--surface-3);border:1px solid var(--border);border-radius:99px;cursor:pointer;transition:background .15s,border-color .15s;padding:0;min-height:0}
+.sw::before{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:inset-inline-start .15s,background .15s}
+.sw:checked{background:var(--accent);border-color:var(--accent)}
+.sw:checked::before{inset-inline-start:20px;background:#fff}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border)}
+.switch-row:first-of-type{border-top:0}
+
+/* ---------- banner / bulk ---------- */
+.errbar{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:var(--radius-sm);background:var(--danger-bg);border:1px solid var(--danger-bd);color:var(--danger);font-size:13px;font-weight:600}
+.errbar .i{width:17px;height:17px}
+.errbar button{margin-inline-start:auto}
+.bulk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:9px 12px;border-radius:var(--radius-sm);background:var(--accent-soft);border:1px solid var(--border-strong);font-size:13px;font-weight:600;color:var(--text-soft)}
+.bulk .n{font-variant-numeric:tabular-nums;color:var(--accent-2)}
+.bulk .sp{flex:1}
+th.chk,td.chk{width:36px;padding-inline-end:0;text-align:center}
+td.chk input{width:15px;height:15px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+
+/* ---------- seg ---------- */
+.seg{display:flex;gap:2px;padding:3px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border)}
+.seg button{flex:1;border:0;background:none;padding:7px 12px;color:var(--muted);font-weight:700;font-size:13px;white-space:nowrap;border-radius:99px;min-height:32px}
+.seg button:hover{background:var(--highlight)}
+.seg button.on{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+
+/* ---------- modal / toast / menu ---------- */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(2,6,23,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:min(460px,94vw);max-height:88vh;overflow:auto;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.modal.wide{width:min(700px,96vw)}
+.modal h3{margin-bottom:6px;font-size:16px;font-weight:700}
+.modal p{font-size:13px;color:var(--muted)}
+.modal .foot-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;inset-inline-end:20px;z-index:99;max-width:min(360px,90vw);opacity:0;transform:translateY(8px);transition:opacity .24s,transform .24s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast span{display:block;background:var(--surface-glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:600;color:var(--text);box-shadow:var(--shadow)}
+.menu{position:relative;display:inline-block}
+.menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.menu>summary::-webkit-details-marker{display:none}
+.menu-pop{position:absolute;inset-inline-end:0;top:calc(100% + 6px);min-width:210px;padding:10px;background:var(--surface);border:1px solid var(--border-strong);border-radius:11px;box-shadow:var(--shadow);z-index:50;display:flex;flex-direction:column;gap:8px}
+.menu-pop button{width:100%;justify-content:flex-start}
+
+/* ---------- state box ---------- */
+.state-box{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 16px;gap:8px}
+.state-box .tile{width:48px;height:48px;border-radius:14px;background:var(--surface-3);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted)}
+.state-box .tile .i{width:22px;height:22px}
+.state-box b{font-size:15px;color:var(--text-soft);font-weight:600}
+.state-box p{font-size:13px;color:var(--muted);max-width:340px}
+.state-box.error .tile{color:var(--danger);background:var(--danger-bg);border-color:var(--danger-bd)}
+
+/* ---------- code ---------- */
+.cd{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cd code,.code-inline{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;letter-spacing:.4px;color:var(--accent-2);font-size:13px;font-weight:700}
+.cd small{color:var(--muted);font-size:11.5px}
+.cds{display:flex;flex-direction:column;gap:4px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.lic{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-3);border:1px dashed var(--border)}
+
+/* ---------- login ---------- */
+.login-screen{min-height:100dvh;display:flex;flex-direction:column;padding:16px;gap:16px}
+.login-top{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.login-top .brand-mini{display:flex;align-items:center;gap:8px;margin-inline-end:auto;min-width:0}
+.login-top .brand-mini img,.login-top .brand-mini svg{width:30px;height:30px;filter:drop-shadow(0 4px 12px rgba(29,78,216,.3))}
+.login-top .brand-mini b{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.login-center{flex:1;display:grid;place-items:center;padding:10px 0}
+.login-card{width:100%;max-width:440px;border-radius:22px;padding:32px 30px;text-align:center;background:var(--surface-glass);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--border-strong);box-shadow:0 26px 60px rgba(2,6,23,.5), inset 0 1px 0 var(--highlight);display:flex;flex-direction:column;gap:12px}
+.login-logo{width:50px;height:50px;margin:0 auto;filter:drop-shadow(0 4px 12px rgba(29,78,216,.3))}
+.login-card h1{font-size:21px;font-weight:700;letter-spacing:0}
+html[dir=ltr] .login-card h1{letter-spacing:-.015em}
+.login-sub{font-size:13.5px;color:var(--muted)}
+.status-chip{display:inline-flex;align-items:center;gap:7px;align-self:center;padding:5px 12px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);font-size:12.5px;font-weight:600;color:var(--text-soft)}
+.login-card .btn{width:100%}
+.login-foot{font-size:12px;color:var(--muted)}
+
+/* ---------- events ---------- */
+.events{display:flex;flex-direction:column;gap:8px}
+.event{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--border);border-radius:var(--radius-xs);background:var(--surface-2)}
+.event .et{margin-inline-start:auto;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.event .en{min-width:0;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- responsive ---------- */
+@media(max-width:1024px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;inset-block:0;inset-inline-start:0;width:min(275px,84vw);transform:translateX(105%);transition:transform .22s ease;box-shadow:0 0 60px rgba(2,6,23,.6);height:100dvh}
+  html[dir=ltr] .sidebar{transform:translateX(-105%)}
+  body.sb-open .sidebar{transform:translateX(0)}
+  .burger{display:inline-flex}
+  .sb-close{display:inline-flex}
+  .sb-overlay{display:block;position:fixed;inset:0;background:rgba(2,6,23,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);z-index:35;opacity:0;pointer-events:none;transition:opacity .2s}
+  body.sb-open .sb-overlay{opacity:1;pointer-events:auto}
+}
+@media(max-width:900px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  .topbar{padding:10px 14px}
+  .content{padding:16px 14px 24px;gap:14px}
+  .tb-title h1{font-size:16.5px}
+  .stats{grid-template-columns:1fr 1fr}
+  .bar-row{grid-template-columns:minmax(80px,1fr) minmax(60px,2fr) auto}
+  .tbl .cd code{font-size:12px}
+  .login-card{padding:26px 20px}
+  .foot{padding:12px 14px}
+}
+@media(max-width:420px){
+  .stats{grid-template-columns:1fr}
+  .topbar{padding:8px 10px;gap:8px}
+  .content{padding:12px 10px 20px}
+  .glass{padding:14px}
+  .seg button{padding:6px 9px;font-size:12px}
+  .bar-row{gap:8px}
+}
 </style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 512 512">
-<defs>
-<linearGradient id="lgBg" x1=".08" y1="0" x2=".92" y2="1"><stop offset="0" stop-color="#0B4189"/><stop offset=".4" stop-color="#06254F"/><stop offset=".75" stop-color="#04173A"/><stop offset="1" stop-color="#01091B"/></linearGradient>
-<radialGradient id="lgHalo" cx=".44" cy=".26" r=".68"><stop offset="0" stop-color="#63CCFF" stop-opacity=".42"/><stop offset=".55" stop-color="#2F7BFF" stop-opacity=".12"/><stop offset="1" stop-color="#2F7BFF" stop-opacity="0"/></radialGradient>
-<linearGradient id="lgBub" gradientUnits="userSpaceOnUse" x1="120" y1="110" x2="420" y2="380"><stop offset="0" stop-color="#7FDFFF"/><stop offset=".26" stop-color="#43A8FF"/><stop offset=".66" stop-color="#2569F4"/><stop offset="1" stop-color="#123CA8"/></linearGradient>
-<linearGradient id="lgGloss" gradientUnits="userSpaceOnUse" x1="256" y1="112" x2="256" y2="250"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".46"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
-<linearGradient id="lgPlay" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".72" stop-color="#F4FCFF"/><stop offset="1" stop-color="#CDECFF"/></linearGradient>
-<linearGradient id="lgBadge" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#F2FDFF"/><stop offset=".45" stop-color="#A8E9FF"/><stop offset="1" stop-color="#4F9EFF"/></linearGradient>
-<clipPath id="lgClip"><circle cx="396" cy="396" r="72"/></clipPath>
-</defs>
-<rect width="512" height="512" rx="116" fill="url(#lgBg)"/>
-<rect width="512" height="512" rx="116" fill="url(#lgHalo)"/>
-<path d="M168 336 L146 424 C142 440 154 449 168 440 L252 352 Z" fill="url(#lgBub)"/>
-<rect x="84" y="112" width="344" height="244" rx="70" fill="url(#lgBub)"/>
-<path d="M84 182 A70 70 0 0 1 154 112 H358 A70 70 0 0 1 428 182 V214 C332 178 180 178 84 216 Z" fill="url(#lgGloss)"/>
-<path d="M84 182 A70 70 0 0 1 154 112 H358 A70 70 0 0 1 428 182" fill="none" stroke="#E2FAFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
-<path d="M212 168 L212 304 L334 236 Z" fill="url(#lgPlay)" stroke="url(#lgPlay)" stroke-width="22" stroke-linejoin="round"/>
-<path d="M228 194 L228 278 L310 236 Z" fill="#2F86FF" opacity=".18"/>
-<circle cx="396" cy="396" r="80" fill="#071B3D" stroke="#071B3D" stroke-width="14"/>
-<circle cx="396" cy="396" r="72" fill="url(#lgBadge)"/>
-<g clip-path="url(#lgClip)" fill="#08224C"><circle cx="396" cy="373" r="26"/><path d="M338 474 C338 418 360 396 396 396 C432 396 454 418 454 474 Z"/></g>
-</symbol></svg>
-<div class="wrap">
-<div id="vLogin" class="login glass">
-  <svg style="width:58px;height:58px"><use href="#lg"/></svg>
-  <h1 class="bn">SENParty</h1>
-  <p class="muted">پنل مدیریت</p>
-  <input id="keyIn" type="password" placeholder="کلید مدیریت (ADMIN_KEY)" autocomplete="off" dir="ltr">
-  <button class="btn wide" id="keyGo">ورود</button>
-  <div class="err" id="keyErr"></div>
-</div>
-<div id="vMain" class="hide">
-  <div class="row" style="justify-content:space-between;margin-bottom:12px">
-    <div class="row" style="gap:8px"><svg style="width:34px;height:34px"><use href="#lg"/></svg><b style="font-size:19px" id="ttl">SENParty · مدیریت</b></div>
-    <div class="row"><button class="ib" id="refresh" title="تازه‌سازی">🔄</button><button class="ib" id="thm" title="تم">🌓</button><button class="ib" id="out" title="خروج">🚪</button></div>
+<body class="">
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="lg" viewBox="0 0 512 512">
+    <defs>
+      <linearGradient id="lgBg" x1=".08" y1="0" x2=".92" y2="1"><stop offset="0" stop-color="#0B4189"/><stop offset=".4" stop-color="#06254F"/><stop offset=".75" stop-color="#04173A"/><stop offset="1" stop-color="#01091B"/></linearGradient>
+      <radialGradient id="lgHalo" cx=".44" cy=".26" r=".68"><stop offset="0" stop-color="#63CCFF" stop-opacity=".42"/><stop offset=".55" stop-color="#2F7BFF" stop-opacity=".12"/><stop offset="1" stop-color="#2F7BFF" stop-opacity="0"/></radialGradient>
+      <linearGradient id="lgBub" gradientUnits="userSpaceOnUse" x1="120" y1="110" x2="420" y2="380"><stop offset="0" stop-color="#7FDFFF"/><stop offset=".26" stop-color="#43A8FF"/><stop offset=".66" stop-color="#2569F4"/><stop offset="1" stop-color="#123CA8"/></linearGradient>
+      <linearGradient id="lgGloss" gradientUnits="userSpaceOnUse" x1="256" y1="112" x2="256" y2="250"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".46"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+      <linearGradient id="lgPlay" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".72" stop-color="#F4FCFF"/><stop offset="1" stop-color="#CDECFF"/></linearGradient>
+      <linearGradient id="lgBadge" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#F2FDFF"/><stop offset=".45" stop-color="#A8E9FF"/><stop offset="1" stop-color="#4F9EFF"/></linearGradient>
+      <clipPath id="lgClip"><circle cx="396" cy="396" r="72"/></clipPath>
+    </defs>
+    <rect width="512" height="512" rx="116" fill="url(#lgBg)"/>
+    <rect width="512" height="512" rx="116" fill="url(#lgHalo)"/>
+    <path d="M168 336 L146 424 C142 440 154 449 168 440 L252 352 Z" fill="url(#lgBub)"/>
+    <rect x="84" y="112" width="344" height="244" rx="70" fill="url(#lgBub)"/>
+    <path d="M84 182 A70 70 0 0 1 154 112 H358 A70 70 0 0 1 428 182 V214 C332 178 180 178 84 216 Z" fill="url(#lgGloss)"/>
+    <path d="M84 182 A70 70 0 0 1 154 112 H358 A70 70 0 0 1 428 182" fill="none" stroke="#E2FAFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <path d="M212 168 L212 304 L334 236 Z" fill="url(#lgPlay)" stroke="url(#lgPlay)" stroke-width="22" stroke-linejoin="round"/>
+    <path d="M228 194 L228 278 L310 236 Z" fill="#2F86FF" opacity=".18"/>
+    <circle cx="396" cy="396" r="80" fill="#071B3D" stroke="#071B3D" stroke-width="14"/>
+    <circle cx="396" cy="396" r="72" fill="url(#lgBadge)"/>
+    <g clip-path="url(#lgClip)" fill="#08224C"><circle cx="396" cy="373" r="26"/><path d="M338 474 C338 418 360 396 396 396 C432 396 454 418 454 474 Z"/></g>
+  </symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.6 2.5-5.5 5.5-5.5s5.5 1.9 5.5 5.5"/><path d="M16 5.6a3.2 3.2 0 0 1 0 6.2"/><path d="M17.4 14.9c2.1.6 3.6 2.3 3.6 5.1"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><path d="M10.6 10.6 20 20M16 16l2-2M13.5 13.5l2-2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M4.2 7.5l2.1 1.2M17.7 15.3l2.1 1.2M4.2 16.5l2.1-1.2M17.7 8.7l2.1-1.2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 20H3Z"/><path d="M12 9v5"/><circle cx="12" cy="17.2" r=".6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M8.2 8.5c2.1 0 3.1 3.5 5.2 3.5s3.6-3.5 5.7-3.5a3.5 3.5 0 0 1 0 7c-2.1 0-3.6-3.5-5.7-3.5s-3.1 3.5-5.2 3.5a3.5 3.5 0 0 1 0-7Z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="12" rx="2"/><path d="M3.5 13h17M12 8.5V21"/><path d="M12 8.5C10 8.5 7 7.8 7 5.7A2.2 2.2 0 0 1 11 4.6c1 1.2 1 3.9 1 3.9ZM12 8.5c2 0 5-.7 5-2.8a2.2 2.2 0 0 0-4-1.1c-1 1.2-1 3.9-1 3.9Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.6-3.2 7.8-8 9-4.8-1.2-8-4.4-8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/></symbol>
+  <symbol id="i-chevron-start" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-end" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 18 12-12"/></symbol>
+</svg>
+
+<div class="login-screen" id="vLogin">
+  <div class="login-top">
+    <div class="brand-mini">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#lg"/></svg>
+      <b class="bn">SENParty</b>
+    </div>
+    <div class="seg lang-seg" id="langSeg2">
+      <button type="button" data-lang="fa">FA</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ar">AR</button>
+    </div>
+    <button class="ib" id="thmLogin" type="button" data-i18n-title="theme" aria-label="theme">
+      <svg class="i"><use class="theme-ic" href="#i-moon"/></svg>
+    </button>
   </div>
-  <nav class="tabs">
-    <button data-tab="users" class="on"><em>👤</em>لایسنس‌ها</button>
-    <button data-tab="orders"><em>🧾</em>سفارش‌ها</button>
-    <button data-tab="codes"><em>🔑</em>کدها</button>
-    <button data-tab="make"><em>➕</em>ساخت</button>
-    <button data-tab="set"><em>⚙️</em>تنظیمات</button>
-  </nav>
-  <section id="tUsers">
-    <div class="stats" id="stats"></div>
-    <div class="field"><input id="q" placeholder="جست‌وجوی نام کاربر یا کد لایسنس..." autocomplete="off"></div>
-    <div id="uList"></div>
-  </section>
-  <section id="tOrders" class="hide"><div class="glass" id="oStats" style="margin-bottom:12px"></div><div id="oList"></div></section>
-  <section id="tCodes" class="hide">
-    <div class="row" style="margin-bottom:10px">
-      <div class="seg" id="cf"><button data-cf="free" class="on">آزاد</button><button data-cf="used">استفاده‌شده</button><button data-cf="all">همه</button></div>
-      <button id="copyFree" style="margin-inline-start:auto">📋 کپی کدهای آزاد</button>
-    </div>
-    <div id="cList"></div>
-  </section>
-  <section id="tMake" class="hide">
-    <div class="glass">
-      <h3>ساخت کد فعال‌سازی</h3>
-      <div class="grid2">
-        <div class="field"><label>تعداد روز اشتراک</label><input id="gDays" type="number" value="30" min="1" max="3650"></div>
-        <div class="field"><label>تعداد کد (حداکثر ۱۰۰)</label><input id="gCount" type="number" value="1" min="1" max="100"></div>
+  <div class="login-center">
+    <div class="login-card">
+      <svg class="login-logo" viewBox="0 0 512 512" aria-hidden="true"><use href="#lg"/></svg>
+      <h1 class="bn">SENParty</h1>
+      <div class="login-sub" data-i18n="loginSub">کلید مدیریت را وارد کن</div>
+      <div class="status-chip"><span class="dot ok"></span><span data-i18n="loginOk">اتصال امن</span></div>
+      <div class="field" style="text-align:start;margin:4px 0 0">
+        <label for="keyIn" data-i18n="keyPh">کلید مدیریت (ADMIN_KEY)</label>
+        <div class="pw">
+          <input id="keyIn" type="password" autocomplete="off" dir="ltr" data-i18n-ph="keyPh" placeholder="کلید مدیریت (ADMIN_KEY)">
+          <button type="button" id="keyEye" aria-label="show"><svg class="i"><use href="#i-eye"/></svg></button>
+        </div>
       </div>
-      <button class="btn" id="gGo">ساخت کد</button>
-      <textarea id="gOut" class="hide" readonly style="margin-top:10px"></textarea>
-      <button id="gCopy" class="hide" style="margin-top:8px">📋 کپی همه</button>
+      <button class="btn" id="keyGo" type="button"><svg class="i"><use href="#i-shield"/></svg><span data-i18n="loginBtn">ورود</span></button>
+      <div class="err" id="keyErr"></div>
+      <div class="login-foot" data-i18n="footNote">SENParty · پنل مدیریت</div>
     </div>
-    <div class="glass">
-      <h3>ساخت کاربر</h3>
-      <div class="grid2">
-        <div class="field"><label>نام کاربری</label><input id="cName" dir="ltr" autocomplete="off"></div>
-        <div class="field"><label>رمز (حداقل ۶ کاراکتر)</label><input id="cPass" dir="ltr" autocomplete="off"></div>
-      </div>
-      <div class="field"><label>روز اشتراک (۰ = بدون اشتراک، ۳۶۵۰۰ = نامحدود)</label><input id="cDays" type="number" value="30" min="0"></div>
-      <button class="btn" id="cGo">ساخت کاربر</button>
-      <div class="err" id="cErr"></div>
-    </div>
-  </section>
-  <section id="tSet" class="hide">
-    <div class="glass">
-      <h3>🏷️ نام و متن‌های برنامه</h3>
-      <p class="muted small" style="margin-bottom:10px">برای همهٔ کاربران (وب، ویندوز، اندروید آنلاین) در همهٔ بخش‌های برنامه اعمال می‌شود، حداکثر یک دقیقه بعد. فیلد خالی انگلیسی یا عربی = همان متن فارسی؛ فیلد خالی فارسی = متن پیش‌فرض.</p>
-      <div class="prev"><b id="pvB">SENParty</b><span id="pvP">قدرت گرفته از اسماعیل</span></div>
-      <div class="sub">نام برنامه</div>
-      <div class="grid3">
-        <div class="field"><label>فارسی</label><input id="s_brand" maxlength="30" placeholder="SENParty"></div>
-        <div class="field"><label>English</label><input id="s_brandEn" dir="ltr" maxlength="30" placeholder="SENParty"></div>
-        <div class="field"><label>عربی</label><input id="s_brandAr" maxlength="30" placeholder="SENParty"></div>
-      </div>
-      <div class="sub">متن «قدرت گرفته از …» (پایین تنظیمات)</div>
-      <div class="grid3">
-        <div class="field"><label>فارسی</label><input id="s_power" maxlength="80" placeholder="قدرت گرفته از اسماعیل"></div>
-        <div class="field"><label>English</label><input id="s_powerEn" dir="ltr" maxlength="80" placeholder="Powered by Ismail"></div>
-        <div class="field"><label>عربی</label><input id="s_powerAr" maxlength="80" placeholder="مدعوم من إسماعيل"></div>
-      </div>
-      <div class="sub">متن‌های دیگر</div>
-      <div class="field"><label>متن تماس در صفحهٔ فعال‌سازی اشتراک</label><input id="s_contact" maxlength="300" placeholder="مثلاً: برای خرید به @آیدی پیام بده"></div>
-      <div class="field"><label>آدرس سایت (دکمهٔ «دیدن سایت ما» در نسخهٔ رایگان به این آدرس می‌رود؛ باید با https:// شروع شود؛ خالی = آدرس پیش‌فرض)</label><input id="s_site" dir="ltr" maxlength="200" placeholder="https://example.com"></div>
-      <button class="btn" id="sSave">ذخیره</button>
-    </div>
-    <div class="glass">
-      <h3>🎨 ظاهر این پنل</h3>
-      <p class="muted small" style="margin-bottom:10px">فقط روی همین دستگاه ذخیره می‌شود.</p>
-      <div class="field"><label>تم</label><div class="seg" id="lTh"><button data-v="dark">تیره</button><button data-v="light">روشن</button></div></div>
-      <div class="field"><label>رنگ اصلی</label><div class="sw" id="lAc"></div></div>
-      <div class="grid2">
-        <div class="field"><label>فونت</label><select id="lFt"></select></div>
-        <div class="field"><label>اندازهٔ نوشته</label><div class="seg" id="lSz"><button data-v="0">کوچک</button><button data-v="1">متوسط</button><button data-v="2">بزرگ</button></div></div>
-      </div>
-      <button id="lReset">بازگشت به پیش‌فرض</button>
-    </div>
-    <div class="glass">
-      <h3>📲 نصب مثل برنامه</h3>
-      <p class="muted small" style="margin-bottom:10px">پنل با آیکن و پنجرهٔ جدا نصب می‌شود (ویندوز: Chrome یا Edge؛ اندروید: Chrome).</p>
-      <button class="btn" id="inst" hidden>📲 نصب پنل</button>
-      <p class="muted small" id="instHelp">اگر دکمهٔ نصب نیامد: در Chrome منوی ⋮ ← «Install app» یا «Add to Home screen»؛ در Edge منوی ⋯ ← Apps ← Install this site as an app.</p>
-    </div>
-  </section>
+  </div>
 </div>
+
+<div class="app" id="appShell">
+  <aside class="sidebar" id="sb">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 512 512" aria-hidden="true"><use href="#lg"/></svg>
+      <div class="brand-t"><b class="bn">SENParty</b><span data-i18n="admin">پنل مدیریت</span></div>
+      <button class="sb-close" id="sbClose" type="button" aria-label="close"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <nav class="tabs" id="nav">
+      <button type="button" data-tab="users" class="on"><em><svg class="i"><use href="#i-grid"/></svg></em><span data-i18n="navDash">داشبورد</span></button>
+      <button type="button" data-tab="orders"><em><svg class="i"><use href="#i-receipt"/></svg></em><span data-i18n="navOrders">سفارش‌ها</span></button>
+      <button type="button" data-tab="codes"><em><svg class="i"><use href="#i-key"/></svg></em><span data-i18n="navCodes">کدها</span></button>
+      <button type="button" data-tab="make"><em><svg class="i"><use href="#i-plus"/></svg></em><span data-i18n="navMake">ساخت</span></button>
+      <button type="button" data-tab="set"><em><svg class="i"><use href="#i-settings"/></svg></em><span data-i18n="navSet">تنظیمات</span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="side-note"><span class="dot ok"></span><span data-i18n="online">آنلاین</span></div>
+      <button class="btn btn-ghost btn-sm" id="out" type="button"><svg class="i"><use href="#i-logout"/></svg><span data-i18n="logout">خروج</span></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="burger" id="burger" type="button" aria-label="menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <div class="tb-title">
+        <h1 id="pageTitle">داشبورد</h1>
+        <div class="tb-sub"><span id="pageSub"></span><span class="sep"></span><span id="pageTime"></span></div>
+      </div>
+      <div class="top-actions">
+        <div class="seg lang-seg" id="langSeg">
+          <button type="button" data-lang="fa">FA</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="ar">AR</button>
+        </div>
+        <button class="ib" id="thm" type="button" data-i18n-title="theme" aria-label="theme"><svg class="i"><use class="theme-ic" href="#i-moon"/></svg></button>
+        <button class="ib" id="refresh" type="button" data-i18n-title="refresh" aria-label="refresh"><svg class="i"><use href="#i-refresh"/></svg></button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="errbar hide" id="errBar"><svg class="i"><use href="#i-alert"/></svg><span id="errTxt">خطا</span><button type="button" class="btn btn-ghost btn-sm" id="errRetry"><svg class="i"><use href="#i-refresh"/></svg><span data-i18n="refresh">تازه‌سازی</span></button></div>
+      <div id="vMain" class="hide">
+        <section id="tUsers">
+          <div class="stats" id="stats"></div>
+          <div class="grid2" style="margin-top:12px">
+            <div class="glass">
+              <div class="section-head"><h2 data-i18n="distTitle">توزیع وضعیت</h2></div>
+              <p class="hint" data-i18n="distSub">نسبت کاربران در هر وضعیت</p>
+              <div id="dist" style="margin-top:6px"></div>
+            </div>
+            <div class="glass">
+              <div class="section-head"><h2 data-i18n="recentTitle">رویدادهای اخیر</h2></div>
+              <p class="hint" data-i18n="recentSub">آخرین سفارش‌ها و کدها</p>
+              <div class="events" id="events" style="margin-top:8px"></div>
+            </div>
+          </div>
+          <div class="glass" style="margin-top:12px">
+            <div class="section-head">
+              <h2 data-i18n="usersTitle">کاربران و لایسنس‌ها</h2>
+            </div>
+            <div class="toolbar">
+              <div class="search">
+                <svg class="i"><use href="#i-search"/></svg>
+                <input id="q" type="text" autocomplete="off" data-i18n-ph="searchPh" placeholder="جست‌وجوی نام کاربر یا کد لایسنس...">
+              </div>
+              <select id="uFilter" style="width:auto;min-width:150px">
+                <option value="all" data-i18n="filterAll">همه</option>
+                <option value="active" data-i18n="stActive">فعال</option>
+                <option value="soon" data-i18n="stSoon">رو به پایان</option>
+                <option value="expired" data-i18n="stExpired">منقضی</option>
+                <option value="unl" data-i18n="stUnl">نامحدود</option>
+              </select>
+              <details class="menu">
+                <summary class="btn btn-ghost btn-sm"><svg class="i"><use href="#i-download"/></svg><span data-i18n="export">خروجی</span></summary>
+                <div class="menu-pop">
+                  <button type="button" class="btn btn-ghost btn-sm" id="expCopy"><svg class="i"><use href="#i-copy"/></svg><span data-i18n="exportCsv">کپی CSV</span></button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="expDl"><svg class="i"><use href="#i-download"/></svg><span data-i18n="downloadCsv">دانلود CSV</span></button>
+                </div>
+              </details>
+            </div>
+            <div class="chips" id="uChips"></div>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr>
+                  <th class="chk"><input type="checkbox" id="uAll" aria-label="select all"></th>
+                  <th data-i18n="thUser">کاربر</th>
+                  <th data-i18n="thStatus">وضعیت</th>
+                  <th data-i18n="thLeft">مانده</th>
+                  <th data-i18n="thEnd">پایان</th>
+                  <th data-i18n="thCodes">کد لایسنس</th>
+                  <th data-i18n="thActions">عملیات</th>
+                </tr></thead>
+                <tbody id="uBody"></tbody>
+              </table>
+            </div>
+            <div class="bulk hide" id="uBulk">
+              <svg class="i"><use href="#i-check"/></svg><span><span class="n" id="uBulkN">0</span> <span data-i18n="selected">انتخاب‌شده</span></span>
+              <span class="sp"></span>
+              <button type="button" class="btn btn-sm" id="uBulkAdd"><svg class="i"><use href="#i-plus"/></svg><span data-i18n="addDaysSel">۳۰ روز افزودن</span></button>
+              <button type="button" class="btn btn-ghost btn-sm" id="uBulkClear"><span data-i18n="cancel">انصراف</span></button>
+            </div>
+            <div class="pager" id="uPager"></div>
+          </div>
+        </section>
+
+        <section id="tOrders" class="hide">
+          <div class="glass">
+            <div class="section-head">
+              <h2 data-i18n="ordersTitle">سفارش‌ها</h2>
+              <span class="sp"></span>
+              <select id="oFilter" style="width:auto;min-width:150px">
+                <option value="all" data-i18n="filterAll">همه</option>
+                <option value="paid" data-i18n="oPaid">پرداخت‌شده</option>
+                <option value="pending" data-i18n="oPending">در انتظار</option>
+                <option value="expired" data-i18n="oExpired">منقضی</option>
+              </select>
+            </div>
+            <div id="oStats" class="row" style="margin-bottom:8px"></div>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr>
+                  <th data-i18n="thUser">کاربر</th>
+                  <th data-i18n="thMonths">ماه</th>
+                  <th data-i18n="thAmount">مبلغ</th>
+                  <th data-i18n="thStatus">وضعیت</th>
+                  <th data-i18n="thTime">زمان</th>
+                  <th data-i18n="thActions">عملیات</th>
+                </tr></thead>
+                <tbody id="oBody"></tbody>
+              </table>
+            </div>
+            <div class="pager" id="oPager"></div>
+          </div>
+        </section>
+
+        <section id="tCodes" class="hide">
+          <div class="glass">
+            <div class="section-head">
+              <h2 data-i18n="codesTitle">کدهای فعال‌سازی</h2>
+              <span class="sp"></span>
+              <div class="seg" id="cf">
+                <button type="button" data-cf="free" class="on" data-i18n="cFree">آزاد</button>
+                <button type="button" data-cf="used" data-i18n="cUsed">استفاده‌شده</button>
+                <button type="button" data-cf="all" data-i18n="cAll">همه</button>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="copyFree"><svg class="i"><use href="#i-copy"/></svg><span data-i18n="copyFree">کپی کدهای آزاد</span></button>
+            </div>
+            <div class="lic" id="licBox"></div>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr>
+                  <th data-i18n="thCode">کد</th>
+                  <th data-i18n="thDays">روز</th>
+                  <th data-i18n="thStatus">وضعیت</th>
+                  <th data-i18n="thUsedBy">استفاده‌کننده</th>
+                  <th data-i18n="thActions">عملیات</th>
+                </tr></thead>
+                <tbody id="cBody"></tbody>
+              </table>
+            </div>
+            <div class="pager" id="cPager"></div>
+          </div>
+        </section>
+
+        <section id="tMake" class="hide">
+          <div class="glass">
+            <div class="section-head"><h2 data-i18n="makeCode">ساخت کد فعال‌سازی</h2></div>
+            <div class="grid2">
+              <div class="field"><label for="gDays" data-i18n="daysSub">تعداد روز اشتراک</label><input id="gDays" type="number" value="30" min="1" max="3650"></div>
+              <div class="field"><label for="gCount" data-i18n="count">تعداد کد (حداکثر ۱۰۰)</label><input id="gCount" type="number" value="1" min="1" max="100"></div>
+            </div>
+            <button class="btn" id="gGo" type="button"><svg class="i"><use href="#i-plus"/></svg><span data-i18n="genBtn">ساخت کد</span></button>
+            <textarea id="gOut" class="hide" readonly style="margin-top:10px"></textarea>
+            <button class="btn btn-ghost btn-sm hide" id="gCopy" type="button" style="margin-top:8px"><svg class="i"><use href="#i-copy"/></svg><span data-i18n="copyAll">کپی همه</span></button>
+          </div>
+          <div class="glass">
+            <div class="section-head"><h2 data-i18n="makeUser">ساخت کاربر</h2></div>
+            <div class="grid2">
+              <div class="field"><label for="cName" data-i18n="userPh">نام کاربری</label><input id="cName" type="text" dir="ltr" autocomplete="off"></div>
+              <div class="field"><label for="cPass" data-i18n="passPh">رمز (حداقل ۶ کاراکتر)</label><input id="cPass" type="text" dir="ltr" autocomplete="off"></div>
+            </div>
+            <div class="field"><label for="cDays" data-i18n="userDays">روز اشتراک (۰ = بدون اشتراک، ۳۶۵۰۰ = نامحدود)</label><input id="cDays" type="number" value="30" min="0"></div>
+            <button class="btn" id="cGo" type="button"><svg class="i"><use href="#i-plus"/></svg><span data-i18n="createUserBtn">ساخت کاربر</span></button>
+            <div class="err" id="cErr"></div>
+          </div>
+        </section>
+
+        <section id="tSet" class="hide">
+          <div class="glass">
+            <div class="section-head"><h2 data-i18n="brandSec">نام و متن‌های برنامه</h2></div>
+            <p class="hint" data-i18n="brandDesc">برای همهٔ کاربران (وب، ویندوز، اندروید آنلاین) در همهٔ بخش‌های برنامه اعمال می‌شود، حداکثر یک دقیقه بعد.</p>
+            <div class="prev" style="text-align:center;padding:14px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px dashed var(--border);margin:12px 0">
+              <b id="pvB" style="display:block;font-size:20px;background:linear-gradient(135deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent">SENParty</b>
+              <span id="pvP" style="color:var(--muted);font-size:13px">قدرت گرفته از اسماعیل</span>
+            </div>
+            <div class="sub" data-i18n="brandName">نام برنامه</div>
+            <div class="grid3">
+              <div class="field"><label for="s_brand">فارسی</label><input id="s_brand" maxlength="30" placeholder="SENParty"></div>
+              <div class="field"><label for="s_brandEn">English</label><input id="s_brandEn" dir="ltr" maxlength="30" placeholder="SENParty"></div>
+              <div class="field"><label for="s_brandAr">العربية</label><input id="s_brandAr" maxlength="30" placeholder="SENParty"></div>
+            </div>
+            <div class="sub" data-i18n="powerSec">متن «قدرت گرفته از …»</div>
+            <div class="grid3">
+              <div class="field"><label for="s_power">فارسی</label><input id="s_power" maxlength="80" placeholder="قدرت گرفته از اسماعیل"></div>
+              <div class="field"><label for="s_powerEn">English</label><input id="s_powerEn" dir="ltr" maxlength="80" placeholder="Powered by Ismail"></div>
+              <div class="field"><label for="s_powerAr">العربية</label><input id="s_powerAr" maxlength="80" placeholder="مدعوم من إسماعيل"></div>
+            </div>
+            <div class="sub" data-i18n="otherSec">متن‌های دیگر</div>
+            <div class="field"><label for="s_contact" data-i18n="contactLbl">متن تماس در صفحهٔ فعال‌سازی اشتراک</label><input id="s_contact" maxlength="300" placeholder="مثلاً: برای خرید به آیدی تلگرام پیام بده"></div>
+            <div class="field"><label for="s_site" data-i18n="siteLbl">آدرس سایت (با https://)</label><input id="s_site" maxlength="300" dir="ltr" placeholder="https://example.com"></div>
+            <button class="btn" id="sSave" type="button"><svg class="i"><use href="#i-check"/></svg><span data-i18n="saveBtn">ذخیره</span></button>
+          </div>
+
+          <div class="glass">
+            <div class="section-head"><h2 data-i18n="apprSec">نمایش</h2></div>
+            <div class="switch-row">
+              <div>
+                <div class="lbl" style="font-size:13px;font-weight:600;color:var(--text-soft)" data-i18n="darkSwitch">حالت تیره</div>
+                <div class="hint" data-i18n="themeHint">بین تم تیره و روشن جابه‌جا شو.</div>
+              </div>
+              <input class="sw" type="checkbox" id="darkSwitch">
+            </div>
+          </div>
+
+          <div class="glass">
+            <div class="section-head"><h2 data-i18n="installSec">نصب مثل برنامه</h2></div>
+            <p class="hint" data-i18n="installDesc">پنل با آیکن و پنجرهٔ جدا نصب می‌شود (Chrome یا Edge).</p>
+            <button class="btn" id="inst" type="button" hidden><svg class="i"><use href="#i-download"/></svg><span data-i18n="installBtn">نصب پنل</span></button>
+            <p class="hint" id="instHelp" style="margin-top:8px" data-i18n="installHelp">اگر دکمهٔ نصب نیامد: منوی مرورگر ← Install app یا Add to Home screen.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="l"><span class="dot ok"></span><b class="bn">SENParty</b><span data-i18n="footNote">SENParty · پنل مدیریت</span></div>
+      <span>Sapphire</span>
+    </footer>
+  </div>
 </div>
-<div id="toast"><span></span></div>
+<div class="sb-overlay" id="sbOverlay"></div>
+<div class="toast" id="toast"><span></span></div>
+<div id="modalHost"></div>
+
 <script>
 (()=>{
 'use strict';
-const $=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)];
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const html=document.documentElement;
 const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fa=(n)=>Number(n).toLocaleString('fa-IR');
-const en=(s)=>String(s).replace(/[۰-۹]/g,(d)=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,(d)=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-const DAY=864e5,UNL=20000,SOON=7,ORD=3*36e5;
-let key=sessionStorage.getItem('sen-ak')||'',users=[],codes=[],orders=[],flt='all',cflt='free',q='';
-const ERR={taken:'این نام کاربری قبلاً هست',bad_username:'نام کاربری باید ۳ تا ۲۰ حرف باشد',short_pass:'رمز حداقل ۶ کاراکتر باشد',nf:'پیدا نشد',net:'اتصال برقرار نیست',unauthorized:'کلید اشتباه است',server:'خطای سرور',done:'این سفارش قبلاً پرداخت شده'};
-function toast(m){const s=$('#toast span');s.textContent=m;s.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>s.classList.remove('on'),2200)}
+const LS_THEME='esmairo_hub_admin_theme', LS_LANG='esmairo_hub_admin_lang', SK='sen-ak';
+const I18N={
+fa:{
+ admin:'پنل مدیریت', online:'آنلاین', logout:'خروج', refresh:'تازه‌سازی', theme:'تم', close:'بستن',
+ navDash:'داشبورد', navOrders:'سفارش‌ها', navCodes:'کدها', navMake:'ساخت', navSet:'تنظیمات',
+ pageDashSub:'نمای کلی کاربران و وضعیت اشتراک‌ها', pageOrdersSub:'سفارش‌های پرداخت USDT', pageCodesSub:'کدهای فعال‌سازی', pageMakeSub:'ساخت کد و کاربر تازه', pageSetSub:'نام، متن‌ها و نصب پنل',
+ loginSub:'کلید مدیریت را وارد کن', keyPh:'کلید مدیریت (ADMIN_KEY)', loginBtn:'ورود', loginOk:'اتصال امن',
+ errAuth:'کلید مدیریت درست نیست', errNet:'اتصال برقرار نیست', errServer:'خطای سرور', errTaken:'این نام کاربری قبلاً هست', errBadUser:'نام کاربری باید ۳ تا ۲۰ حرف باشد', errShortPass:'رمز حداقل ۶ کاراکتر باشد', errNf:'پیدا نشد',
+ kAll:'همه کاربران', kActive:'فعال', kSoon:'رو به پایان', kExpired:'منقضی', kUnl:'نامحدود', kCodes:'کدها', kFree:'کد آزاد', kPaid:'سفارش پرداخت‌شده',
+ distTitle:'توزیع وضعیت', distSub:'نسبت کاربران در هر وضعیت', recentTitle:'رویدادهای اخیر', recentSub:'آخرین سفارش‌ها و کدها', noEvents:'رویدادی نیست',
+ usersTitle:'کاربران و لایسنس‌ها', searchPh:'جست‌وجوی نام کاربر یا کد لایسنس...', export:'خروجی', exportCsv:'کپی CSV', downloadCsv:'دانلود CSV', filterAll:'همه',
+ thUser:'کاربر', thStatus:'وضعیت', thLeft:'مانده', thEnd:'پایان', thCodes:'کد لایسنس', thActions:'عملیات', thCode:'کد', thDays:'روز', thUsedBy:'استفاده‌کننده', thAmount:'مبلغ', thMonths:'ماه', thTime:'زمان',
+ stActive:'فعال', stSoon:'رو به پایان', stExpired:'منقضی', stUnl:'نامحدود', trial:'آزمایشی', days:'روز', noUsers:'کاربری پیدا نشد', noCodes:'کدی نیست', noOrders:'هنوز سفارشی نیست',
+ selected:'انتخاب‌شده', addDaysSel:'۳۰ روز افزودن', bulkDone:'برای انتخاب‌شده‌ها اعمال شد', actAdd30:'+۳۰ روز', actCustom:'روز دلخواه', actExact:'تنظیم دقیق روز', actUnl:'نامحدود', actPass:'تغییر رمز', actRevoke:'لغو اشتراک', actDel:'حذف کاربر',
+ copy:'کپی', copied:'کپی شد', copyFail:'کپی نشد؛ دستی کپی کن', done:'انجام شد', confirm:'تأیید', cancel:'انصراف',
+ confirmRevoke:'اشتراک «{n}» لغو شود؟', confirmDel:'کاربر «{n}» برای همیشه حذف شود؟', confirmDelCode:'این کد حذف شود؟', confirmOrderOk:'پرداخت این سفارش دستی تأیید و اشتراک فعال شود؟', confirmOrderDel:'این سفارش حذف شود؟',
+ promptDays:'چند روز اضافه شود؟ (برای کم کردن، عدد منفی بنویس)', promptExact:'از امروز دقیقاً چند روز؟ (۰ = لغو اشتراک)', promptExactUnl:'به چند روز محدود شود؟ (از امروز)', promptPass:'رمز جدید (حداقل ۶ کاراکتر)', badNum:'عدد درست وارد کن',
+ codesTitle:'کدهای فعال‌سازی', cFree:'آزاد', cUsed:'استفاده‌شده', cAll:'همه', copyFree:'کپی کدهای آزاد', noFree:'کد آزادی نیست', usedBy:'استفاده شد',
+ ordersTitle:'سفارش‌ها', oPaid:'پرداخت‌شده', oPending:'در انتظار', oExpired:'منقضی', oManual:'تأیید دستی', oSum:'دریافتی خودکار', oPendCount:'در انتظار', oApprove:'تأیید', oDelete:'حذف', oPaidBadge:'پرداخت شد',
+ makeCode:'ساخت کد فعال‌سازی', makeUser:'ساخت کاربر', daysSub:'تعداد روز اشتراک', count:'تعداد کد (حداکثر ۱۰۰)', genBtn:'ساخت کد', copyAll:'کپی همه', userPh:'نام کاربری', passPh:'رمز (حداقل ۶ کاراکتر)', userDays:'روز اشتراک (۰ = بدون اشتراک، ۳۶۵۰۰ = نامحدود)', createUserBtn:'ساخت کاربر', createdOk:'کاربر ساخته شد', codeOk:'کدها ساخته شد',
+ brandSec:'نام و متن‌های برنامه', brandDesc:'برای همهٔ کاربران (وب، ویندوز، اندروید آنلاین) در همهٔ بخش‌های برنامه اعمال می‌شود، حداکثر یک دقیقه بعد.', brandName:'نام برنامه', powerSec:'متن «قدرت گرفته از …»', otherSec:'متن‌های دیگر', contactLbl:'متن تماس در صفحهٔ فعال‌سازی اشتراک', siteLbl:'آدرس سایت (با https://)', saveBtn:'ذخیره', saved:'ذخیره شد؛ تا یک دقیقه بعد اعمال می‌شود', badSite:'آدرس سایت باید با https:// شروع شود',
+ apprSec:'نمایش', darkSwitch:'حالت تیره', themeHint:'بین تم تیره و روشن جابه‌جا شو.', installSec:'نصب مثل برنامه', installDesc:'پنل با آیکن و پنجرهٔ جدا نصب می‌شود (Chrome یا Edge).', installBtn:'نصب پنل', installHelp:'اگر دکمهٔ نصب نیامد: منوی مرورگر ← Install app یا Add to Home screen.',
+ footNote:'SENParty · پنل مدیریت', pageOf:'صفحه {a} از {b}', prev:'قبلی', next:'بعدی', empty:'چیزی برای نمایش نیست', total:'همه', exportEmpty:'داده‌ای برای خروجی نیست', updated:'به‌روز شد'
+},
+en:{
+ admin:'Admin panel', online:'Online', logout:'Log out', refresh:'Refresh', theme:'Theme', close:'Close',
+ navDash:'Dashboard', navOrders:'Orders', navCodes:'Codes', navMake:'Create', navSet:'Settings',
+ pageDashSub:'Users and subscriptions overview', pageOrdersSub:'USDT payment orders', pageCodesSub:'Activation codes', pageMakeSub:'Create new codes and users', pageSetSub:'Branding, texts and install',
+ loginSub:'Enter the admin key', keyPh:'Admin key (ADMIN_KEY)', loginBtn:'Sign in', loginOk:'Secure connection',
+ errAuth:'Wrong admin key', errNet:'No connection', errServer:'Server error', errTaken:'Username already taken', errBadUser:'Username must be 3–20 characters', errShortPass:'Password must be at least 6 characters', errNf:'Not found',
+ kAll:'All users', kActive:'Active', kSoon:'Ending soon', kExpired:'Expired', kUnl:'Unlimited', kCodes:'Codes', kFree:'Free codes', kPaid:'Paid orders',
+ distTitle:'Status distribution', distSub:'Share of users per status', recentTitle:'Recent events', recentSub:'Latest orders and codes', noEvents:'No events yet',
+ usersTitle:'Users & licenses', searchPh:'Search by user or license code...', export:'Export', exportCsv:'Copy CSV', downloadCsv:'Download CSV', filterAll:'All',
+ thUser:'User', thStatus:'Status', thLeft:'Remaining', thEnd:'Ends', thCodes:'License code', thActions:'Actions', thCode:'Code', thDays:'Days', thUsedBy:'Used by', thAmount:'Amount', thMonths:'Months', thTime:'Time',
+ stActive:'Active', stSoon:'Ending soon', stExpired:'Expired', stUnl:'Unlimited', trial:'Trial', days:'days', noUsers:'No users found', noCodes:'No codes', noOrders:'No orders yet',
+ selected:'selected', addDaysSel:'Add 30 days', bulkDone:'Applied to selection', actAdd30:'+30 days', actCustom:'Custom days', actExact:'Set exact days', actUnl:'Make unlimited', actPass:'Change password', actRevoke:'Revoke', actDel:'Delete user',
+ copy:'Copy', copied:'Copied', copyFail:'Copy failed', done:'Done', confirm:'Confirm', cancel:'Cancel',
+ confirmRevoke:'Revoke the subscription of “{n}”?', confirmDel:'Delete user “{n}” permanently?', confirmDelCode:'Delete this code?', confirmOrderOk:'Approve this payment manually and activate the subscription?', confirmOrderDel:'Delete this order?',
+ promptDays:'Days to add (negative to subtract)?', promptExact:'Exact days from today (0 = revoke)?', promptExactUnl:'Limit to how many days (from today)?', promptPass:'New password (at least 6 characters)', badNum:'Enter a valid number',
+ codesTitle:'Activation codes', cFree:'Free', cUsed:'Used', cAll:'All', copyFree:'Copy free codes', noFree:'No free codes', usedBy:'Used',
+ ordersTitle:'Orders', oPaid:'Paid', oPending:'Pending', oExpired:'Expired', oManual:'Manual', oSum:'Auto received', oPendCount:'Pending', oApprove:'Approve', oDelete:'Delete', oPaidBadge:'Paid',
+ makeCode:'Create activation code', makeUser:'Create user', daysSub:'Subscription days', count:'Codes (max 100)', genBtn:'Generate', copyAll:'Copy all', userPh:'Username', passPh:'Password (min 6)', userDays:'Days (0 = none, 36500 = unlimited)', createUserBtn:'Create user', createdOk:'User created', codeOk:'Codes created',
+ brandSec:'App name and texts', brandDesc:'Applies to all users (web, Windows, online Android) within a minute.', brandName:'App name', powerSec:'“Powered by” text', otherSec:'Other texts', contactLbl:'Contact text on the activation page', siteLbl:'Website URL (https://)', saveBtn:'Save', saved:'Saved; applies within a minute', badSite:'URL must start with https://',
+ apprSec:'Appearance', darkSwitch:'Dark mode', themeHint:'Switch between dark and light.', installSec:'Install as app', installDesc:'Install the panel with its own icon and window (Chrome or Edge).', installBtn:'Install', installHelp:'If the button is missing: browser menu → Install app or Add to Home screen.',
+ footNote:'SENParty · Admin panel', pageOf:'Page {a} of {b}', prev:'Prev', next:'Next', empty:'Nothing to show', total:'All', exportEmpty:'No data to export', updated:'Updated'
+},
+ar:{
+ admin:'لوحة الإدارة', online:'متصل', logout:'خروج', refresh:'تحديث', theme:'المظهر', close:'إغلاق',
+ navDash:'اللوحة', navOrders:'الطلبات', navCodes:'الأكواد', navMake:'إنشاء', navSet:'الإعدادات',
+ pageDashSub:'نظرة عامة على المستخدمين والاشتراكات', pageOrdersSub:'طلبات دفع USDT', pageCodesSub:'أكواد التفعيل', pageMakeSub:'إنشاء أكواد ومستخدمين', pageSetSub:'العلامة والنصوص والتثبيت',
+ loginSub:'أدخل مفتاح الإدارة', keyPh:'مفتاح الإدارة (ADMIN_KEY)', loginBtn:'دخول', loginOk:'اتصال آمن',
+ errAuth:'مفتاح الإدارة غير صحيح', errNet:'لا اتصال', errServer:'خطأ في الخادم', errTaken:'اسم المستخدم مستخدم', errBadUser:'اسم المستخدم 3–20 حرفًا', errShortPass:'كلمة المرور 6 أحرف على الأقل', errNf:'غير موجود',
+ kAll:'كل المستخدمين', kActive:'نشط', kSoon:'ينتهي قريبًا', kExpired:'منتهي', kUnl:'غير محدود', kCodes:'الأكواد', kFree:'أكواد حرة', kPaid:'طلبات مدفوعة',
+ distTitle:'توزيع الحالات', distSub:'نسبة المستخدمين لكل حالة', recentTitle:'الأحداث الأخيرة', recentSub:'آخر الطلبات والأكواد', noEvents:'لا أحداث',
+ usersTitle:'المستخدمون والتراخيص', searchPh:'ابحث بالاسم أو رمز الترخيص...', export:'تصدير', exportCsv:'نسخ CSV', downloadCsv:'تنزيل CSV', filterAll:'الكل',
+ thUser:'المستخدم', thStatus:'الحالة', thLeft:'المتبقي', thEnd:'الانتهاء', thCodes:'رمز الترخيص', thActions:'الإجراءات', thCode:'الكود', thDays:'أيام', thUsedBy:'المستخدم', thAmount:'المبلغ', thMonths:'الأشهر', thTime:'الوقت',
+ stActive:'نشط', stSoon:'ينتهي قريبًا', stExpired:'منتهي', stUnl:'غير محدود', trial:'تجريبي', days:'يوم', noUsers:'لا مستخدمين', noCodes:'لا أكواد', noOrders:'لا طلبات',
+ selected:'محدد', addDaysSel:'إضافة 30 يومًا', bulkDone:'تم التطبيق على المحدد', actAdd30:'+30 يومًا', actCustom:'أيام مخصصة', actExact:'ضبط دقيق', actUnl:'غير محدود', actPass:'تغيير كلمة المرور', actRevoke:'إلغاء الاشتراك', actDel:'حذف المستخدم',
+ copy:'نسخ', copied:'تم النسخ', copyFail:'فشل النسخ', done:'تم', confirm:'تأكيد', cancel:'إلغاء',
+ confirmRevoke:'إلغاء اشتراك «{n}»؟', confirmDel:'حذف المستخدم «{n}» نهائيًا؟', confirmDelCode:'حذف هذا الكود؟', confirmOrderOk:'تأكيد الدفع يدويًا وتفعيل الاشتراك؟', confirmOrderDel:'حذف هذا الطلب؟',
+ promptDays:'كم يومًا تُضاف؟ (سالب للخصم)', promptExact:'أيام من اليوم (0 = إلغاء)؟', promptExactUnl:'تقييد إلى كم يوم؟', promptPass:'كلمة مرور جديدة (6 أحرف على الأقل)', badNum:'أدخل رقمًا صحيحًا',
+ codesTitle:'أكواد التفعيل', cFree:'حر', cUsed:'مستخدم', cAll:'الكل', copyFree:'نسخ الأكواد الحرة', noFree:'لا أكواد حرة', usedBy:'مستخدم',
+ ordersTitle:'الطلبات', oPaid:'مدفوع', oPending:'قيد الانتظار', oExpired:'منتهي', oManual:'يدوي', oSum:'المستلم تلقائيًا', oPendCount:'قيد الانتظار', oApprove:'تأكيد', oDelete:'حذف', oPaidBadge:'مدفوع',
+ makeCode:'إنشاء كود تفعيل', makeUser:'إنشاء مستخدم', daysSub:'أيام الاشتراك', count:'عدد الأكواد (حد 100)', genBtn:'إنشاء', copyAll:'نسخ الكل', userPh:'اسم المستخدم', passPh:'كلمة المرور (6 أحرف)', userDays:'أيام (0 = بدون، 36500 = غير محدود)', createUserBtn:'إنشاء مستخدم', createdOk:'تم إنشاء المستخدم', codeOk:'تم إنشاء الأكواد',
+ brandSec:'اسم التطبيق ونصوصه', brandDesc:'يُطبق على كل المستخدمين خلال دقيقة.', brandName:'اسم التطبيق', powerSec:'نص «مدعوم من»', otherSec:'نصوص أخرى', contactLbl:'نص التواصل في صفحة التفعيل', siteLbl:'رابط الموقع (https://)', saveBtn:'حفظ', saved:'تم الحفظ؛ يُطبق خلال دقيقة', badSite:'يجب أن يبدأ الرابط بـ https://',
+ apprSec:'المظهر', darkSwitch:'الوضع الداكن', themeHint:'بدّل بين الداكن والفاتح.', installSec:'التثبيت كتطبيق', installDesc:'ثبّت اللوحة بأيقونة ونافذة مستقلة (Chrome أو Edge).', installBtn:'تثبيت', installHelp:'إن لم يظهر الزر: قائمة المتصفح ← Install app أو Add to Home Screen.',
+ footNote:'SENParty · لوحة الإدارة', pageOf:'صفحة {a} من {b}', prev:'السابق', next:'التالي', empty:'لا شيء لعرضه', total:'الكل', exportEmpty:'لا بيانات للتصدير', updated:'تم التحديث'
+}
+};
+let lang='fa'; try{const l=localStorage.getItem(LS_LANG); if(['fa','en','ar'].indexOf(l)>=0) lang=l;}catch{}
+const t=(k,v)=>{let s=(I18N[lang]&&I18N[lang][k])||I18N.fa[k]||k; if(v){for(const p in v) s=s.split('{'+p+'}').join(v[p]);} return s;};
+const EN=(s)=>String(s).replace(/[۰-۹]/g,(d)=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,(d)=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const LOC=()=>lang==='fa'?'fa-IR':lang==='ar'?'ar-EG':'en-GB';
+const num=(n)=>Number(n).toLocaleString(LOC());
+const dateF=(ts)=>new Date(ts).toLocaleDateString(LOC(),{year:'numeric',month:'short',day:'numeric'});
+const dateT=(ts)=>new Date(ts).toLocaleString(LOC(),{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+const clock=()=>new Date().toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});
+
+const DAY=864e5,UNL=20000,SOON=7,ORD=3*36e5,PAGE=20;
+let key=''; try{key=sessionStorage.getItem(SK)||'';}catch{}
+let users=[],codes=[],orders=[],flt='all',cflt='free',oflt='all',q='',cfg={},uPage=1,cPage=1,oPage=1,dp=null,tab='users';
+let sel=new Set();
+const CK=['brand','brandEn','brandAr','power','powerEn','powerAr','contact','site']; CK.forEach((k)=>cfg[k]='');
+
+const ERR=(e)=>({taken:'errTaken',bad_username:'errBadUser',short_pass:'errShortPass',nf:'errNf',net:'errNet',server:'errServer',unauthorized:'errAuth'}[e]?t({taken:'errTaken',bad_username:'errBadUser',short_pass:'errShortPass',nf:'errNf',net:'errNet',server:'errServer',unauthorized:'errAuth'}[e]):t('errServer'));
+
+function showErr(msg){ const b=$('#errBar'); if(!b) return; b.classList.remove('hide'); $('#errTxt').textContent=msg; }
+function hideErr(){ const b=$('#errBar'); if(b) b.classList.add('hide'); }
+function toast(m){const el=$('#toast'); el.querySelector('span').textContent=m; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2400);}
+
+function applyTheme(th){
+  html.dataset.theme=th==='light'?'light':'dark';
+  try{localStorage.setItem(LS_THEME,html.dataset.theme);}catch{}
+  $$('.theme-ic').forEach((u)=>u.setAttribute('href',html.dataset.theme==='dark'?'#i-moon':'#i-sun'));
+  const sw=$('#darkSwitch'); if(sw) sw.checked=html.dataset.theme==='dark';
+  const m=document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content',html.dataset.theme==='dark'?'#070d19':'#f1f5fb');
+}
+function toggleTheme(){applyTheme(html.dataset.theme==='dark'?'light':'dark');}
+
+function applyStatic(){
+  $$('[data-i18n]').forEach((el)=>{el.textContent=t(el.dataset.i18n);});
+  $$('[data-i18n-ph]').forEach((el)=>{el.placeholder=t(el.dataset.i18nPh);});
+  $$('[data-i18n-title]').forEach((el)=>{el.title=t(el.dataset.i18nTitle); el.setAttribute('aria-label',t(el.dataset.i18nTitle));});
+  $$('.lang-seg button').forEach((b)=>b.classList.toggle('on',b.dataset.lang===lang));
+  document.title=(cfg.brand||'SENParty')+' · '+t('admin');
+  paintPage();
+}
+function setLang(l){
+  lang=['fa','en','ar'].indexOf(l)>=0?l:'fa';
+  try{localStorage.setItem(LS_LANG,lang);}catch{}
+  html.lang=lang; html.dir=lang==='en'?'ltr':'rtl';
+  applyStatic(); render(); fillCfg();
+}
+
+const PAGES={users:['navDash','pageDashSub','#tUsers'],orders:['navOrders','pageOrdersSub','#tOrders'],codes:['navCodes','pageCodesSub','#tCodes'],make:['navMake','pageMakeSub','#tMake'],set:['navSet','pageSetSub','#tSet']};
+function paintPage(){
+  const p=PAGES[tab]||PAGES.users;
+  $('#pageTitle').textContent=t(p[0]);
+  $('#pageSub').textContent=t(p[1]);
+  $('#pageTime').textContent=clock();
+}
+function go(name){
+  if(!PAGES[name]) return;
+  tab=name;
+  $$('#nav button').forEach((b)=>b.classList.toggle('on',b.dataset.tab===name));
+  Object.keys(PAGES).forEach((k)=>$(PAGES[k][2]).classList.toggle('hide',k!==name));
+  paintPage();
+  closeSb();
+  if(name==='users') renderUsers();
+  if(name==='codes') renderCodes();
+  if(name==='orders') renderOrders();
+}
+function openSb(){document.body.classList.add('sb-open');}
+function closeSb(){document.body.classList.remove('sb-open');}
+
+/* ---------- API ---------- */
 async function call(op,body){
   try{
     const r=await fetch('/api/admin/'+op,{method:'POST',headers:{'content-type':'application/json','x-admin-key':key},body:JSON.stringify(body||{})});
-    return r.status===401?{err:'unauthorized'}:await r.json();
-  }catch{return{err:'net'}}
-}
-const FONTS=[['وزیرمتن','Vazirmatn,Tahoma,sans-serif'],['تاهوما','Tahoma,sans-serif'],['سیستم','system-ui,-apple-system,"Segoe UI",sans-serif']];
-const ACC=['#3b82f6','#4c8dff','#2fbf86','#ec5f8f','#8b6cff','#ff8a3d'];
-const LK='sen-adm-look';
-let look={};try{look=JSON.parse(localStorage.getItem(LK))||{}}catch{}
-const mix=(h,t,p)=>{const n=parseInt(h.slice(1),16);return'#'+[n>>16,(n>>8)&255,n&255].map((v)=>Math.round(v+(t-v)*p).toString(16).padStart(2,'0')).join('')};
-function applyLook(){
-  const h=document.documentElement,s=h.style;
-  h.dataset.theme=look.th||'dark';
-  ['--gold','--gold2','--gold3'].forEach((v)=>s.removeProperty(v));
-  if(look.ac){s.setProperty('--gold',look.ac);s.setProperty('--gold2',mix(look.ac,255,.35));s.setProperty('--gold3',mix(look.ac,0,.25))}
-  s.setProperty('--font',FONTS[look.ft||0][1]);
-  s.setProperty('--fs',[14,15,17][look.sz==null?1:look.sz]+'px');
-  const on=(id,v)=>$$(id+' button').forEach((b)=>b.classList.toggle('on',b.dataset.v===String(v)));
-  on('#lTh',look.th||'dark');on('#lSz',look.sz==null?1:look.sz);
-  $$('#lAc i').forEach((i)=>i.classList.toggle('on',i.dataset.c===look.ac));
-  $('#lFt').value=look.ft||0;
-}
-const setLook=(o)=>{Object.assign(look,o);localStorage.setItem(LK,JSON.stringify(look));applyLook()};
-$('#lAc').innerHTML=ACC.map((c)=>`<i data-c="${c}" style="background:${c}"></i>`).join('')+'<input type="color" id="lCol" title="رنگ دلخواه">';
-$('#lFt').innerHTML=FONTS.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join('');
-$('#lTh').onclick=(e)=>{const b=e.target.closest('button');if(b)setLook({th:b.dataset.v})};
-$('#lSz').onclick=(e)=>{const b=e.target.closest('button');if(b)setLook({sz:+b.dataset.v})};
-$('#lAc').onclick=(e)=>{const i=e.target.closest('i');if(i)setLook({ac:i.dataset.c})};
-$('#lCol').oninput=(e)=>setLook({ac:e.target.value});
-$('#lFt').onchange=(e)=>setLook({ft:+e.target.value});
-$('#lReset').onclick=()=>{look={};localStorage.removeItem(LK);applyLook();toast('بازگشت به پیش‌فرض')};
-$('#thm').onclick=()=>setLook({th:(look.th||'dark')==='dark'?'light':'dark'});
-applyLook();
-const CK=['brand','brandEn','brandAr','power','powerEn','powerAr','contact','site'];
-let cfg={};CK.forEach((k)=>cfg[k]='');
-function showBrand(){
-  const b=cfg.brand||'SENParty';
-  $$('.bn').forEach((x)=>{x.textContent=b});
-  $('#ttl').textContent=b+' · مدیریت';
-  document.title=b+' · مدیریت';
-  $('#pvB').textContent=b;
-  $('#pvP').textContent=cfg.power||'قدرت گرفته از اسماعیل';
-}
-async function loadCfg(){
-  try{const c=await(await fetch('/api/config',{cache:'no-store'})).json();CK.forEach((k)=>cfg[k]=c[k]||'')}catch{}
-  showBrand();
-}
-function fillCfg(){CK.forEach((k)=>{$('#s_'+k).value=cfg[k]||''})}
-['brand','power'].forEach((k)=>$('#s_'+k).addEventListener('input',()=>{cfg[k]=$('#s_'+k).value.trim();showBrand()}));
-$('#sSave').onclick=async()=>{
-  const b={};CK.forEach((k)=>{b[k]=$('#s_'+k).value});
-  const site=b.site.trim();
-  if(site&&!/^https?:\/\/[^\s"']{3,}$/i.test(site)){toast('آدرس سایت باید با https:// شروع شود');return}
-  b.site=site;
-  const r=await call('setCfg',b);
-  if(r.err){toast(ERR[r.err]||'خطا');return}
-  CK.forEach((k)=>cfg[k]=r.cfg[k]||'');fillCfg();showBrand();
-  toast('ذخیره شد ✅ (تا یک دقیقه بعد برای همه)');
-};
-let dp=null;
-addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();dp=e;$('#inst').hidden=false});
-$('#inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('#inst').hidden=true};
-if('serviceWorker'in navigator)navigator.serviceWorker.register('/admin-sw.js',{scope:'/admin'}).catch(()=>{});
-function showMain(on){$('#vLogin').classList.toggle('hide',on);$('#vMain').classList.toggle('hide',!on)}
-function logout(){key='';sessionStorage.removeItem('sen-ak');showMain(false)}
-async function enter(){
-  const k=$('#keyIn').value.trim();if(!k)return;
-  key=k;$('#keyErr').textContent='';
-  if(await load()){sessionStorage.setItem('sen-ak',key);showMain(true);render();fillCfg()}
-  else{key='';$('#keyErr').textContent=ERR.unauthorized}
+    if(r.status===401) return {err:'unauthorized'};
+    return await r.json();
+  }catch{return {err:'net'};}
 }
 async function load(){
-  const[u,c,o]=await Promise.all([call('users'),call('codes'),call('orders')]);
-  if(!u.users)return false;
-  users=u.users;codes=c.codes||[];orders=o.orders||[];
+  const [u,c,o]=await Promise.all([call('users'),call('codes'),call('orders')]);
+  if(!u||!u.users) return false;
+  users=u.users||[]; codes=c.codes||[]; orders=o.orders||[];
   return true;
 }
-async function reload(){if(await load())render();else logout()}
-function info(u){
-  const now=Date.now(),left=(u.exp-now)/DAY;
-  if(u.exp<=now)return{st:'expired',cls:'b-bad',txt:'منقضی / بدون اشتراک',days:0};
-  if(left>UNL)return{st:'unl',cls:'b-unl',txt:'نامحدود ∞',days:Infinity};
-  const d=Math.ceil(left);
-  return d<=SOON?{st:'soon',cls:'b-warn',txt:'رو به پایان',days:d}:{st:'active',cls:'b-ok',txt:'فعال',days:d};
+async function reload(){
+  if(await load()){ hideErr(); render(); return true; }
+  showErr(t('errNet')); return false;
 }
-const dateFa=(t)=>new Date(t).toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'});
-const dtFa=(t)=>new Date(t).toLocaleString('fa-IR',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+
+function info(u){
+  const now=Date.now(), left=(u.exp-now)/DAY;
+  if(u.exp<=now) return {st:'expired',cls:'b-bad',txt:t('stExpired'),days:0};
+  if(left>UNL) return {st:'unl',cls:'b-violet',txt:t('stUnl'),days:Infinity};
+  const d=Math.ceil(left);
+  return d<=SOON ? {st:'soon',cls:'b-warn',txt:t('stSoon'),days:d} : {st:'active',cls:'b-ok',txt:t('stActive'),days:d};
+}
+const codesOf=(u)=>codes.filter((c)=>c.used&&String(c.used.by).toLowerCase()===String(u.name).toLowerCase());
 const match=(i)=>flt==='all'||(flt==='active'&&i.st!=='expired')||flt===i.st;
-const codesOf=(u)=>codes.filter((c)=>c.used&&String(c.used.by).toLowerCase()===u.name.toLowerCase());
-const empty=(t)=>`<p class="muted" style="text-align:center;padding:30px">${t}</p>`;
+
+function statCard(k,cls,ic,val,label,note,on){
+  return `<button type="button" class="stat${on?' on':''}" data-k="${k}">
+    <div class="kt"><span class="ic ${cls}"><svg class="i"><use href="#${ic}"/></svg></span><span class="kl">${esc(label)}</span></div>
+    <b>${num(val)}</b><span class="kn">${esc(note||'')}</span></button>`;
+}
 function renderStats(){
-  const c={all:users.length,active:0,expired:0,soon:0,unl:0};
-  users.forEach((u)=>{const i=info(u);if(i.st==='expired')c.expired++;else c.active++;if(i.st==='soon')c.soon++;if(i.st==='unl')c.unl++});
-  $('#stats').innerHTML=[['all','همه'],['active','فعال'],['soon','رو به پایان'],['expired','منقضی'],['unl','نامحدود']].map(([k,n])=>`<div class="stat${flt===k?' on':''}" data-f="${k}"><b>${fa(c[k])}</b><span class="muted">${n}</span></div>`).join('');
+  let active=0,expired=0,soon=0,unl=0;
+  users.forEach((u)=>{const i=info(u); if(i.st==='expired') expired++; else active++; if(i.st==='soon') soon++; if(i.st==='unl') unl++;});
+  const free=codes.filter((c)=>!c.used).length;
+  const paid=orders.filter((o)=>o.st==='paid').length;
+  const share=(n)=>users.length?num(Math.round(n/users.length*100))+'%':'0%';
+  $('#stats').innerHTML=
+    statCard('all','info','i-users',users.length,t('kAll'),t('total'),flt==='all')+
+    statCard('active','ok','i-check',active,t('kActive'),share(active),flt==='active')+
+    statCard('soon','warn','i-clock',soon,t('kSoon'),share(soon),flt==='soon')+
+    statCard('expired','danger','i-ban',expired,t('kExpired'),share(expired),flt==='expired')+
+    statCard('unl','violet','i-infinity',unl,t('kUnl'),share(unl),flt==='unl')+
+    statCard('codes','info','i-key',codes.length,t('kCodes'),num(codes.length-free)+' '+t('cUsed'),false)+
+    statCard('free','ok','i-gift',free,t('kFree'),t('cFree'),false)+
+    statCard('paid','violet','i-receipt',paid,t('kPaid'),num(orders.length)+' '+t('total'),false);
+}
+function renderDist(){
+  const total=Math.max(1,users.length);
+  const cnt={active:0,soon:0,expired:0,unl:0};
+  users.forEach((u)=>{const i=info(u); if(cnt[i.st]===undefined) cnt[i.st]=0; cnt[i.st]++;});
+  const rows=[['active','ok','i-check','kActive'],['soon','warn','i-clock','kSoon'],['expired','danger','i-ban','kExpired'],['unl','violet','i-infinity','kUnl']];
+  $('#dist').innerHTML=rows.map(([st,cls,ic,lk])=>{
+    const n=cnt[st]||0, pct=Math.round(n/total*100);
+    return `<div class="bar-row"><span class="lbl"><svg class="i" style="width:15px;height:15px"><use href="#${ic}"/></svg>${esc(t(lk))}</span><span class="bar ${cls}"><i style="width:${pct}%"></i></span><span class="val">${num(pct)}%</span></div>`;
+  }).join('');
+}
+function renderEvents(){
+  const ev=[];
+  orders.slice().sort((a,b)=>b.created-a.created).slice(0,4).forEach((o)=>ev.push({t:o.created,ic:'i-receipt',txt:esc(o.u)+' · '+num(o.months)+' '+t('thMonths'),badge:o.st==='paid'?`<span class="badge b-ok">${t('oPaidBadge')}</span>`:o.st==='expired'?`<span class="badge b-bad">${t('oExpired')}</span>`:`<span class="badge b-warn">${t('oPending')}</span>`}));
+  codes.filter((c)=>c.used).slice(-4).forEach((c)=>ev.push({t:c.used.at,ic:'i-key',txt:`<code class="code-inline">${esc(c.code)}</code> · ${esc(c.used.by)}`,badge:`<span class="badge b-info">${t('cUsed')}</span>`}));
+  ev.sort((a,b)=>b.t-a.t);
+  const list=ev.slice(0,6);
+  $('#events').innerHTML=list.length?list.map((e)=>`<div class="event"><svg class="i"><use href="#${e.ic}"/></svg><span class="en">${e.txt}</span>${e.badge}<span class="et">${dateT(e.t)}</span></div>`).join(''):`<div class="state-box"><span class="tile"><svg class="i"><use href="#i-receipt"/></svg></span><b>${t('empty')}</b><p>${t('noEvents')}</p></div>`;
+}
+
+function pager(host,page,pages,handler){
+  if(!pages||pages<2){$(host).innerHTML='<span class="pg"></span>';return;}
+  $(host).innerHTML=`<span class="pg">${t('pageOf',{a:num(page),b:num(pages)})}</span><span class="btns">
+    <button type="button" class="btn btn-ghost btn-sm" data-pg="prev" ${page<=1?'disabled':''}><svg class="i"><use href="#i-chevron-start"/></svg><span>${t('prev')}</span></button>
+    <button type="button" class="btn btn-ghost btn-sm" data-pg="next" ${page>=pages?'disabled':''}><span>${t('next')}</span><svg class="i"><use href="#i-chevron-end"/></svg></button>
+  </span>`;
+  $(host).querySelectorAll('[data-pg]').forEach((b)=>b.addEventListener('click',()=>{ if(b.disabled) return; handler(b.dataset.pg==='prev'?-1:1); }));
+}
+function emptyRow(cols,key){return `<tr><td colspan="${cols}"><div class="state-box"><span class="tile"><svg class="i"><use href="#i-users"/></svg></span><b>${t('empty')}</b><p>${t(key)}</p></div></td></tr>`;}
+
+function userRow(u){
+  const i=info(u), n=esc(u.name), cs=codesOf(u);
+  const left=i.st==='unl'?t('stUnl'):i.st==='expired'?'—':num(i.days)+' '+t('days');
+  const exp=(i.st==='unl'||u.exp<=0)?'—':dateF(u.exp);
+  const codesHtml=cs.length?`<div class="cds">`+cs.map((c)=>`<span class="cd"><code>${esc(c.code)}</code><button type="button" class="ib-sm" data-cc="${esc(c.code)}" title="${t('copy')}"><svg class="i"><use href="#i-copy"/></svg></button></span>`).join('')+`</div>`:`<span class="muted">—</span>`;
+  const trial=u.tr&&!u.paid?` <span class="badge b-warn">${t('trial')}</span>`:'';
+  return `<tr data-u="${n}">
+    <td class="chk"><input type="checkbox" data-sel="${n}" ${sel.has(u.name)?'checked':''} aria-label="${n}"></td>
+    <td><div class="un" dir="auto">${n}</div><div class="sub2">${dateF(u.created)}</div>${trial?`<div class="sub2">${trial}</div>`:''}</td>
+    <td><span class="badge ${i.cls}">${i.txt}</span></td>
+    <td class="num">${left}</td>
+    <td class="num">${exp}</td>
+    <td>${codesHtml}</td>
+    <td class="acts">
+      <button type="button" class="btn btn-ghost btn-sm" data-a="add30" title="${t('actAdd30')}"><svg class="i"><use href="#i-plus"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-sm" data-a="custom" title="${t('actCustom')}"><svg class="i"><use href="#i-calendar"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-sm" data-a="exact" title="${t('actExact')}"><svg class="i"><use href="#i-clock"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-sm" data-a="unl" title="${t('actUnl')}"><svg class="i"><use href="#i-infinity"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-sm" data-a="pass" title="${t('actPass')}"><svg class="i"><use href="#i-key"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-sm" data-a="revoke" title="${t('actRevoke')}"><svg class="i"><use href="#i-ban"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-sm danger" data-a="del" title="${t('actDel')}"><svg class="i"><use href="#i-trash"/></svg></button>
+    </td></tr>`;
+}
+function filteredUsers(){
+  return users.map((u)=>({u,i:info(u)})).filter(({u,i})=>match(i)&&(!q||u.name.toLowerCase().includes(q)||codesOf(u).some((c)=>c.code.toLowerCase().includes(q))))
+    .sort((a,b)=>(a.i.days===Infinity?1e9:a.i.days)-(b.i.days===Infinity?1e9:b.i.days)||b.u.created-a.u.created);
+}
+function updateBulk(){
+  const bar=$('#uBulk'); if(!bar) return;
+  bar.classList.toggle('hide',sel.size===0);
+  const n=$('#uBulkN'); if(n) n.textContent=num(sel.size);
 }
 function renderUsers(){
-  const list=users.map((u)=>({u,i:info(u)})).filter(({u,i})=>match(i)&&(!q||u.name.toLowerCase().includes(q)||codesOf(u).some((c)=>c.code.toLowerCase().includes(q))))
-    .sort((a,b)=>(a.i.days===Infinity?1e9:a.i.days)-(b.i.days===Infinity?1e9:b.i.days)||b.u.created-a.u.created);
-  if(!list.length){$('#uList').innerHTML=empty('کاربری پیدا نشد');return}
-  $('#uList').innerHTML=list.map(({u,i})=>{
-    const n=esc(u.name),cs=codesOf(u);
-    const left=i.st==='unl'?'نامحدود':i.st==='expired'?'—':fa(i.days)+' روز';
-    const exp=i.st==='unl'||u.exp<=0?'—':dateFa(u.exp);
-    const tr=u.tr&&!u.paid?'<span class="badge b-warn">🎁 آزمایشی</span>':'';
-    const lic=cs.length?cs.map((c)=>`<span class="cd"><code>${esc(c.code)}</code><small>${fa(c.days)} روز · ${dateFa(c.used.at)}</small><button data-cc="${esc(c.code)}">کپی</button></span>`).join(''):'<span class="muted">بدون کد (هفتهٔ رایگان، خرید خودکار، یا اشتراک دستی)</span>';
-    return `<div class="glass u"><div class="uh"><span class="un" dir="auto">${n}</span><span class="row">${tr}<span class="badge ${i.cls}">${i.txt}</span></span></div>
-<div class="info"><span>مانده: <b>${left}</b></span><span>پایان: <b>${exp}</b></span><span>ساخت حساب: <b>${dateFa(u.created)}</b></span></div>
-<div class="lic"><b>🔑 کد لایسنس:</b> ${lic}</div>
-<div class="acts" data-u="${n}"><button data-a="add30">+۳۰ روز</button><button data-a="custom">روز دلخواه (اضافه)</button><button data-a="exact">${i.st==='unl'?'⏳ برگرداندن به محدود':'📅 تنظیم دقیق روز'}</button><button data-a="unl">∞ نامحدود</button><button data-a="pass">رمز جدید</button><button data-a="revoke" class="danger">لغو اشتراک</button><button data-a="del" class="danger">حذف کاربر</button></div></div>`;
-  }).join('');
+  const list=filteredUsers();
+  const pages=Math.ceil(list.length/PAGE)||1; uPage=Math.min(Math.max(1,uPage),pages);
+  const slice=list.slice((uPage-1)*PAGE,uPage*PAGE);
+  $('#uBody').innerHTML=slice.length?slice.map(({u})=>userRow(u)).join(''):emptyRow(7,'noUsers');
+  const all=$('#uAll'); if(all){const vis=slice.map(({u})=>u.name); const on=vis.filter((n)=>sel.has(n)).length; all.checked=vis.length>0&&on===vis.length; all.indeterminate=on>0&&on<vis.length;}
+  const ch=$('#uChips');
+  if(ch) ch.innerHTML=`<span class="badge b-info">${t('kAll')}: ${num(users.length)}</span><span class="badge b-ok">${t('kActive')}: ${num(users.filter((u)=>{const i=info(u);return i.st!=='expired';}).length)}</span><span class="badge b-warn">${t('kSoon')}: ${num(users.filter((u)=>info(u).st==='soon').length)}</span><span class="badge b-bad">${t('kExpired')}: ${num(users.filter((u)=>info(u).st==='expired').length)}</span><span class="badge b-violet">${t('kUnl')}: ${num(users.filter((u)=>info(u).st==='unl').length)}</span>`;
+  updateBulk();
+  pager('#uPager',uPage,pages,(d)=>{uPage+=d;renderUsers();});
 }
+
 function renderCodes(){
   const list=codes.filter((c)=>cflt==='all'||(cflt==='free'&&!c.used)||(cflt==='used'&&c.used));
-  if(!list.length){$('#cList').innerHTML=empty('کدی نیست');return}
-  $('#cList').innerHTML=list.map((c)=>{
-    const st=c.used?`<span class="badge b-bad">استفاده شد · ${esc(c.used.by)} · ${dateFa(c.used.at)}</span>`:'<span class="badge b-ok">آزاد</span>';
-    return `<div class="code"><div><code>${esc(c.code)}</code> <span class="muted">· ${fa(c.days)} روز</span></div><div class="row">${st}<button data-cc="${esc(c.code)}">کپی</button><button data-cd="${esc(c.code)}" class="danger">حذف</button></div></div>`;
-  }).join('');
+  const pages=Math.ceil(list.length/PAGE)||1; cPage=Math.min(Math.max(1,cPage),pages);
+  const slice=list.slice((cPage-1)*PAGE,cPage*PAGE);
+  $('#cBody').innerHTML=slice.length?slice.map((c)=>{
+    const st=c.used?`<span class="badge b-bad">${t('cUsed')}</span>`:`<span class="badge b-ok">${t('cFree')}</span>`;
+    const by=c.used?`${esc(c.used.by)}<div class="sub2">${dateF(c.used.at)}</div>`:'—';
+    return `<tr><td><code class="code-inline">${esc(c.code)}</code></td><td class="num">${num(c.days)}</td><td>${st}</td><td>${by}</td>
+      <td class="acts"><button type="button" class="btn btn-ghost btn-sm" data-cc="${esc(c.code)}" title="${t('copy')}"><svg class="i"><use href="#i-copy"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-sm danger" data-cd="${esc(c.code)}" title="${t('oDelete')}"><svg class="i"><use href="#i-trash"/></svg></button></td></tr>`;
+  }).join(''):emptyRow(5,'noCodes');
+  pager('#cPager',cPage,pages,(d)=>{cPage+=d;renderCodes();});
+  const lb=$('#licBox');
+  if(lb){const free=codes.filter((c)=>!c.used).length, usedC=codes.length-free, dsum=codes.filter((c)=>!c.used).reduce((a,c)=>a+c.days,0);
+    lb.innerHTML=`<span class="dot ok"></span><span><b>${t('cFree')}:</b> ${num(free)}</span><span class="badge b-info">${t('cUsed')}: ${num(usedC)}</span><span class="badge b-violet">${t('thDays')}: ${num(dsum)}</span><span class="sp"></span><span class="muted">${t('total')}: ${num(codes.length)}</span>`;}
 }
+
 function renderOrders(){
+  const now=Date.now();
   const paid=orders.filter((o)=>o.st==='paid');
   const sum=paid.reduce((a,o)=>a+(o.tx==='manual'?0:o.amount/1e6),0);
-  const pend=orders.filter((o)=>o.st!=='paid'&&Date.now()-o.created<ORD).length;
-  $('#oStats').innerHTML=`<div class="info"><span>پرداخت‌شده: <b>${fa(paid.length)}</b></span><span>دریافتی خودکار: <b dir="ltr">${sum.toFixed(3)} USDT</b></span><span>در انتظار: <b>${fa(pend)}</b></span></div>`;
-  if(!orders.length){$('#oList').innerHTML=empty('هنوز سفارشی نیست');return}
-  $('#oList').innerHTML=orders.map((o)=>{
-    const b=o.st==='paid'?'<span class="badge b-ok">پرداخت شد</span>':Date.now()-o.created>=ORD?'<span class="badge b-bad">منقضی</span>':'<span class="badge b-warn">در انتظار</span>';
-    const tx=o.tx?(o.tx==='manual'?'تأیید دستی':'<code>'+esc(String(o.tx).slice(0,10))+'…</code>'):'';
-    return `<div class="code"><div><b dir="auto">${esc(o.u)}</b> · ${fa(o.months)} ماه · <code>${(o.amount/1e6).toFixed(3)} USDT</code><br><span class="muted">${dtFa(o.created)} ${tx?'· '+tx:''}</span></div><div class="row">${b}${o.st==='paid'?'':`<button data-ok="${esc(o.id)}">✔ تأیید دستی</button>`}<button data-od="${esc(o.id)}" class="danger">حذف</button></div></div>`;
-  }).join('');
+  const pend=orders.filter((o)=>o.st!=='paid'&&now-o.created<ORD).length;
+  $('#oStats').innerHTML=`<span class="badge b-ok">${t('oPaid')}: ${num(paid.length)}</span><span class="badge b-info">${t('oSum')}: <b class="code-inline" style="font-size:12px">${sum.toFixed(3)} USDT</b></span><span class="badge b-warn">${t('oPendCount')}: ${num(pend)}</span>`;
+  const list=orders.filter((o)=>{
+    if(oflt==='all') return true;
+    if(oflt==='paid') return o.st==='paid';
+    if(oflt==='expired') return o.st!=='paid'&&now-o.created>=ORD;
+    return o.st!=='paid'&&now-o.created<ORD;
+  });
+  const pages=Math.ceil(list.length/PAGE)||1; oPage=Math.min(Math.max(1,oPage),pages);
+  const slice=list.slice((oPage-1)*PAGE,oPage*PAGE);
+  $('#oBody').innerHTML=slice.length?slice.map((o)=>{
+    const st=o.st==='paid'?`<span class="badge b-ok">${t('oPaidBadge')}</span>`:(now-o.created>=ORD?`<span class="badge b-bad">${t('oExpired')}</span>`:`<span class="badge b-warn">${t('oPending')}</span>`);
+    const tx=o.tx?(o.tx==='manual'?t('oManual'):`<code class="code-inline">${esc(String(o.tx).slice(0,10))}…</code>`):'';
+    const acts=`<button type="button" class="btn btn-ghost btn-sm" data-ok="${esc(o.id)}" title="${t('oApprove')}" ${o.st==='paid'?'disabled':''}><svg class="i"><use href="#i-check"/></svg></button>
+      <button type="button" class="btn btn-ghost btn-sm danger" data-od="${esc(o.id)}" title="${t('oDelete')}"><svg class="i"><use href="#i-trash"/></svg></button>`;
+    return `<tr><td><div class="un" dir="auto">${esc(o.u)}</div></td><td class="num">${num(o.months)}</td><td class="num"><span class="code-inline">${(o.amount/1e6).toFixed(3)}</span> USDT</td><td>${st}</td><td class="num">${dateT(o.created)} ${tx?'· '+tx:''}</td><td class="acts">${acts}</td></tr>`;
+  }).join(''):emptyRow(6,'noOrders');
+  pager('#oPager',oPage,pages,(d)=>{oPage+=d;renderOrders();});
 }
-function render(){renderStats();renderUsers();renderOrders();renderCodes()}
+function render(){ renderStats(); renderDist(); renderEvents(); renderUsers(); renderCodes(); renderOrders(); }
+
+/* ---------- modal ---------- */
+function modal({title,msg,input,value,ok,danger}){
+  return new Promise((resolve)=>{
+    const host=$('#modalHost');
+    host.innerHTML=`<div class="overlay"><div class="modal" role="dialog" aria-modal="true">
+      <h3>${esc(title)}</h3>${msg?`<p style="margin-top:6px">${esc(msg)}</p>`:''}
+      ${input?`<div class="field" style="margin-top:12px"><input id="mIn" type="text" dir="auto" value="${esc(value||'')}"></div>`:''}
+      <div class="foot-actions"><button type="button" class="btn ${danger?'danger':''}" id="mYes">${esc(ok||t('confirm'))}</button><button type="button" class="btn btn-ghost" id="mNo">${esc(t('cancel'))}</button></div>
+    </div></div>`;
+    const close=(v)=>{host.innerHTML='';document.removeEventListener('keydown',onKey);resolve(v);};
+    const onKey=(e)=>{if(e.key==='Escape')close(input?null:false);};
+    document.addEventListener('keydown',onKey);
+    host.querySelector('.overlay').addEventListener('click',(e)=>{if(e.target.classList.contains('overlay'))close(input?null:false);});
+    $('#mNo').onclick=()=>close(input?null:false);
+    $('#mYes').onclick=()=>close(input?($('#mIn').value.trim()):true);
+    if(input){const i=$('#mIn');setTimeout(()=>{i.focus();i.select();},30);i.addEventListener('keydown',(e)=>{if(e.key==='Enter')close(i.value.trim());});}
+  });
+}
+const confirmBox=(msg,danger)=>modal({title:t('confirm'),msg,ok:t('confirm'),danger:!!danger});
+const askValue=(title,value,ph)=>modal({title,input:true,value,ok:t('confirm')});
+
+/* ---------- actions ---------- */
 async function setDays(name,N){
-  const u=users.find((x)=>x.name===name);if(!u)return{err:'nf'};
-  if(N<=0)return call('revoke',{u:name});
+  const u=users.find((x)=>x.name===name); if(!u) return {err:'nf'};
+  if(N<=0) return call('revoke',{u:name});
   const delta=N-Math.max(0,(u.exp-Date.now())/DAY);
   return Math.abs(delta)<0.001?{ok:1}:call('addDays',{u:name,days:delta});
 }
 async function act(a,name){
-  let r;
-  const u=users.find((x)=>x.name===name),iu=u&&info(u);
-  if(a==='add30')r=await call('addDays',{u:name,days:30});
+  const u=users.find((x)=>x.name===name); const iu=u&&info(u); let r;
+  if(a==='add30') r=await call('addDays',{u:name,days:30});
   else if(a==='custom'){
-    const v=prompt('چند روز اضافه شود؟ (برای کم کردن، عدد منفی بنویس)','30');if(v===null)return;
-    const d=parseInt(en(v));if(!d){toast('عدد درست وارد کن');return}
-    r=await call('addDays',{u:name,days:d});
+    const v=await askValue(t('promptDays'),'30'); if(v===null) return;
+    const d=parseInt(EN(v)); if(!d){toast(t('badNum'));return;} r=await call('addDays',{u:name,days:d});
   }else if(a==='exact'){
     const unl=iu&&iu.st==='unl';
-    const v=prompt(unl?'به چند روز محدود شود؟ (از امروز)':'از امروز دقیقاً چند روز؟ (۰ = لغو اشتراک)',unl?'30':String(iu&&iu.days>0&&iu.days!==Infinity?iu.days:30));
-    if(v===null)return;
-    const d=parseInt(en(v));if(isNaN(d)||d<0){toast('عدد درست وارد کن');return}
-    r=await setDays(name,d);
+    const v=await askValue(unl?t('promptExactUnl'):t('promptExact'),unl?'30':String(iu&&iu.days>0&&iu.days!==Infinity?iu.days:30));
+    if(v===null) return;
+    const d=parseInt(EN(v)); if(isNaN(d)||d<0){toast(t('badNum'));return;} r=await setDays(name,d);
   }else if(a==='unl'){
-    if(iu&&iu.st==='unl'){toast('همین الان نامحدود است');return}
-    r=await setDays(name,36500);
+    if(iu&&iu.st==='unl'){toast(t('done'));return;} r=await setDays(name,36500);
   }else if(a==='pass'){
-    const v=prompt('رمز جدید برای «'+name+'» (حداقل ۶ کاراکتر)');if(v===null)return;
+    const v=await askValue(t('promptPass'),''); if(v===null) return;
     r=await call('resetPass',{u:name,p:v});
-  }else if(a==='revoke'){if(!confirm('اشتراک «'+name+'» لغو شود؟'))return;r=await call('revoke',{u:name})}
-  else if(a==='del'){if(!confirm('کاربر «'+name+'» برای همیشه حذف شود؟'))return;r=await call('delUser',{u:name})}
-  if(r&&r.err){toast(ERR[r.err]||'خطا');return}
-  toast('انجام شد ✅');reload();
-}
-const copy=async(t)=>{try{await navigator.clipboard.writeText(t);toast('کپی شد ✅')}catch{toast('کپی نشد؛ دستی کپی کن')}};
-$('#keyGo').onclick=enter;
-$('#keyIn').addEventListener('keydown',(e)=>{if(e.key==='Enter')enter()});
-$('#out').onclick=logout;
-$('#refresh').onclick=()=>{reload();loadCfg().then(fillCfg);toast('تازه شد')};
-$('#q').addEventListener('input',(e)=>{q=e.target.value.trim().toLowerCase();renderUsers()});
-$('#stats').addEventListener('click',(e)=>{const s=e.target.closest('[data-f]');if(s){flt=s.dataset.f;renderStats();renderUsers()}});
-$('#uList').addEventListener('click',(e)=>{
-  const c=e.target.closest('button[data-cc]');if(c){copy(c.dataset.cc);return}
-  const b=e.target.closest('button[data-a]');
-  if(b)act(b.dataset.a,b.closest('.acts').dataset.u);
-});
-$('#oList').addEventListener('click',async(e)=>{
-  const k=e.target.closest('button[data-ok]');
-  if(k){
-    if(!confirm('پرداخت این سفارش دستی تأیید و اشتراک فعال شود؟'))return;
-    const r=await call('orderOk',{id:k.dataset.ok});
-    if(r.err){toast(ERR[r.err]||'خطا');return}
-    toast('تأیید شد ✅');reload();return;
+  }else if(a==='revoke'){
+    if(!(await confirmBox(t('confirmRevoke',{n:name}),true))) return;
+    r=await call('revoke',{u:name});
+  }else if(a==='del'){
+    if(!(await confirmBox(t('confirmDel',{n:name}),true))) return;
+    r=await call('delUser',{u:name});
   }
-  const d=e.target.closest('button[data-od]');
-  if(d&&confirm('این سفارش حذف شود؟')){await call('delOrder',{id:d.dataset.od});toast('حذف شد');reload()}
-});
-const TABS={users:'#tUsers',orders:'#tOrders',codes:'#tCodes',make:'#tMake',set:'#tSet'};
-$('.tabs').addEventListener('click',(e)=>{
-  const b=e.target.closest('button[data-tab]');if(!b)return;
-  $$('.tabs button').forEach((x)=>x.classList.toggle('on',x===b));
-  Object.keys(TABS).forEach((k)=>$(TABS[k]).classList.toggle('hide',b.dataset.tab!==k));
-});
-$('#tCodes').addEventListener('click',async(e)=>{
-  const f=e.target.closest('button[data-cf]');
-  if(f){cflt=f.dataset.cf;$$('#cf button').forEach((x)=>x.classList.toggle('on',x===f));renderCodes();return}
-  const c=e.target.closest('button[data-cc]');if(c){copy(c.dataset.cc);return}
-  const d=e.target.closest('button[data-cd]');
-  if(d&&confirm('این کد حذف شود؟')){await call('delCode',{code:d.dataset.cd});toast('حذف شد');reload()}
-});
-$('#copyFree').onclick=()=>{const l=codes.filter((c)=>!c.used).map((c)=>c.code);if(!l.length){toast('کد آزادی نیست');return}copy(l.join('\n'))};
-$('#gGo').onclick=async()=>{
-  const btn=$('#gGo');btn.disabled=true;
-  const r=await call('gen',{days:parseInt(en($('#gDays').value))||30,count:parseInt(en($('#gCount').value))||1});
+  if(r&&r.err){toast(ERR(r.err));return;}
+  toast(t('done')); reload();
+}
+const copy=async(txt)=>{try{await navigator.clipboard.writeText(txt);toast(t('copied'));}catch{toast(t('copyFail'));}};
+
+/* ---------- config ---------- */
+function showBrand(){
+  const b=cfg.brand||'SENParty';
+  $$('.bn').forEach((x)=>{x.textContent=b;});
+  document.title=b+' · '+t('admin');
+  $('#pvB').textContent=b;
+  $('#pvP').textContent=cfg.power||'قدرت گرفته از اسماعیل';
+}
+async function loadCfg(){
+  try{const c=await(await fetch('/api/config',{cache:'no-store'})).json(); CK.forEach((k)=>cfg[k]=c[k]||'');}catch{}
+  showBrand();
+}
+function fillCfg(){ CK.forEach((k)=>{const el=$('#s_'+k); if(el) el.value=cfg[k]||'';}); }
+async function saveCfg(){
+  const b={}; CK.forEach((k)=>{const el=$('#s_'+k); b[k]=el?el.value:'';});
+  const site=String(b.site||'').trim();
+  if(site&&!/^https?:\/\/[^\s"']{3,}$/i.test(site)){toast(t('badSite'));return;}
+  b.site=site;
+  const r=await call('setCfg',b);
+  if(r.err){toast(ERR(r.err));return;}
+  CK.forEach((k)=>cfg[k]=(r.cfg&&r.cfg[k])||''); fillCfg(); showBrand();
+  toast(t('saved'));
+}
+
+/* ---------- login ---------- */
+function showMain(on){
+  document.body.classList.toggle('authed',on);
+  $('#vLogin').classList.toggle('hide',on);
+  $('#vMain').classList.toggle('hide',!on);
+  if(on){ render(); fillCfg(); }
+}
+function logout(){ key=''; try{sessionStorage.removeItem(SK);}catch{} showMain(false); }
+async function enter(){
+  const k=$('#keyIn').value.trim(); if(!k) return;
+  const btn=$('#keyGo'); btn.disabled=true;
+  key=k; $('#keyErr').textContent='';
+  const ok=await load();
   btn.disabled=false;
-  if(!r.codes){toast(ERR[r.err]||'خطا');return}
-  const o=$('#gOut');o.value=r.codes.join('\n');o.classList.remove('hide');$('#gCopy').classList.remove('hide');
-  toast('ساخته شد ✅');reload();
+  if(ok){ try{sessionStorage.setItem(SK,key);}catch{} showMain(true); go(tab); }
+  else { key=''; $('#keyErr').textContent=t('errAuth'); }
+}
+
+/* ---------- csv ---------- */
+function csvText(){
+  const rows=[[t('thUser'),t('thStatus'),t('thLeft'),t('thEnd'),t('thCodes')]];
+  filteredUsers().forEach(({u,i})=>{
+    const left=i.st==='unl'?'∞':i.st==='expired'?'':i.days;
+    rows.push([u.name,i.txt,left,i.st==='unl'?'':new Date(u.exp).toISOString().slice(0,10),codesOf(u).map((c)=>c.code).join(' ')]);
+  });
+  return rows.map((r)=>r.map((c)=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+}
+function downloadCsv(){
+  const txt=csvText(); if(!txt) return;
+  const blob=new Blob(["\ufeff"+txt],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='senparty-users.csv'; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',(e)=>{
+  const tabBtn=e.target.closest('[data-tab]'); if(tabBtn){ go(tabBtn.dataset.tab); return; }
+  const langBtn=e.target.closest('[data-lang]'); if(langBtn){ setLang(langBtn.dataset.lang); return; }
+  const k=e.target.closest('[data-k]'); if(k){
+    const v=k.dataset.k;
+    if(v==='codes'){ go('codes'); return; }
+    if(v==='free'){ cflt='free'; $$('#cf button').forEach((b)=>b.classList.toggle('on',b.dataset.cf==='free')); go('codes'); renderCodes(); return; }
+    if(v==='paid'){ go('orders'); return; }
+    flt=v; $('#uFilter').value=v; renderStats(); uPage=1; renderUsers(); return;
+  }
+  const cc=e.target.closest('[data-cc]'); if(cc){ copy(cc.dataset.cc); return; }
+  const a=e.target.closest('[data-a]'); if(a){ const tr=a.closest('tr'); act(a.dataset.a,tr.dataset.u); return; }
+  const ok=e.target.closest('[data-ok]'); if(ok){
+    if(ok.disabled) return;
+    (async()=>{ if(!(await confirmBox(t('confirmOrderOk')))) return; const r=await call('orderOk',{id:ok.dataset.ok}); if(r.err){toast(ERR(r.err));return;} toast(t('done')); reload(); })(); return;
+  }
+  const od=e.target.closest('[data-od]'); if(od){
+    (async()=>{ if(!(await confirmBox(t('confirmOrderDel'),true))) return; await call('delOrder',{id:od.dataset.od}); toast(t('done')); reload(); })(); return;
+  }
+  const cd=e.target.closest('[data-cd]'); if(cd){
+    (async()=>{ if(!(await confirmBox(t('confirmDelCode'),true))) return; await call('delCode',{code:cd.dataset.cd}); toast(t('done')); reload(); })(); return;
+  }
+  if(!e.target.closest('.menu')) $$('details.menu[open]').forEach((d)=>{d.open=false;});
+});
+document.addEventListener('change',(e)=>{
+  const one=e.target.closest('[data-sel]');
+  if(one){ const n=one.dataset.sel; if(one.checked) sel.add(n); else sel.delete(n); renderUsers(); return; }
+  if(e.target.id==='uAll'){
+    const vis=[...$$('#uBody [data-sel]')].map((x)=>x.dataset.sel);
+    if(e.target.checked) vis.forEach((n)=>sel.add(n)); else vis.forEach((n)=>sel.delete(n));
+    renderUsers();
+  }
+});
+$('#uBulkClear').onclick=()=>{ sel.clear(); renderUsers(); };
+$('#uBulkAdd').onclick=async()=>{
+  const names=[...sel]; if(!names.length) return;
+  const btn=$('#uBulkAdd'); btn.disabled=true;
+  for(const n of names){ await call('addDays',{u:n,days:30}); }
+  btn.disabled=false; sel.clear();
+  toast(t('bulkDone')); reload();
+};
+$('#errRetry').onclick=()=>{ hideErr(); reload(); };
+$('#q').addEventListener('input',(e)=>{q=e.target.value.trim().toLowerCase();uPage=1;renderUsers();});
+$('#uFilter').addEventListener('change',(e)=>{flt=e.target.value;renderStats();uPage=1;renderUsers();});
+$('#oFilter').addEventListener('change',(e)=>{oflt=e.target.value;oPage=1;renderOrders();});
+$('#cf').addEventListener('click',(e)=>{const b=e.target.closest('[data-cf]');if(!b)return;cflt=b.dataset.cf;$$('#cf button').forEach((x)=>x.classList.toggle('on',x===b));cPage=1;renderCodes();});
+$('#copyFree').onclick=()=>{const l=codes.filter((c)=>!c.used).map((c)=>c.code); if(!l.length){toast(t('noFree'));return;} copy(l.join('\n'));};
+$('#gGo').onclick=async()=>{
+  const btn=$('#gGo'); btn.disabled=true;
+  const r=await call('gen',{days:parseInt(EN($('#gDays').value))||30,count:parseInt(EN($('#gCount').value))||1});
+  btn.disabled=false;
+  if(!r.codes){toast(ERR(r.err));return;}
+  const o=$('#gOut'); o.value=r.codes.join('\n'); o.classList.remove('hide'); $('#gCopy').classList.remove('hide');
+  toast(t('codeOk')); reload();
 };
 $('#gCopy').onclick=()=>copy($('#gOut').value);
 $('#cGo').onclick=async()=>{
   $('#cErr').textContent='';
-  const r=await call('createUser',{u:$('#cName').value.trim(),p:$('#cPass').value,days:parseInt(en($('#cDays').value))||0});
-  if(r.err){$('#cErr').textContent=ERR[r.err]||'خطا';return}
-  toast('کاربر ساخته شد ✅');$('#cName').value='';$('#cPass').value='';reload();
+  const r=await call('createUser',{u:$('#cName').value.trim(),p:$('#cPass').value,days:parseInt(EN($('#cDays').value))||0});
+  if(r.err){$('#cErr').textContent=ERR(r.err);return;}
+  toast(t('createdOk')); $('#cName').value=''; $('#cPass').value=''; reload();
 };
+$('#sSave').onclick=saveCfg;
+['brand','power'].forEach((k)=>$('#s_'+k).addEventListener('input',()=>{cfg[k]=$('#s_'+k).value.trim();showBrand();}));
+$('#keyGo').onclick=enter;
+$('#keyIn').addEventListener('keydown',(e)=>{if(e.key==='Enter')enter();});
+$('#keyEye').onclick=()=>{const i=$('#keyIn'); i.type=i.type==='password'?'text':'password';};
+$('#out').onclick=logout;
+$('#refresh').onclick=()=>{reload();loadCfg().then(fillCfg);toast(t('updated'));};
+$('#thm').onclick=toggleTheme;
+$('#thmLogin').onclick=toggleTheme;
+$('#darkSwitch').onchange=(e)=>applyTheme(e.target.checked?'dark':'light');
+$('#burger').onclick=openSb;
+$('#sbClose').onclick=closeSb;
+$('#sbOverlay').onclick=closeSb;
+$('#expCopy').onclick=()=>copy(csvText());
+$('#expDl').onclick=downloadCsv;
+addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();dp=e;$('#inst').hidden=false;});
+$('#inst').onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('#inst').hidden=true;};
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/admin-sw.js',{scope:'/admin'}).catch(()=>{});
+setInterval(()=>{ if(document.body.classList.contains('authed')) $('#pageTime').textContent=clock(); },30000);
+
+/* ---------- boot ---------- */
+applyTheme(html.dataset.theme==='light'?'light':'dark');
+applyStatic();
 loadCfg();
-if(key)(async()=>{if(await load()){showMain(true);render();await loadCfg();fillCfg()}else logout()})();
+if(key)(async()=>{ if(await load()){ hideErr(); showMain(true); go('users'); } else logout(); })();
 })();
 </script>
 </body>
