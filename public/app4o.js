@@ -39,11 +39,11 @@
   var pill = document.createElement('button');
   pill.type = 'button';
   pill.style.cssText = 'position:fixed;bottom:10px;' + (rtl ? 'right' : 'left') + ':10px;z-index:9000;' +
-    'padding:6px 12px;border-radius:999px;border:1px solid rgba(212,175,55,.55);background:rgba(12,14,22,.9);' +
-    'color:#f5e6b3;font:600 12px Vazirmatn,sans-serif;cursor:pointer;white-space:nowrap;opacity:.9;direction:ltr';
+    'padding:6px 12px;border-radius:999px;border:1px solid rgba(59,130,246,.55);background:rgba(12,14,22,.9);' +
+    'color:#d8ecff;font:600 12px Vazirmatn,sans-serif;cursor:pointer;white-space:nowrap;opacity:.9;direction:ltr';
   var card = document.createElement('div');
   card.style.cssText = 'position:fixed;bottom:48px;' + (rtl ? 'right' : 'left') + ':10px;z-index:9001;display:none;' +
-    'width:min(92vw,340px);padding:14px;border-radius:16px;border:1px solid rgba(212,175,55,.45);' +
+    'width:min(92vw,340px);padding:14px;border-radius:16px;border:1px solid rgba(59,130,246,.45);' +
     'background:rgba(12,14,22,.96);color:#fff;font:13px/1.8 Vazirmatn,sans-serif;direction:' + (rtl ? 'rtl' : 'ltr') +
     ';box-shadow:0 10px 40px rgba(0,0,0,.5)';
   document.body.appendChild(card);
@@ -67,7 +67,7 @@
     card.style.display = 'block';
     card.innerHTML = '';
     var t = document.createElement('div');
-    t.style.cssText = 'font-weight:700;color:#f5e6b3;margin-bottom:6px';
+    t.style.cssText = 'font-weight:700;color:#d8ecff;margin-bottom:6px';
     t.textContent = T.title;
     card.appendChild(t);
     if (info && info.ok === 0) {
@@ -87,7 +87,7 @@
         s.textContent = ad;
         var b = document.createElement('button');
         b.type = 'button'; b.textContent = T.copy;
-        b.style.cssText = 'border:0;border-radius:8px;padding:4px 10px;background:#d4af37;color:#111;font:600 12px Vazirmatn,sans-serif;cursor:pointer';
+        b.style.cssText = 'border:0;border-radius:8px;padding:4px 10px;background:#3b82f6;color:#111;font:600 12px Vazirmatn,sans-serif;cursor:pointer';
         b.onclick = function () { cp(ad, b); };
         r.appendChild(s); r.appendChild(b);
         card.appendChild(r);

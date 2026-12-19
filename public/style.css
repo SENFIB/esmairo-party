@@ -1,16 +1,16 @@
 :root[data-theme="dark"]{
-  --bg1:#07080d;--bg2:#12101c;--text:#f4efe4;--muted:#a09db0;
+  --bg1:#040b18;--bg2:#0a1730;--text:#eaf3ff;--muted:#8fa6c4;
   --glass:rgba(255,255,255,.06);--glass-b:rgba(255,255,255,.13);
   --shadow:0 24px 70px rgba(0,0,0,.55);--input:rgba(255,255,255,.07);
-  --blob1:#d4af37;--blob2:#6a3df0;--blob3:#0fb5a8;--blobop:.32;
-  --gold1:#f6dc86;--gold2:#c8952a;--onGold:#241a05;--sys:#e8c766;
+  --blob1:#3b82f6;--blob2:#0f7bff;--blob3:#0fb8e8;--blobop:.32;
+  --gold1:#9bd9ff;--gold2:#2563eb;--onGold:#04162f;--sys:#7cc4ff;
 }
 :root[data-theme="light"]{
-  --bg1:#f7f2e8;--bg2:#e9e4f6;--text:#201d28;--muted:#6d6a7b;
+  --bg1:#eef5ff;--bg2:#dce9ff;--text:#0b1a33;--muted:#5b6f8a;
   --glass:rgba(255,255,255,.55);--glass-b:rgba(255,255,255,.9);
-  --shadow:0 20px 50px rgba(90,70,30,.18);--input:rgba(255,255,255,.75);
-  --blob1:#f2c65a;--blob2:#a98bff;--blob3:#6fd8cf;--blobop:.5;
-  --gold1:#f3d26e;--gold2:#c18a1c;--onGold:#2a1d04;--sys:#9a6b0c;
+  --shadow:0 20px 50px rgba(30,70,120,.18);--input:rgba(255,255,255,.75);
+  --blob1:#7cc4ff;--blob2:#66b8ff;--blob3:#55d6ff;--blobop:.5;
+  --gold1:#9bd9ff;--gold2:#2563eb;--onGold:#04162f;--sys:#2563eb;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
@@ -36,11 +36,11 @@ button{font-family:inherit;font-size:14px;cursor:pointer;border:0;border-radius:
   background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.2s}
 button:hover{transform:translateY(-1px);border-color:var(--gold2)}
 .gold{background:linear-gradient(135deg,var(--gold1),var(--gold2));color:var(--onGold);font-weight:700;border:0;
-  box-shadow:0 8px 24px rgba(200,149,42,.35)}
+  box-shadow:0 8px 24px rgba(37,99,235,.35)}
 .gold:hover{filter:brightness(1.07)}
 input,select{font-family:inherit;font-size:14px;padding:11px 14px;border-radius:14px;border:1px solid var(--glass-b);
   background:var(--input);color:var(--text);outline:none;width:100%}
-input:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(200,149,42,.2)}
+input:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(37,99,235,.2)}
 ::placeholder{color:var(--muted)}
 input[type=range]{padding:0;accent-color:var(--gold2);background:transparent;border:0;box-shadow:none}
 

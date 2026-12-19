@@ -13,8 +13,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 [hidden],.hide{display:none!important}
-:root{--gold:#d4af37;--gold2:#f3d46b;--gold3:#b8902a;--bg:#0b0b0f;--card:#16161d;--card2:#1f1f29;--line:#ffffff17;--text:#f1ece0;--muted:#9a9486;--ok:#4cc38a;--bad:#ff6b6b;--warn:#ffb54a;--font:Vazirmatn,Tahoma,sans-serif;--fs:15px;--shadow:0 10px 40px #0008}
-:root[data-theme=light]{--bg:#f6f1e6;--card:#fffdf8;--card2:#f1ead8;--line:#00000018;--text:#241d0d;--muted:#7c7360;--gold:#b8902a;--gold2:#d9b441;--gold3:#8e6d17;--shadow:0 10px 30px #00000022}
+:root{--gold:#3b82f6;--gold2:#9bd9ff;--gold3:#2563eb;--bg:#050e21;--card:#0b1a33;--card2:#102441;--line:#ffffff17;--text:#eaf3ff;--muted:#8fa6c4;--ok:#4cc38a;--bad:#ff6b6b;--warn:#ffb54a;--font:Vazirmatn,Tahoma,sans-serif;--fs:15px;--shadow:0 10px 40px #0008}
+:root[data-theme=light]{--bg:#eef5ff;--card:#ffffff;--card2:#e3eefc;--line:#00000018;--text:#0b1a33;--muted:#5b6f8a;--gold:#2563eb;--gold2:#5aa9ff;--gold3:#1d4ed8;--shadow:0 10px 30px #00000022}
 html,body{min-height:100%}
 body{font-family:var(--font);font-size:var(--fs);line-height:1.75;color:var(--text);-webkit-font-smoothing:antialiased;background:radial-gradient(900px 500px at 85% -10%,#2f7bff26,transparent 60%),radial-gradient(700px 500px at -10% 110%,#35c5ff1f,transparent 60%),var(--bg);background-attachment:fixed}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -26,10 +26,10 @@ svg{width:22px;height:22px;flex:none}
 .ib:hover,button:hover{border-color:var(--gold)}
 .wrap{max-width:1000px;margin:0 auto;padding:14px}
 input:not([type=color]):not([type=checkbox]),select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d4af3722}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #3b82f622}
 textarea{min-height:110px;font-family:monospace;direction:ltr}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card2);border-radius:11px;padding:8px 12px}
-.btn{border:0;font-weight:800;padding:11px 18px;color:#1a1405;background:linear-gradient(135deg,var(--gold2),var(--gold3));box-shadow:0 6px 18px #d4af3730}
+.btn{border:0;font-weight:800;padding:11px 18px;color:#04162f;background:linear-gradient(135deg,var(--gold2),var(--gold3));box-shadow:0 6px 18px #3b82f630}
 .btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.5}
 .wide{width:100%}.danger{color:var(--bad)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -42,16 +42,16 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--card2);borde
 .tabs{display:flex;gap:4px;margin:0 0 12px;padding:4px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
 .tabs button{flex:1 1 0;min-width:0;border:0;background:none;padding:6px 2px 8px;display:flex;flex-direction:column;align-items:center;color:var(--muted);font-weight:700;font-size:11.5px;white-space:nowrap;line-height:1.5;border-radius:12px}
 .tabs button em{font-style:normal;font-size:17px;line-height:1.4}
-.tabs button.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#1a1405}
+.tabs button.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#04162f}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:12px}
 .stat{cursor:pointer;text-align:center;padding:9px;border-radius:16px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line)}
 .stat b{display:block;font-size:22px}
-.stat.on{border-color:var(--gold);box-shadow:0 0 0 2px #d4af3733}
+.stat.on{border-color:var(--gold);box-shadow:0 0 0 2px #3b82f633}
 .u{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .uh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .un{font-weight:800;font-size:16px;word-break:break-all}
 .badge{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
-.b-ok{background:#3ecf8e22;color:var(--ok)}.b-bad{background:#ff6b6b22;color:var(--bad)}.b-warn{background:#ffb54a22;color:var(--warn)}.b-unl{background:#d4af3733;color:var(--gold2)}
+.b-ok{background:#3ecf8e22;color:var(--ok)}.b-bad{background:#ff6b6b22;color:var(--bad)}.b-warn{background:#ffb54a22;color:var(--warn)}.b-unl{background:#3b82f633;color:var(--gold2)}
 .info{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.info b{color:var(--text)}
 .lic{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;padding:9px 11px;border-radius:12px;background:var(--card2);border:1px dashed var(--line)}
 .cd{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -62,7 +62,7 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--card2);borde
 .err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px}
 .seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
 .seg button{flex:1;border:0;background:none;padding:7px 12px;color:var(--muted);font-weight:700;white-space:nowrap}
-.seg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#1a1405}
+.seg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#04162f}
 .sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sw i{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
 .sw i.on{border-color:var(--text);box-shadow:0 0 0 2px var(--card)}
@@ -220,7 +220,7 @@ async function call(op,body){
   }catch{return{err:'net'}}
 }
 const FONTS=[['وزیرمتن','Vazirmatn,Tahoma,sans-serif'],['تاهوما','Tahoma,sans-serif'],['سیستم','system-ui,-apple-system,"Segoe UI",sans-serif']];
-const ACC=['#d4af37','#4c8dff','#2fbf86','#ec5f8f','#8b6cff','#ff8a3d'];
+const ACC=['#3b82f6','#4c8dff','#2fbf86','#ec5f8f','#8b6cff','#ff8a3d'];
 const LK='sen-adm-look';
 let look={};try{look=JSON.parse(localStorage.getItem(LK))||{}}catch{}
 const mix=(h,t,p)=>{const n=parseInt(h.slice(1),16);return'#'+[n>>16,(n>>8)&255,n&255].map((v)=>Math.round(v+(t-v)*p).toString(16).padStart(2,'0')).join('')};

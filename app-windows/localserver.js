@@ -677,7 +677,7 @@ function startLocal(opt) {
     }
     J(res, { err: 'nf' }, 404);
   }
-  const noSite = '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body style="font-family:sans-serif;background:#07080d;color:#fff;padding:30px;direction:rtl"><h2>SENParty</h2><p>این نسخه‌ی برنامه فایل‌های سایت را همراه خود ندارد. نسخه‌ی جدید برنامه را از GitHub Actions دانلود کن.</p>';
+  const noSite = '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body style="font-family:sans-serif;background:#040b18;color:#fff;padding:30px;direction:rtl"><h2>SENParty</h2><p>این نسخه‌ی برنامه فایل‌های سایت را همراه خود ندارد. نسخه‌ی جدید برنامه را از GitHub Actions دانلود کن.</p>';
   const srv = http.createServer(async (req, res) => {
     let isApi = false;
     try {

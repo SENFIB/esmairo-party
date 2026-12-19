@@ -7,6 +7,11 @@ on:
       - '**.md'
       - 'docs/**'
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: 'Deploy the web build to Cloudflare (needs CLOUDFLARE_API_TOKEN)'
+        type: boolean
+        default: false
 
 concurrency:
   group: web-${{ github.ref }}
@@ -55,7 +60,7 @@ jobs:
   deploy:
     name: Deploy to Cloudflare (optional)
     needs: web
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.deploy)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

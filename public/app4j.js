@@ -22,7 +22,7 @@ SEN.addCss(
 '.lkr .chip{height:32px;padding:0 10px}'+
 '.lkb{display:flex;gap:8px;flex-wrap:wrap}'
 );
-var PARTS=[['hdr','--c-hdr','lk_hdr','#14141c'],['main','--c-main','lk_main','#0b0b0f'],['side','--c-side','lk_side','#14141c'],['chat','--c-chat','lk_chat','#101016']];
+var PARTS=[['hdr','--c-hdr','lk_hdr','#14141c'],['main','--c-main','lk_main','#050e21'],['side','--c-side','lk_side','#14141c'],['chat','--c-chat','lk_chat','#101016']];
 var FONTS=[
 ['vazir','Vazirmatn',"'Vazirmatn',Tahoma,sans-serif",''],
 ['shabnam','Shabnam',"'Shabnam','Vazirmatn',Tahoma,sans-serif",'https://cdn.jsdelivr.net/gh/rastikerdar/shabnam-font@v5.0.1/dist/font-face.css'],
@@ -90,7 +90,7 @@ function build(){
   var s=document.getElementById('lookSlot');if(!s||s._ok)return;s._ok=1;
   var h='<div class="lk"><h4 data-k="lk_title"></h4>';
   PARTS.forEach(function(p){h+='<div class="lkr"><span data-k="'+p[2]+'"></span><input type="color" data-c="'+p[0]+'" value="'+p[3]+'"><button type="button" class="chip" data-i="'+p[0]+'">🖼</button><button type="button" class="chip" data-x="'+p[0]+'">✕</button></div>'});
-  h+='<div class="lkr"><span data-k="lk_acc"></span><input type="color" id="lkAcc" value="'+(mine.accent||'#d4af37')+'"></div>';
+  h+='<div class="lkr"><span data-k="lk_acc"></span><input type="color" id="lkAcc" value="'+(mine.accent||'#3b82f6')+'"></div>';
   h+='<div class="lkr"><span data-k="lk_dim"></span><input type="range" id="lkDim" min="0" max="70" value="'+mine.dim+'"></div>';
   h+='<div class="lkr"><span data-k="lk_font"></span><select id="lkFont">'+FONTS.map(function(f){return '<option value="'+f[0]+'"'+(mine.font===f[0]?' selected':'')+'>'+f[1]+'</option>'}).join('')+'</select></div>';
   h+='<label class="lkr"><span data-k="lk_follow"></span><input type="checkbox" id="lkFol"'+(follow?' checked':'')+'></label>';

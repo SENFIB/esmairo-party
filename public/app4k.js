@@ -226,11 +226,11 @@ st.textContent=
  '#logoBtn{background:none!important;border:0!important;box-shadow:none!important;padding:2px!important}'+
  'input[dir],textarea[dir]{text-align:start}'+
  '.sinkBox{margin:14px 0;padding:12px;border:1px solid var(--line,#ffffff22);border-radius:14px;background:var(--card2,#ffffff0d);display:flex;flex-direction:column;gap:8px}'+
- '.sinkBox .sk-t{font-weight:700;color:var(--gold,#d4a437)}'+
- '.sinkBox select{width:100%;padding:10px;border-radius:10px;background:var(--card,#1b1b24);color:var(--text,#fff);border:1px solid var(--line,#ffffff22);font:inherit}'+
+ '.sinkBox .sk-t{font-weight:700;color:var(--gold,#3b82f6)}'+
+ '.sinkBox select{width:100%;padding:10px;border-radius:10px;background:var(--card,#0b1a33);color:var(--text,#fff);border:1px solid var(--line,#ffffff22);font:inherit}'+
  '.sinkBox .sk-b{display:flex;gap:8px;flex-wrap:wrap}'+
- '.sinkBox button{padding:8px 12px;border-radius:10px;background:var(--card,#1b1b24);color:var(--text,#fff);border:1px solid var(--line,#ffffff22);font:inherit;cursor:pointer}'+
- '.sinkBox .sk-p{border-color:var(--gold,#d4a437)}'+
+ '.sinkBox button{padding:8px 12px;border-radius:10px;background:var(--card,#0b1a33);color:var(--text,#fff);border:1px solid var(--line,#ffffff22);font:inherit;cursor:pointer}'+
+ '.sinkBox .sk-p{border-color:var(--gold,#3b82f6)}'+
  '.sinkBox .sk-h{font-size:12px;color:var(--muted,#999);line-height:1.8}'+
  '.sinkBox .sk-d{font-size:11px;color:var(--muted,#999)}';
 D.head.appendChild(st);
