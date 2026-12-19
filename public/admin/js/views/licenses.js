@@ -423,7 +423,7 @@ export function create(ctx) {
 
     const viewSeg = h('div', { class: 'segmented' },
       h('button', { type: 'button', class: ui.view === 'users' ? 'active' : '', onClick: () => { ui.view = 'users'; ui.page = 1; ui.sel.clear(); ctx.state.filters.view = 'users'; render(); } }, t('navLicenses')),
-      h('button', { type: 'button', class: ui.view === 'codes' ? 'active' : '', onClick: () => { ui.view = 'codes'; ui.page = 1; ui.sel.clear(); ctx.state.filters.view = 'codes'; render(); } }, icon('key', 'icon-xs'), h('span', {}, t('status_free'))),
+      h('button', { type: 'button', class: ui.view === 'codes' ? 'active' : '', onClick: () => { ui.view = 'codes'; ui.page = 1; ui.sel.clear(); ctx.state.filters.view = 'codes'; render(); } }, icon('key', 'icon-xs'), h('span', {}, t('codesTab'))),
     );
 
     const toolbar = h('div', { class: 'toolbar' },
