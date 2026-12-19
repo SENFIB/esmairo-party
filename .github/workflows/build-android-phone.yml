@@ -56,6 +56,7 @@ jobs:
         run: |
           cd "$GITHUB_WORKSPACE/app-android/www/nodejs"
           rm -f site/admin4.html site/admin-app.json site/admin-icon.svg site/admin-sw.js site/admin.html site/admin-favicon.ico
+          rm -rf site/admin site/fonts
           rm -f site/icons/admin-*.png
           [ -d node_modules/vazirmatn ] && find node_modules/vazirmatn -type f \( -name '*.ttf' -o -name '*.otf' -o -name '*.eot' -o -name '*.zip' \) -delete
           rm -rf /tmp/bt /tmp/bd
