@@ -340,7 +340,7 @@ SEN.on('lang',function(){selLang='';tick()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)startLoop()});
 /* بارگذاری فایل‌های بخش‌های بعدی (در صورت وجود) */
 ['i','j','k','l','m','t'].forEach(function(c2){
-  var s=document.createElement('script');s.src='/app4'+c2+'.js';s.async=false;s.onerror=function(){};
+  var s=document.createElement('script');s.src='/app4'+c2+'.js?v=15';s.async=false;s.onerror=function(){};
   document.body.appendChild(s);
 });
 })();

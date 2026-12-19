@@ -1013,5 +1013,5 @@ setInterval(regNet,1500);regNet();
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#setBtn'))setTimeout(renderNet,60)});
 SEN.on('lang',function(){setTimeout(renderNet,30)});renderNet();
 if(SA||ISAND||LOCALPAGE){setInterval(modeChip,1500);modeChip();SEN.on('lang',function(){setTimeout(modeChip,30)})}
-['/app4j.js?v=5','/app4n.js?v=5'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s)});
+['/app4j.js?v=15','/app4n.js?v=15'].forEach(function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s)});
 })();

@@ -194,35 +194,13 @@ onEv('lang',function(){fixAll();labels();fill(false);});
 /* اگر دستگاه ذخیره‌شده از قبل هست، بعد از شروع برنامه اعمال شود */
 setTimeout(applyAll,1500); setTimeout(applyAll,5000);
 
-/* ───── ۴) آرم برند (هدر + تب مرورگر) ───── */
-var GRAD='<linearGradient id="senG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e2b64a"/><stop offset="1" stop-color="#9c6a12"/></linearGradient>'+
- '<radialGradient id="senBg" cx=".3" cy=".2" r="1.1"><stop offset="0" stop-color="#2c2c3e"/><stop offset="1" stop-color="#09090e"/></radialGradient>'+
- '<linearGradient id="senRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d77a" stop-opacity=".9"/><stop offset="1" stop-color="#8a5d10" stop-opacity=".25"/></linearGradient>';
-var MARK='<rect width="512" height="512" rx="116" fill="url(#senBg)"/>'+
- '<rect x="8" y="8" width="496" height="496" rx="110" fill="none" stroke="url(#senRim)" stroke-width="5"/>'+
- '<path d="M24 190C24 90 90 24 190 24H322C422 24 488 90 488 190C380 130 140 130 24 190Z" fill="#fff" opacity=".05"/>'+
- '<path d="M136 170V342L282 256Z" fill="url(#senG)" stroke="url(#senG)" stroke-width="30" stroke-linejoin="round"/>'+
- '<path d="M318 200A80 80 0 0 1 318 312" fill="none" stroke="url(#senG)" stroke-width="24" stroke-linecap="round"/>'+
- '<path d="M358 160A130 130 0 0 1 358 352" fill="none" stroke="url(#senG)" stroke-width="24" stroke-linecap="round" opacity=".55"/>';
-var FULL='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>'+GRAD+'</defs>'+MARK+'</svg>';
-function logo(){
-  if(!D.body) return;
-  if(!$('#senDefs')) D.body.insertAdjacentHTML('beforeend','<svg id="senDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+GRAD+'</defs></svg>');
-  var s=D.getElementById('i-logo');
-  if(s&&s.getAttribute('data-sen')!=='k'){s.setAttribute('viewBox','0 0 512 512');s.innerHTML=MARK;s.setAttribute('data-sen','k');}
-  var b=D.getElementById('logoBtn');
-  if(b&&!(b.querySelector('use')&&s)&&!b.querySelector('svg[data-sen]')){
-    b.innerHTML='<svg data-sen="k" viewBox="0 0 512 512" aria-hidden="true">'+MARK+'</svg>';
-  }
-  var fv=$('link[rel~="icon"]');
-  if(!fv){fv=D.createElement('link');fv.rel='icon';D.head.appendChild(fv);}
-  fv.type='image/svg+xml'; fv.href='data:image/svg+xml,'+encodeURIComponent(FULL);
-}
-logo(); setTimeout(logo,600); setTimeout(logo,2000); setTimeout(logo,5000);
+/* ───── ۴) آرم برند ─────
+   آیکن جدید در خود app4.html و app4d.js گذاشته می‌شود؛ اینجا دیگر بازنویسی نمی‌شود
+   (قبلاً همین‌جا آیکن طلایی قدیمی روی هدر، صفحهٔ ورود و فاویکون می‌نشست). */
 
 var st=D.createElement('style');
 st.textContent=
- '#logoBtn svg{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 8px rgba(212,164,55,.35))}'+
+ '#logoBtn svg{width:38px;height:38px;display:block;filter:drop-shadow(0 2px 8px rgba(47,123,255,.45))}'+
  '#logoBtn{background:none!important;border:0!important;box-shadow:none!important;padding:2px!important}'+
  'input[dir],textarea[dir]{text-align:start}'+
  '.sinkBox{margin:14px 0;padding:12px;border:1px solid var(--line,#ffffff22);border-radius:14px;background:var(--card2,#ffffff0d);display:flex;flex-direction:column;gap:8px}'+

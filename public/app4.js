@@ -603,7 +603,7 @@ async function boot() {
 /* فایل‌های بعدی خودکار لود می‌شن (اگه وجود نداشته باشن مشکلی نیست) */
 const MODS = ['/app4b.js', '/app4c.js', '/app4d.js', '/app4e.js', '/app4f.js', '/app4g.js', '/app4m.js', '/app4p.js', '/app4s.js'];
 const loadMods = () => Promise.all(MODS.map((src) => new Promise((res) => {
-  const s = document.createElement('script'); s.src = src + '?v=13'; s.async = false; s.onload = s.onerror = () => res(); document.head.appendChild(s);
+  const s = document.createElement('script'); s.src = src + '?v=14'; s.async = false; s.onload = s.onerror = () => res(); document.head.appendChild(s);
 })));
 Promise.race([loadMods(), new Promise((r) => setTimeout(r, 3000))]).then(boot);
 setTimeout(() => { const s = $('#splash'); if (s) s.classList.add('out'); }, 5000);
