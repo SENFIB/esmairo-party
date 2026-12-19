@@ -1,45 +1,58 @@
-name: ESMAIRO Party Windows
+name: Build ESMAIRO Party (Windows)
+
 on:
   push:
-    branches: [main]
-    paths:
-      - 'app-windows/**'
-      - 'public/**'
-      - '.github/workflows/**'
+    branches: [main, 'arena/**']
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   windows:
+    name: Main app · Windows
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install
-        working-directory: app-windows
-        run: npm install
-      - name: Make icon
-        continue-on-error: true
+
+      - name: Icon tools + site address
         shell: bash
         run: |
-          mkdir iconwork
-          cd iconwork
-          npm init -y
-          npm install sharp@0.33.5 png-to-ico@2.1.8
-          node ../app-windows/make-icons.js win ../public/icon.svg ../app-windows
-      - name: Package
+          npm install --no-audit --no-fund
+          node tools/patch-mobile-config.js
+          node tools/gen-icons.js win app-windows main
+
+      - name: Install app dependencies
+        working-directory: app-windows
+        run: npm install --no-audit --no-fund
+
+      - name: Package the app
         working-directory: app-windows
         shell: bash
         run: |
           ICON=""
           if [ -f icon.ico ]; then ICON="--icon=icon.ico"; fi
-          npx @electron/packager . "ESMAIRO Party" --platform=win32 --arch=x64 --out=out --overwrite $ICON --win32metadata.ProductName="ESMAIRO Party" --win32metadata.FileDescription="ESMAIRO Party"
-      - name: Rename folder
+          npx @electron/packager . "ESMAIRO Party" --platform=win32 --arch=x64 --out=out --overwrite \
+            $ICON --win32metadata.ProductName="ESMAIRO Party" --win32metadata.FileDescription="ESMAIRO Party"
+
+      - name: Prepare download folder
         shell: bash
         run: |
           mkdir -p dist
           cp -r "app-windows/out/ESMAIRO Party-win32-x64" "dist/ESMAIRO Party"
+          du -sh "dist/ESMAIRO Party" >> "$GITHUB_STEP_SUMMARY" || true
+
       - uses: actions/upload-artifact@v4
         with:
-          name: ESMAIRO Party
+          name: ESMAIRO-Party-Windows
           path: dist
+          if-no-files-found: error
+          retention-days: 30

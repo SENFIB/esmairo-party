@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0f">
+<meta name="theme-color" content="#04173A">
 <title>SENParty · مدیریت</title>
 <link rel="manifest" href="/admin-app.json">
 <link rel="icon" href="/admin-icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/admin-favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/admin-apple-touch-icon.png">
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 [hidden],.hide{display:none!important}
-:root{--gold:#d4af37;--gold2:#f3d46b;--gold3:#b8902a;--bg:#0b0b0f;--card:#16161d;--card2:#1f1f29;--line:#ffffff17;--text:#f1ece0;--muted:#9a9486;--ok:#4cc38a;--bad:#ff6b6b;--warn:#ffb54a;--font:Vazirmatn,Tahoma,sans-serif;--fs:15px;--shadow:0 10px 40px #0008}
-:root[data-theme=light]{--bg:#f6f1e6;--card:#fffdf8;--card2:#f1ead8;--line:#00000018;--text:#241d0d;--muted:#7c7360;--gold:#b8902a;--gold2:#d9b441;--gold3:#8e6d17;--shadow:0 10px 30px #00000022}
+:root{--gold:#3b82f6;--gold2:#9bd9ff;--gold3:#2563eb;--bg:#050e21;--card:#0b1a33;--card2:#102441;--line:#ffffff17;--text:#eaf3ff;--muted:#8fa6c4;--ok:#4cc38a;--bad:#ff6b6b;--warn:#ffb54a;--font:Vazirmatn,Tahoma,sans-serif;--fs:15px;--shadow:0 10px 40px #0008}
+:root[data-theme=light]{--bg:#eef5ff;--card:#ffffff;--card2:#e3eefc;--line:#00000018;--text:#0b1a33;--muted:#5b6f8a;--gold:#2563eb;--gold2:#5aa9ff;--gold3:#1d4ed8;--shadow:0 10px 30px #00000022}
 html,body{min-height:100%}
-body{font-family:var(--font);font-size:var(--fs);line-height:1.75;color:var(--text);-webkit-font-smoothing:antialiased;background:radial-gradient(900px 500px at 85% -10%,#d4af3724,transparent 60%),radial-gradient(700px 500px at -10% 110%,#7a5cff14,transparent 60%),var(--bg);background-attachment:fixed}
+body{font-family:var(--font);font-size:var(--fs);line-height:1.75;color:var(--text);-webkit-font-smoothing:antialiased;background:radial-gradient(900px 500px at 85% -10%,#2f7bff26,transparent 60%),radial-gradient(700px 500px at -10% 110%,#35c5ff1f,transparent 60%),var(--bg);background-attachment:fixed}
 button,input,select,textarea{font:inherit;color:inherit}
 svg{width:22px;height:22px;flex:none}
 *{scrollbar-width:thin;scrollbar-color:var(--gold3) transparent}
@@ -24,10 +26,10 @@ svg{width:22px;height:22px;flex:none}
 .ib:hover,button:hover{border-color:var(--gold)}
 .wrap{max-width:1000px;margin:0 auto;padding:14px}
 input:not([type=color]):not([type=checkbox]),select,textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d4af3722}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #3b82f622}
 textarea{min-height:110px;font-family:monospace;direction:ltr}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card2);border-radius:11px;padding:8px 12px}
-.btn{border:0;font-weight:800;padding:11px 18px;color:#1a1405;background:linear-gradient(135deg,var(--gold2),var(--gold3));box-shadow:0 6px 18px #d4af3730}
+.btn{border:0;font-weight:800;padding:11px 18px;color:#04162f;background:linear-gradient(135deg,var(--gold2),var(--gold3));box-shadow:0 6px 18px #3b82f630}
 .btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.5}
 .wide{width:100%}.danger{color:var(--bad)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -40,16 +42,16 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--card2);borde
 .tabs{display:flex;gap:4px;margin:0 0 12px;padding:4px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
 .tabs button{flex:1 1 0;min-width:0;border:0;background:none;padding:6px 2px 8px;display:flex;flex-direction:column;align-items:center;color:var(--muted);font-weight:700;font-size:11.5px;white-space:nowrap;line-height:1.5;border-radius:12px}
 .tabs button em{font-style:normal;font-size:17px;line-height:1.4}
-.tabs button.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#1a1405}
+.tabs button.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#04162f}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:12px}
 .stat{cursor:pointer;text-align:center;padding:9px;border-radius:16px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line)}
 .stat b{display:block;font-size:22px}
-.stat.on{border-color:var(--gold);box-shadow:0 0 0 2px #d4af3733}
+.stat.on{border-color:var(--gold);box-shadow:0 0 0 2px #3b82f633}
 .u{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .uh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .un{font-weight:800;font-size:16px;word-break:break-all}
 .badge{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:700;white-space:nowrap}
-.b-ok{background:#3ecf8e22;color:var(--ok)}.b-bad{background:#ff6b6b22;color:var(--bad)}.b-warn{background:#ffb54a22;color:var(--warn)}.b-unl{background:#d4af3733;color:var(--gold2)}
+.b-ok{background:#3ecf8e22;color:var(--ok)}.b-bad{background:#ff6b6b22;color:var(--bad)}.b-warn{background:#ffb54a22;color:var(--warn)}.b-unl{background:#3b82f633;color:var(--gold2)}
 .info{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.info b{color:var(--text)}
 .lic{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;padding:9px 11px;border-radius:12px;background:var(--card2);border:1px dashed var(--line)}
 .cd{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -60,7 +62,7 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--card2);borde
 .err{color:var(--bad);font-size:13px;min-height:18px;margin-top:6px}
 .seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
 .seg button{flex:1;border:0;background:none;padding:7px 12px;color:var(--muted);font-weight:700;white-space:nowrap}
-.seg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#1a1405}
+.seg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold3));color:#04162f}
 .sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sw i{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
 .sw i.on{border-color:var(--text);box-shadow:0 0 0 2px var(--card)}
@@ -75,14 +77,35 @@ h3{font-size:16px;margin-bottom:6px}
 #toast span.on{opacity:1}
 .login{max-width:400px;margin:12vh auto 0;text-align:center;display:flex;flex-direction:column;gap:12px}
 .login h1{font-size:26px;background:linear-gradient(135deg,var(--gold2),var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.login svg{width:76px;height:76px;margin:auto;filter:drop-shadow(0 8px 24px #d4af3755)}
+.login svg{width:76px;height:76px;margin:auto;filter:drop-shadow(0 8px 24px #2f7bff66)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 64 64"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc7a"/><stop offset="1" stop-color="#b8902a"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#gg)"/><path d="M22 17l23 15-23 15z" fill="#14110a"/><path d="M52 25q3 7 0 14" stroke="#14110a" stroke-width="3" fill="none" stroke-linecap="round"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lgBg" x1=".08" y1="0" x2=".92" y2="1"><stop offset="0" stop-color="#0B4189"/><stop offset=".4" stop-color="#06254F"/><stop offset=".75" stop-color="#04173A"/><stop offset="1" stop-color="#01091B"/></linearGradient>
+<radialGradient id="lgHalo" cx=".44" cy=".26" r=".68"><stop offset="0" stop-color="#63CCFF" stop-opacity=".42"/><stop offset=".55" stop-color="#2F7BFF" stop-opacity=".12"/><stop offset="1" stop-color="#2F7BFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="lgBub" gradientUnits="userSpaceOnUse" x1="120" y1="110" x2="420" y2="380"><stop offset="0" stop-color="#7FDFFF"/><stop offset=".26" stop-color="#43A8FF"/><stop offset=".66" stop-color="#2569F4"/><stop offset="1" stop-color="#123CA8"/></linearGradient>
+<linearGradient id="lgGloss" gradientUnits="userSpaceOnUse" x1="256" y1="112" x2="256" y2="250"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".46"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="lgPlay" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".72" stop-color="#F4FCFF"/><stop offset="1" stop-color="#CDECFF"/></linearGradient>
+<linearGradient id="lgBadge" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#F2FDFF"/><stop offset=".45" stop-color="#A8E9FF"/><stop offset="1" stop-color="#4F9EFF"/></linearGradient>
+<clipPath id="lgClip"><circle cx="396" cy="396" r="72"/></clipPath>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#lgBg)"/>
+<rect width="512" height="512" rx="116" fill="url(#lgHalo)"/>
+<path d="M168 336 L146 424 C142 440 154 449 168 440 L252 352 Z" fill="url(#lgBub)"/>
+<rect x="84" y="112" width="344" height="244" rx="70" fill="url(#lgBub)"/>
+<path d="M84 182 A70 70 0 0 1 154 112 H358 A70 70 0 0 1 428 182 V214 C332 178 180 178 84 216 Z" fill="url(#lgGloss)"/>
+<path d="M84 182 A70 70 0 0 1 154 112 H358 A70 70 0 0 1 428 182" fill="none" stroke="#E2FAFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+<path d="M212 168 L212 304 L334 236 Z" fill="url(#lgPlay)" stroke="url(#lgPlay)" stroke-width="22" stroke-linejoin="round"/>
+<path d="M228 194 L228 278 L310 236 Z" fill="#2F86FF" opacity=".18"/>
+<circle cx="396" cy="396" r="80" fill="#071B3D" stroke="#071B3D" stroke-width="14"/>
+<circle cx="396" cy="396" r="72" fill="url(#lgBadge)"/>
+<g clip-path="url(#lgClip)" fill="#08224C"><circle cx="396" cy="373" r="26"/><path d="M338 474 C338 418 360 396 396 396 C432 396 454 418 454 474 Z"/></g>
+</symbol></svg>
 <div class="wrap">
 <div id="vLogin" class="login glass">
-  <svg><use href="#lg"/></svg>
+  <svg style="width:58px;height:58px"><use href="#lg"/></svg>
   <h1 class="bn">SENParty</h1>
   <p class="muted">پنل مدیریت</p>
   <input id="keyIn" type="password" placeholder="کلید مدیریت (ADMIN_KEY)" autocomplete="off" dir="ltr">
@@ -197,7 +220,7 @@ async function call(op,body){
   }catch{return{err:'net'}}
 }
 const FONTS=[['وزیرمتن','Vazirmatn,Tahoma,sans-serif'],['تاهوما','Tahoma,sans-serif'],['سیستم','system-ui,-apple-system,"Segoe UI",sans-serif']];
-const ACC=['#d4af37','#4c8dff','#2fbf86','#ec5f8f','#8b6cff','#ff8a3d'];
+const ACC=['#3b82f6','#4c8dff','#2fbf86','#ec5f8f','#8b6cff','#ff8a3d'];
 const LK='sen-adm-look';
 let look={};try{look=JSON.parse(localStorage.getItem(LK))||{}}catch{}
 const mix=(h,t,p)=>{const n=parseInt(h.slice(1),16);return'#'+[n>>16,(n>>8)&255,n&255].map((v)=>Math.round(v+(t-v)*p).toString(16).padStart(2,'0')).join('')};

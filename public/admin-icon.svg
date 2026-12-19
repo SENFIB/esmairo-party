@@ -1,1 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc7a"/><stop offset="1" stop-color="#b8902a"/></linearGradient></defs><rect width="64" height="64" fill="url(#g)"/><path d="M22 17l23 15-23 15z" fill="#14110a"/><path d="M52 25q3 7 0 14" stroke="#14110a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+  <linearGradient id="bg" x1=".08" y1="0" x2=".92" y2="1">
+    <stop offset="0" stop-color="#0B4189"/>
+    <stop offset=".4" stop-color="#06254F"/>
+    <stop offset=".75" stop-color="#04173A"/>
+    <stop offset="1" stop-color="#01091B"/>
+  </linearGradient>
+  <radialGradient id="halo" cx=".44" cy=".26" r=".68">
+    <stop offset="0" stop-color="#63CCFF" stop-opacity=".42"/>
+    <stop offset=".55" stop-color="#2F7BFF" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#2F7BFF" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="sweep" x1=".1" y1="0" x2=".8" y2="1">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".12"/>
+    <stop offset=".45" stop-color="#FFFFFF" stop-opacity=".02"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="bub" gradientUnits="userSpaceOnUse" x1="120" y1="110" x2="420" y2="380">
+    <stop offset="0" stop-color="#7FDFFF"/>
+    <stop offset=".26" stop-color="#43A8FF"/>
+    <stop offset=".66" stop-color="#2569F4"/>
+    <stop offset="1" stop-color="#123CA8"/>
+  </linearGradient>
+  <linearGradient id="gloss" gradientUnits="userSpaceOnUse" x1="256" y1="112" x2="256" y2="250">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".46"/>
+    <stop offset=".55" stop-color="#FFFFFF" stop-opacity=".1"/>
+    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="play" x1=".2" y1="0" x2=".8" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".72" stop-color="#F4FCFF"/>
+    <stop offset="1" stop-color="#CDECFF"/>
+  </linearGradient>
+  <linearGradient id="badge" x1=".15" y1="0" x2=".85" y2="1">
+    <stop offset="0" stop-color="#F2FDFF"/>
+    <stop offset=".45" stop-color="#A8E9FF"/>
+    <stop offset="1" stop-color="#4F9EFF"/>
+  </linearGradient>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+    <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000B22" flood-opacity=".62"/>
+  </filter>
+  <filter id="pglow" x="-70%" y="-70%" width="240%" height="240%">
+    <feGaussianBlur stdDeviation="10" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="bshadow" x="-50%" y="-50%" width="200%" height="200%">
+    <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#00081C" flood-opacity=".55"/>
+  </filter>
+  <clipPath id="bclip"><circle cx="396" cy="396" r="72"/></clipPath>
+</defs>
+
+<rect width="512" height="512" rx="116" fill="url(#bg)"/>
+<rect width="512" height="512" rx="116" fill="url(#halo)"/>
+<rect width="512" height="512" rx="116" fill="url(#sweep)"/>
+<circle cx="256" cy="238" r="198" fill="none" stroke="#7AD4FF" stroke-opacity=".13" stroke-width="2"/>
+<rect x="6.5" y="6.5" width="499" height="499" rx="110" fill="none" stroke="#A8ECFF" stroke-opacity=".26" stroke-width="3"/>
+
+<g filter="url(#shadow)">
+  <path d="M168 336 L146 424 C142 440 154 449 168 440 L252 352 Z" fill="url(#bub)"/>
+  <rect x="84" y="112" width="344" height="244" rx="70" fill="url(#bub)"/>
+</g>
+<path d="M84 182 A70 70 0 0 1 154 112 H358 A70 70 0 0 1 428 182 V214 C332 178 180 178 84 216 Z" fill="url(#gloss)"/>
+<path d="M84 182 A70 70 0 0 1 154 112 H358 A70 70 0 0 1 428 182" fill="none" stroke="#E2FAFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+<path d="M84 210 V286" fill="none" stroke="#BFEFFF" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+<path d="M428 210 V286" fill="none" stroke="#BFEFFF" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
+
+<g filter="url(#pglow)">
+  <path d="M212 168 L212 304 L334 236 Z" fill="url(#play)" stroke="url(#play)" stroke-width="22" stroke-linejoin="round"/>
+</g>
+<path d="M228 194 L228 278 L310 236 Z" fill="#2F86FF" opacity=".18"/>
+
+<!-- admin badge: person -->
+<g filter="url(#bshadow)">
+  <circle cx="396" cy="396" r="80" fill="#071B3D" stroke="#071B3D" stroke-width="14"/>
+  <circle cx="396" cy="396" r="72" fill="url(#badge)"/>
+</g>
+<circle cx="396" cy="396" r="72" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="3"/>
+<g clip-path="url(#bclip)" fill="#08224C">
+  <circle cx="396" cy="373" r="26"/>
+  <path d="M338 474 C338 418 360 396 396 396 C432 396 454 418 454 474 Z"/>
+</g>
+</svg>

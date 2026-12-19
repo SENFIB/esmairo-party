@@ -1,213 +1,176 @@
-name: Build ESMAIRO Party Admin
+name: Build ESMAIRO Party Admin (Windows + Android)
 
 on:
-  workflow_dispatch:
   push:
-    branches: [main]
-    paths:
-      - '.github/workflows/build-admin-apps.yml'
+    branches: [main, 'arena/**']
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+concurrency:
+  group: admin-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   windows:
-    name: Admin Windows
+    name: Admin app · Windows
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Icon tools
+      - name: Icon tools + site address
         shell: bash
         run: |
-          mkdir tools
-          cd tools
-          npm init -y >/dev/null
-          npm install sharp@0.33.5 png-to-ico@2.1.8
-          cat > fallback.svg <<'EOF'
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d77a"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#12101c"/><circle cx="256" cy="256" r="150" fill="none" stroke="url(#g)" stroke-width="28"/><path d="M256 150l70 106-70 106-70-106z" fill="url(#g)"/></svg>
-          EOF
-          cat > mk.js <<'EOF'
-          const fs=require('fs'),path=require('path'),sharp=require('sharp');
-          const mode=process.argv[2],out=process.argv[3];
-          const pub=path.join(process.env.GITHUB_WORKSPACE,'public','admin-icon.svg');
-          const src=fs.existsSync(pub)?pub:path.join(__dirname,'fallback.svg');
-          const svg=fs.readFileSync(src);
-          const png=s=>sharp(svg,{density:512}).resize(s,s).png().toBuffer();
-          (async()=>{
-            if(mode==='win'){
-              const toIco=require('png-to-ico');
-              fs.writeFileSync(path.join(out,'icon.png'),await png(256));
-              const bufs=[];
-              for(const s of [256,128,64,48,32,16]) bufs.push(await png(s));
-              fs.writeFileSync(path.join(out,'icon.ico'),await toIco(bufs));
-            } else {
-              const d={mdpi:48,hdpi:72,xhdpi:96,xxhdpi:144,xxxhdpi:192};
-              for(const k in d){
-                const dir=path.join(out,'mipmap-'+k);
-                fs.mkdirSync(dir,{recursive:true});
-                const b=await png(d[k]);
-                fs.writeFileSync(path.join(dir,'ic_launcher.png'),b);
-                fs.writeFileSync(path.join(dir,'ic_launcher_round.png'),b);
-              }
-            }
-            console.log('icons ok from',src);
-          })().catch(e=>{console.error(e);process.exit(1)});
-          EOF
+          npm install --no-audit --no-fund
+          node tools/patch-mobile-config.js
+          node tools/gen-icons.js win app-windows-admin admin
 
-      - name: Write app files
+      - name: Install app dependencies
+        working-directory: app-windows-admin
+        run: npm install --no-audit --no-fund
+
+      - name: Package the admin app
+        working-directory: app-windows-admin
         shell: bash
         run: |
-          mkdir adm
-          cd adm
-          cat > package.json <<'EOF'
-          {
-            "name": "esmairo-party-admin",
-            "version": "1.0.0",
-            "description": "ESMAIRO Party Admin",
-            "author": "ESMAIRO",
-            "main": "main.js",
-            "devDependencies": { "electron": "^31.0.0" }
-          }
-          EOF
-          cat > main.js <<'EOF'
-          const {app,BrowserWindow,shell,Menu}=require('electron');
-          const path=require('path');
-          const URL='https://senparty.efmfib-1373.workers.dev/admin';
-          const TITLE='ESMAIRO Party Admin';
-          let win=null;
-          function offline(){
-            const h=`<meta charset=utf-8><body style="margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0b14;color:#fff;font:16px Tahoma,sans-serif;direction:rtl"><h2>اتصال برقرار نشد</h2><p>اینترنت را بررسی کنید.</p><button onclick='location.href=${JSON.stringify(URL)}' style="padding:10px 26px;border-radius:20px;border:1px solid #d4af37;background:#1b1628;color:#f5d77a;font:inherit;cursor:pointer">تلاش دوباره</button>`;
-            win.loadURL('data:text/html;charset=utf-8,'+encodeURIComponent(h));
-          }
-          function create(){
-            win=new BrowserWindow({
-              width:1280,height:820,minWidth:420,minHeight:560,title:TITLE,
-              icon:path.join(__dirname,'icon.png'),backgroundColor:'#0b0b14',
-              autoHideMenuBar:true,
-              webPreferences:{contextIsolation:true,nodeIntegration:false,sandbox:true}
-            });
-            Menu.setApplicationMenu(null);
-            win.on('page-title-updated',e=>{e.preventDefault();win.setTitle(TITLE)});
-            win.webContents.setWindowOpenHandler(({url})=>{shell.openExternal(url);return {action:'deny'}});
-            win.webContents.on('did-fail-load',(e,code,desc,u,isMain)=>{if(isMain&&code!==-3)offline()});
-            win.loadURL(URL);
-          }
-          if(!app.requestSingleInstanceLock()){
-            app.quit();
-          }else{
-            app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus()}});
-            app.whenReady().then(create);
-            app.on('window-all-closed',()=>app.quit());
-          }
-          EOF
-          npm install
-
-      - name: Make icon
-        shell: bash
-        continue-on-error: true
-        run: node tools/mk.js win adm
-
-      - name: Package exe
-        shell: bash
-        run: |
-          cd adm
           ICON=""
           if [ -f icon.ico ]; then ICON="--icon=icon.ico"; fi
-          npx @electron/packager . "ESMAIRO Party Admin" --platform=win32 --arch=x64 --out=out --overwrite --asar $ICON
-          echo "### Admin Windows size" >> "$GITHUB_STEP_SUMMARY"
-          du -sh out/* >> "$GITHUB_STEP_SUMMARY" || true
+          npx @electron/packager . "ESMAIRO Party Admin" --platform=win32 --arch=x64 --out=out --overwrite --asar \
+            $ICON --win32metadata.ProductName="ESMAIRO Party Admin" --win32metadata.FileDescription="ESMAIRO Party Admin"
+
+      - name: Prepare download folder
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp -r "app-windows-admin/out/ESMAIRO Party Admin-win32-x64" "dist/ESMAIRO Party Admin"
+          du -sh "dist/ESMAIRO Party Admin" >> "$GITHUB_STEP_SUMMARY" || true
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ESMAIRO-Party-Admin-windows
-          path: adm/out
+          name: ESMAIRO-Party-Admin-Windows
+          path: dist
           if-no-files-found: error
           retention-days: 30
 
   android:
-    name: Admin Android
+    name: Admin app · Android
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Icon tools
+      - name: Icon tools + site address
         run: |
-          mkdir tools
-          cd tools
-          npm init -y >/dev/null
-          npm install sharp@0.33.5
-          cat > fallback.svg <<'EOF'
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d77a"/><stop offset="1" stop-color="#b8860b"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#12101c"/><circle cx="256" cy="256" r="150" fill="none" stroke="url(#g)" stroke-width="28"/><path d="M256 150l70 106-70 106-70-106z" fill="url(#g)"/></svg>
-          EOF
-          cat > mk.js <<'EOF'
-          const fs=require('fs'),path=require('path'),sharp=require('sharp');
-          const out=process.argv[3];
-          const pub=path.join(process.env.GITHUB_WORKSPACE,'public','admin-icon.svg');
-          const src=fs.existsSync(pub)?pub:path.join(__dirname,'fallback.svg');
-          const svg=fs.readFileSync(src);
-          const png=s=>sharp(svg,{density:512}).resize(s,s).png().toBuffer();
-          (async()=>{
-            const d={mdpi:48,hdpi:72,xhdpi:96,xxhdpi:144,xxxhdpi:192};
-            for(const k in d){
-              const dir=path.join(out,'mipmap-'+k);
-              fs.mkdirSync(dir,{recursive:true});
-              const b=await png(d[k]);
-              fs.writeFileSync(path.join(dir,'ic_launcher.png'),b);
-              fs.writeFileSync(path.join(dir,'ic_launcher_round.png'),b);
-            }
-            console.log('icons ok from',src);
-          })().catch(e=>{console.error(e);process.exit(1)});
-          EOF
+          npm install --no-audit --no-fund
+          node tools/patch-mobile-config.js
+          cp public/icons/admin-icon-256.png app-android-admin/www/icon.png
 
-      - name: Create Android app
+      - name: Create Android project
         run: |
-          mkdir -p admin-android/www
-          cd admin-android
-          npm init -y >/dev/null
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          cat > www/index.html <<'EOF'
-          <!doctype html><meta charset="utf-8"><title>ESMAIRO Party Admin</title><body style="background:#0b0b14;color:#fff">ESMAIRO Party Admin</body>
-          EOF
-          cat > capacitor.config.json <<'EOF'
-          {
-            "appId": "com.sen.party.admin",
-            "appName": "ESMAIRO Party Admin",
-            "webDir": "www",
-            "server": {
-              "url": "https://senparty.efmfib-1373.workers.dev/admin",
-              "cleartext": false,
-              "allowNavigation": ["senparty.efmfib-1373.workers.dev"]
-            }
-          }
-          EOF
+          cd app-android-admin
+          npm install --no-audit --no-fund
           npx cap add android
           npx cap sync android
+          sed -i 's/minSdkVersion = .*/minSdkVersion = 24/' android/variables.gradle
 
-      - name: Make icons
-        continue-on-error: true
+      - name: Icons
         run: |
-          node tools/mk.js and admin-android/android/app/src/main/res
-          rm -f admin-android/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml
+          node tools/gen-icons.js android app-android-admin/android/app/src/main/res admin
+          rm -f app-android-admin/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml
 
-      - name: Build APK
+      - name: Set app name and version
         run: |
-          cd admin-android/android
+          cd app-android-admin/android/app
+          EN='ESMAIRO Party Admin'
+          sed -i "s#<string name=\"app_name\">[^<]*</string>#<string name=\"app_name\">$EN</string>#;s#<string name=\"title_activity_main\">[^<]*</string>#<string name=\"title_activity_main\">$EN</string>#" src/main/res/values/strings.xml
+          VC=$((GITHUB_RUN_NUMBER + 100))
+          VN="1.0.$GITHUB_RUN_NUMBER"
+          sed -i "s/versionCode [0-9][0-9]*/versionCode $VC/;s/versionName \"[^\"]*\"/versionName \"$VN\"/" build.gradle
+
+      - name: Signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          for v in ANDROID_KEYSTORE_BASE64 ANDROID_KEY_ALIAS ANDROID_STORE_PASSWORD ANDROID_KEY_PASSWORD; do
+            [ -n "${!v}" ] || { echo "::error::Secret $v is missing or empty"; exit 1; }
+          done
+          cd app-android-admin/android/app
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > release.jks
+          [ -s release.jks ] || { echo "::error::release.jks is empty. ANDROID_KEYSTORE_BASE64 is not valid Base64."; exit 1; }
+          keytool -list -keystore release.jks -storetype PKCS12 -storepass:env ANDROID_STORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" > /tmp/kt.log 2>&1 || { echo "::error::Keystore could not be opened."; exit 1; }
+          cd "$GITHUB_WORKSPACE"
+          cat > /tmp/sign-admin.js <<'EOF'
+          const fs=require('fs'),f='app-android-admin/android/app/build.gradle';let s=fs.readFileSync(f,'utf8');
+          const re=/buildTypes\s*\{\s*release\s*\{/;
+          if(s.indexOf('signingConfigs.release')>=0){console.log('already patched');process.exit(0)}
+          if(!re.test(s)){console.error('ERROR: buildTypes/release block not found');process.exit(1)}
+          fs.writeFileSync(f,s.replace(re,'signingConfigs {\n        release {\n            storeFile file("release.jks")\n            storeType "PKCS12"\n            storePassword System.getenv("ANDROID_STORE_PASSWORD")\n            keyAlias System.getenv("ANDROID_KEY_ALIAS")\n            keyPassword System.getenv("ANDROID_KEY_PASSWORD")\n        }\n    }\n    buildTypes {\n        release {\n            signingConfig signingConfigs.release'));
+          console.log('signingConfig release added');
+          EOF
+          node /tmp/sign-admin.js
+
+      - name: Build signed APK
+        env:
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cd app-android-admin/android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-          echo "### Admin Android size" >> "$GITHUB_STEP_SUMMARY"
-          ls -l app/build/outputs/apk/debug/app-debug.apk >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          ./gradlew assembleRelease --no-daemon --stacktrace > /tmp/g.log 2>&1
+          R=$?
+          tail -100 /tmp/g.log
+          { echo '## Android admin gradle log'; echo '```'; tail -150 /tmp/g.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$R" != "0" ]; then exit $R; fi
+
+      - name: Upload build diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admin-android-diagnostics
+          path: |
+            /tmp/g.log
+            app-android-admin/capacitor.config.json
+            app-android-admin/android/app/build.gradle
+            app-android-admin/android/variables.gradle
+            app-android-admin/android/app/src/main/AndroidManifest.xml
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Verify APK signature
+        run: |
+          APK=$(find app-android-admin/android/app/build/outputs/apk/release -name '*.apk' | head -1)
+          [ -f "$APK" ] || { echo "::error::APK was not produced"; exit 1; }
+          cp "$APK" "ESMAIRO-Party-Admin-Android.apk"
+          AS=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$AS" verify --verbose --print-certs "ESMAIRO-Party-Admin-Android.apk" | tee /tmp/sig.log
+          if grep -qi "Android Debug" /tmp/sig.log; then echo "::error::APK is signed with the DEBUG key"; exit 1; fi
+          ls -l "ESMAIRO-Party-Admin-Android.apk" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ESMAIRO-Party-Admin-android
-          path: admin-android/android/app/build/outputs/apk/debug/app-debug.apk
+          name: ESMAIRO-Party-Admin-Android
+          path: ESMAIRO-Party-Admin-Android.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Remove keystore from runner
+        if: always()
+        run: rm -f app-android-admin/android/app/release.jks

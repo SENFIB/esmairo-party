@@ -1,0 +1,17 @@
+{
+  "appId": "com.sen.party.admin",
+  "appName": "ESMAIRO Party Admin",
+  "webDir": "www",
+  "server": {
+    "url": "https://senparty.efmfib-1373.workers.dev/admin",
+    "cleartext": false,
+    "allowNavigation": [
+      "senparty.efmfib-1373.workers.dev"
+    ],
+    "errorPath": "error.html"
+  },
+  "android": {
+    "backgroundColor": "#04173A",
+    "allowMixedContent": false
+  }
+}

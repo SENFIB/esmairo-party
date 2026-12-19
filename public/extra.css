@@ -4,7 +4,7 @@ header.top{padding-left:150px}
 html[dir=ltr] .theme-fab{left:auto;right:14px}
 html[dir=ltr] .lang-fab{left:auto;right:64px}
 html[dir=ltr] header.top{padding-left:16px;padding-right:150px}
-:root[data-theme=dark] select option{background:#1b1b24;color:#fff}
-:root[data-theme=light] select option{background:#fff;color:#201d28}
+:root[data-theme=dark] select option{background:#0b1a33;color:#fff}
+:root[data-theme=light] select option{background:#fff;color:#0b1a33}
 #conn{font-size:12px}
 #followBtn,#retryBtn,#syncBtn{margin:4px 0}

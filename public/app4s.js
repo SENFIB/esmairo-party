@@ -34,12 +34,12 @@ css.textContent =
   '#scrView{position:absolute;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}' +
   '#scrView .sv-b{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 10px;background:rgba(0,0,0,.75);color:#fff;font-size:13px}' +
   '#scrView .sv-b button{border:0;border-radius:8px;padding:4px 10px;cursor:pointer;background:rgba(255,255,255,.18);color:#fff;font:inherit}' +
-  '#scrView .sv-b button.on{background:rgba(212,175,55,.6)}' +
+  '#scrView .sv-b button.on{background:rgba(59,130,246,.6)}' +
   '#scrView .sv-g{flex:1;min-height:0;display:grid;gap:2px;grid-template-columns:repeat(var(--c,1),1fr);grid-auto-rows:1fr}' +
   '#scrView .sv-t{position:relative;min-height:0;min-width:0;background:#000;overflow:hidden;cursor:pointer}' +
   '#scrView .sv-t video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}' +
   '#scrView .sv-n{position:absolute;left:6px;bottom:6px;padding:2px 8px;border-radius:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px}' +
-  '#scrView .sv-t.au .sv-n{background:rgba(212,175,55,.8);color:#000}' +
+  '#scrView .sv-t.au .sv-n{background:rgba(59,130,246,.8);color:#000}' +
   '#scrView .sv-s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;text-align:center;padding:8px;pointer-events:none}' +
   '#cScr.red{background:rgba(255,70,70,.25)}' +
   '#cScrFloat{position:fixed;left:10px;bottom:10px;z-index:80;display:none;gap:6px}' +

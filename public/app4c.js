@@ -75,8 +75,8 @@ SEN.addCss(`
 .ov{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;background:#000c;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .ov h3{margin:0;font-size:16px;max-width:92%;overflow-wrap:anywhere}
 .ov p{margin:0;font-size:13px;opacity:.85;max-width:420px}
-#audioCard{position:absolute;inset:0 0 56px 0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 35%,#d4af3730,transparent 65%),#0a0a0e;color:#f1ece0;padding:10px}
-#audioCard .disc{width:min(38%,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0b0b0f 0 13%,transparent 14%),conic-gradient(#f3d46b,#7a5a12,#f3d46b,#7a5a12,#f3d46b);box-shadow:0 10px 40px #d4af3744;animation:sen-spin 6s linear infinite;animation-play-state:paused}
+#audioCard{position:absolute;inset:0 0 56px 0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 35%,#3b82f630,transparent 65%),#040c1b;color:#eaf3ff;padding:10px}
+#audioCard .disc{width:min(38%,170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#050e21 0 13%,transparent 14%),conic-gradient(#9bd9ff,#134a9e,#9bd9ff,#134a9e,#9bd9ff);box-shadow:0 10px 40px #3b82f644;animation:sen-spin 6s linear infinite;animation-play-state:paused}
 #audioCard.on .disc{animation-play-state:running}
 #audioCard .at{font-weight:700;font-size:15px;max-width:90%;text-align:center;overflow-wrap:anywhere}
 @keyframes sen-spin{to{transform:rotate(360deg)}}

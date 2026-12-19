@@ -5,11 +5,17 @@
   "server": {
     "url": "https://senparty.efmfib-1373.workers.dev",
     "cleartext": true,
-    "allowNavigation": ["*"]
+    "allowNavigation": [
+      "*"
+    ]
   },
   "plugins": {
     "NodeJS": {
       "nodeDir": "nodejs"
     }
+  },
+  "android": {
+    "backgroundColor": "#050e21",
+    "allowMixedContent": true
   }
 }

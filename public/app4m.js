@@ -60,13 +60,13 @@ css.textContent=
 '#senLy[hidden]{display:none!important}'+
 '#senLy .ly-h{display:flex;align-items:center;gap:8px;flex:none}'+
 '#senLy .ly-hh{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}'+
-'#senLy .ly-n{color:var(--gold2,#f5d77a);font-weight:800;word-break:break-word;unicode-bidi:plaintext}'+
+'#senLy .ly-n{color:var(--gold2,#9bd9ff);font-weight:800;word-break:break-word;unicode-bidi:plaintext}'+
 '#senLy .ly-by{font-size:12px;opacity:.65}'+
 '#senLy .ly-x{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:14px;padding:0}'+
 '#senLy .ly-pp{display:none}'+
 '#senLy .ly-box{position:relative;flex:1;min-height:60px;overflow-y:auto;-webkit-overflow-scrolling:touch;text-align:center;font-size:17px;line-height:2.1;padding:10px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}'+
 '#senLy .ly-l{opacity:.5;transition:opacity .25s,color .25s,font-size .25s;padding:0 4px;word-break:break-word}'+
-'#senLy .ly-l.on{opacity:1;color:var(--gold2,#f5d77a);font-size:20px;font-weight:800}'+
+'#senLy .ly-l.on{opacity:1;color:var(--gold2,#9bd9ff);font-size:20px;font-weight:800}'+
 '#senLy .ly-p{padding:0 4px;word-break:break-word;min-height:1.4em}'+
 '#senLy .ly-empty{opacity:.7;padding:26px 8px;font-size:14px}'+
 '#senLy .ly-ed{flex:none;max-height:55%;overflow-y:auto;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:6px 10px;background:rgba(255,255,255,.06)}'+
@@ -74,7 +74,7 @@ css.textContent=
 '#senLy .ly-ed textarea{width:100%;box-sizing:border-box;height:84px;margin-top:6px;padding:9px;border-radius:12px;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.16);resize:none;font:inherit;font-size:14px;outline:none}'+
 '#senLy .ly-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}'+
 '#senLy .ly-b button{flex:1 1 auto;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.16);font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}'+
-'#senLy .ly-b .ly-gold{background:linear-gradient(135deg,var(--gold2,#f5d77a),var(--gold,#d4af37));color:#1a1200;border-color:transparent;font-weight:700}'+
+'#senLy .ly-b .ly-gold{background:linear-gradient(135deg,var(--gold2,#9bd9ff),var(--gold,#3b82f6));color:#04162f;border-color:transparent;font-weight:700}'+
 '#senLy .ly-hint{opacity:.6;font-size:11.5px;line-height:1.8;margin-top:4px}'+
 /* گوشی: تمام‌صفحه، جمع‌وجور */
 '@media (max-width:900px){'+
@@ -92,7 +92,7 @@ css.textContent=
 '#senUI .sc-act [data-c=lyr]{display:none}'+
 '#senUI.aud .sc-act [data-c=lyr]{display:inline-flex}'+
 '#senUI.m-live .sc-act [data-c=lyr]{display:none}'+
-'#senUI .sc-act [data-c=lyr].lyon{background:rgba(255,215,130,.38);border-color:rgba(255,215,130,.6)}';
+'#senUI .sc-act [data-c=lyr].lyon{background:rgba(155,217,255,.38);border-color:rgba(155,217,255,.6)}';
 D.head.appendChild(css);
 function ensure(){
   if(el) return true;

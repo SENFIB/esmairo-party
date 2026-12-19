@@ -123,7 +123,7 @@ function setLang(l) {
 function setTheme(t) {
   if (t !== 'light') t = 'dark';
   st.theme = t; LS.set('sen-theme', t); document.documentElement.dataset.theme = t;
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#0b0b0f' : '#f6f1e6';
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t === 'dark' ? '#050e21' : '#eef5ff';
   $('#themeUse').setAttribute('href', t === 'dark' ? '#i-sun' : '#i-moon');
   $$('#themeSeg button').forEach((b) => b.classList.toggle('on', b.dataset.th === t));
   SEN.emit('theme', t);
@@ -207,7 +207,7 @@ function askLocalName() {
     o.innerHTML = '<form style="width:min(360px,100%);display:flex;flex-direction:column;gap:12px;text-align:center"><div style="font-size:44px">📶</div><h2 id="lnT" style="margin:0"></h2>' +
       '<p id="lnD" style="margin:0;opacity:.75;font-size:13.5px;line-height:1.9"></p>' +
       '<input id="lnI" maxlength="20" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;text-align:center;font-size:16px">' +
-      '<button id="lnB" type="submit" style="padding:12px;border-radius:12px;border:0;cursor:pointer;font:inherit;font-weight:700;color:#1a1200;background:linear-gradient(135deg,var(--gold),var(--gold2))"></button>' +
+      '<button id="lnB" type="submit" style="padding:12px;border-radius:12px;border:0;cursor:pointer;font:inherit;font-weight:700;color:#04162f;background:linear-gradient(135deg,var(--gold),var(--gold2))"></button>' +
       '<div id="lnE" style="color:#ff6b6b;min-height:18px;font-size:13px"></div></form>';
     document.body.appendChild(o);
     o.querySelector('form').addEventListener('submit', (e) => {
@@ -240,7 +240,7 @@ async function localInit() {
 function askLang() {
   return new Promise((res) => {
     const o = document.createElement('div'); o.id = 'langFirst';
-    o.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg,#0b0b0f);color:var(--text,#fff);padding:20px;font-family:inherit';
+    o.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg,#050e21);color:var(--text,#fff);padding:20px;font-family:inherit';
     const bs = 'padding:14px;border-radius:14px;border:1px solid var(--line,#444);cursor:pointer;font:inherit;font-size:17px;font-weight:700;color:var(--text,#fff);background:var(--card,#16161c)';
     o.innerHTML = '<div style="width:min(340px,100%);display:flex;flex-direction:column;gap:12px;text-align:center"><svg style="width:76px;height:76px;margin:0 auto"><use href="#i-logo"/></svg><h2 style="margin:0">SENParty</h2>' +
       '<p style="margin:0 0 6px;opacity:.8;line-height:2">زبان خود را انتخاب کن<br>Choose your language<br>اختر لغتك</p>' +
@@ -603,7 +603,7 @@ async function boot() {
 /* فایل‌های بعدی خودکار لود می‌شن (اگه وجود نداشته باشن مشکلی نیست) */
 const MODS = ['/app4b.js', '/app4c.js', '/app4d.js', '/app4e.js', '/app4f.js', '/app4g.js', '/app4m.js', '/app4p.js', '/app4s.js'];
 const loadMods = () => Promise.all(MODS.map((src) => new Promise((res) => {
-  const s = document.createElement('script'); s.src = src + '?v=12'; s.async = false; s.onload = s.onerror = () => res(); document.head.appendChild(s);
+  const s = document.createElement('script'); s.src = src + '?v=13'; s.async = false; s.onload = s.onerror = () => res(); document.head.appendChild(s);
 })));
 Promise.race([loadMods(), new Promise((r) => setTimeout(r, 3000))]).then(boot);
 setTimeout(() => { const s = $('#splash'); if (s) s.classList.add('out'); }, 5000);

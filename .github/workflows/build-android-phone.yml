@@ -1,22 +1,38 @@
-name: Build SENParty Android (phone hosts network)
+name: Build ESMAIRO Party (Android)
+
 on:
+  push:
+    branches: [main, 'arena/**']
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  android-phone:
-    name: Android ${{ matrix.edition }}
+  android:
+    name: Main app · Android
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        edition: [free, pro]
-    env:
-      ED: ${{ matrix.edition }}
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with:
+          node-version: 20
+
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Icon tools + site address
+        run: |
+          npm install --no-audit --no-fund
+          node tools/patch-mobile-config.js
+
       - name: Phone server files
         run: |
           cd app-android
@@ -34,11 +50,13 @@ jobs:
           cd "$GITHUB_WORKSPACE/app-android/www/nodejs"
           /tmp/es/node_modules/.bin/esbuild localserver.js --target=node12 --platform=node --format=cjs --outfile=/tmp/ls12.js
           cp /tmp/ls12.js localserver.js
+
       - name: Slim phone server (fewer files, faster start)
         continue-on-error: true
         run: |
           cd "$GITHUB_WORKSPACE/app-android/www/nodejs"
-          rm -f site/admin4.html site/admin-app.json site/admin-icon.svg site/admin-sw.js
+          rm -f site/admin4.html site/admin-app.json site/admin-icon.svg site/admin-sw.js site/admin.html site/admin-favicon.ico
+          rm -f site/icons/admin-*.png
           [ -d node_modules/vazirmatn ] && find node_modules/vazirmatn -type f \( -name '*.ttf' -o -name '*.otf' -o -name '*.eot' -o -name '*.zip' \) -delete
           rm -rf /tmp/bt /tmp/bd
           mkdir -p /tmp/bt/node_modules
@@ -58,6 +76,7 @@ jobs:
             find node_modules -mindepth 1 -maxdepth 1 ! -name vazirmatn -exec rm -rf {} +
             echo "bundled OK"
           else echo "::warning::Bundle test failed. Keeping the normal server files."; tail -20 /tmp/bt.log || true; fi
+
       - name: Add phone plugins (Node, orientation, device)
         continue-on-error: true
         run: |
@@ -76,18 +95,20 @@ jobs:
             done
           fi
           exit 0
-      - name: Set edition (package name, app name, User-Agent marker, http links)
+
+      - name: Set app name and package
         run: |
           cd app-android
           cat > /tmp/ed.js <<'EOF'
-          const fs=require('fs'),c=JSON.parse(fs.readFileSync('capacitor.config.json','utf8')),ed=process.env.ED,ua='SEN'+ed.toUpperCase();
-          if(ed==='pro')c.appId='com.sen.party.pro';
+          const fs=require('fs'),c=JSON.parse(fs.readFileSync('capacitor.config.json','utf8'));
+          c.appId='com.sen.party';
           c.appName='ESMAIRO Party';
-          c.appendUserAgent=ua;
-          c.android=Object.assign({},c.android||{},{appendUserAgent:ua,allowMixedContent:true});
+          delete c.appendUserAgent;
+          if(c.android) delete c.android.appendUserAgent;
           fs.writeFileSync('capacitor.config.json',JSON.stringify(c,null,2));
           EOF
           node /tmp/ed.js
+
       - name: Add Android
         run: |
           cd app-android
@@ -99,6 +120,7 @@ jobs:
           if ! grep -q "RECORD_AUDIO" "$M"; then
             sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n    <application#' "$M"
           fi
+
       - name: Set app name on the phone (Persian and English)
         continue-on-error: true
         run: |
@@ -107,6 +129,7 @@ jobs:
           sed -i "s#<string name=\"app_name\">[^<]*</string>#<string name=\"app_name\">$EN</string>#;s#<string name=\"title_activity_main\">[^<]*</string>#<string name=\"title_activity_main\">$EN</string>#" values/strings.xml
           mkdir -p values-fa
           printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="app_name">%s</string>\n    <string name="title_activity_main">%s</string>\n</resources>\n' "$FA" "$FA" > values-fa/strings.xml
+
       - name: Keep phone network alive (foreground service)
         continue-on-error: true
         run: |
@@ -181,12 +204,20 @@ jobs:
           sed -i "s#<application#<uses-permission android:name=\"android.permission.FOREGROUND_SERVICE\" />\n    <uses-permission android:name=\"android.permission.FOREGROUND_SERVICE_SPECIAL_USE\" />\n    <uses-permission android:name=\"android.permission.POST_NOTIFICATIONS\" />\n    <uses-permission android:name=\"android.permission.WAKE_LOCK\" />\n    <uses-permission android:name=\"android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS\" />\n    <application#" "$M"
           sed -i "s#</application>#<service android:name=\"$PK.KeepAliveService\" android:exported=\"false\" android:foregroundServiceType=\"specialUse\"><property android:name=\"android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE\" android:value=\"local-network-server\" /></service></application>#" "$M"
           echo "keep-alive service added for $PK"
+
       - name: Set app version
         continue-on-error: true
         run: |
           cd app-android/android/app
           VC=$((GITHUB_RUN_NUMBER + 100)); VN="1.0.$GITHUB_RUN_NUMBER"
           sed -i "s/versionCode [0-9][0-9]*/versionCode $VC/;s/versionName \"[^\"]*\"/versionName \"$VN\"/" build.gradle
+
+      - name: Icons
+        run: |
+          RES="app-android/android/app/src/main/res"
+          node tools/gen-icons.js android "$RES" main
+          rm -f "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+
       - name: Signing (check secrets, decode keystore, add signingConfig)
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -211,26 +242,7 @@ jobs:
           console.log('signingConfig release added');
           EOF
           node /tmp/sign.js
-      - name: Make icons
-        continue-on-error: true
-        run: |
-          mkdir -p /tmp/ic && cd /tmp/ic
-          npm init -y > /dev/null
-          npm install sharp@0.33.5
-          cat > /tmp/ic/mk.js <<'EOF'
-          const sharp=require('sharp'),fs=require('fs'),path=require('path'),res=process.argv[2],svg=fs.readFileSync(process.argv[3]);
-          (async()=>{for(const [d,s] of Object.entries({mdpi:48,hdpi:72,xhdpi:96,xxhdpi:144,xxxhdpi:192})){
-          const dir=path.join(res,'mipmap-'+d);fs.mkdirSync(dir,{recursive:true});
-          const png=await sharp(svg,{density:384}).resize(s,s).png().toBuffer();
-          fs.writeFileSync(path.join(dir,'ic_launcher.png'),png);fs.writeFileSync(path.join(dir,'ic_launcher_foreground.png'),png);
-          const mask=Buffer.from('<svg width="'+s+'" height="'+s+'"><circle cx="'+(s/2)+'" cy="'+(s/2)+'" r="'+(s/2)+'"/></svg>');
-          fs.writeFileSync(path.join(dir,'ic_launcher_round.png'),await sharp(png).composite([{input:mask,blend:'dest-in'}]).png().toBuffer())}
-          console.log('icons ok')})().catch(e=>{console.error(e);process.exit(1)});
-          EOF
-          cd "$GITHUB_WORKSPACE/app-android"
-          RES="android/app/src/main/res"
-          NODE_PATH=/tmp/ic/node_modules node /tmp/ic/mk.js "$RES" ../public/icon.svg
-          rm -f "$RES/mipmap-anydpi-v26/ic_launcher.xml" "$RES/mipmap-anydpi-v26/ic_launcher_round.xml"
+
       - name: Build signed release APK
         env:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -261,20 +273,24 @@ jobs:
             ./gradlew clean
             ./gradlew assembleRelease
           fi
+
       - name: Verify APK signature and size
         run: |
           APK="app-android/android/app/build/outputs/apk/release/app-release.apk"
           [ -f "$APK" ] || { echo "::error::app-release.apk was not produced"; ls -la app-android/android/app/build/outputs/apk/release/ || true; exit 1; }
+          cp "$APK" "ESMAIRO-Party-Android.apk"
           AS=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          "$AS" verify --verbose --print-certs "$APK" | tee /tmp/sig.log
+          "$AS" verify --verbose --print-certs "ESMAIRO-Party-Android.apk" | tee /tmp/sig.log
           if grep -qi "Android Debug" /tmp/sig.log; then echo "::error::APK is signed with the DEBUG key, not your key"; exit 1; fi
-      - name: Upload signed APK
-        uses: actions/upload-artifact@v4
+          ls -l "ESMAIRO-Party-Android.apk" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
         with:
-          name: SENParty-android-${{ matrix.edition }}
-          path: app-android/android/app/build/outputs/apk/release/app-release.apk
+          name: ESMAIRO-Party-Android
+          path: ESMAIRO-Party-Android.apk
           if-no-files-found: error
           retention-days: 30
+
       - name: Remove keystore from runner
         if: always()
         run: rm -f app-android/android/app/release.jks

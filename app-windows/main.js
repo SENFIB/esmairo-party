@@ -1,4 +1,4 @@
-const { app, BrowserWindow, dialog, clipboard, Menu, ipcMain, shell, session } = require('electron');
+const { app, BrowserWindow, dialog, clipboard, Menu, ipcMain, shell, session, desktopCapturer } = require('electron');
 const os = require('os');
 const fs = require('fs');
 const path = require('path');
@@ -6,7 +6,12 @@ const http = require('http');
 const crypto = require('crypto');
 const { spawn, execFile } = require('child_process');
 const { startLocal } = require('./localserver');
-const SITE_URL = 'https://senparty.efmfib-1373.workers.dev';
+/* آدرس سایت از site.config.json (توسط ساخت خودکار کنار برنامه کپی می‌شود) */
+let SITE_URL = 'https://senparty.efmfib-1373.workers.dev';
+try {
+  const siteCfg = require('./site.config.json');
+  if (siteCfg && /^https:\/\/\S+$/i.test(String(siteCfg.site || ''))) SITE_URL = String(siteCfg.site).replace(/\/+$/, '');
+} catch (e) { /* آدرس پیش‌فرض بالا */ }
 const APP = 'ESMAIRO Party';
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.commandLine.appendSwitch('disable-features', 'WebRtcHideLocalIpsWithMdns');
@@ -255,6 +260,20 @@ async function showFF() {
     detail: 'ffmpeg: ' + (FF ? 'هست ✅\n' + FF : 'نیست ❌') + '\nروش پخش: زنده و بی‌درنگ (بدون ذخیره)',
   });
 }
+/* دکمهٔ اشتراک صفحه سایت را از منو هم می‌شود زد */
+function shareScreen() {
+  if (!win) return;
+  win.webContents
+    .executeJavaScript("(function(){var b=document.getElementById('cScr');if(b){b.click();return 'ok'}return 'no-room'})()", true)
+    .then((r) => {
+      if (r === 'no-room') dialog.showMessageBox(win, {
+        type: 'info', title: APP,
+        message: 'برای اشتراک صفحه اول وارد یک اتاق شو',
+        detail: 'بعد از ورود، دکمهٔ «🖥️ صفحه» کنار کنترل‌های پخش می‌آید. با F9 هم می‌شود.',
+      });
+    })
+    .catch(() => {});
+}
 function buildMenu() {
   const go = (m) => () => {
     switchMode(m).then((r) => {
@@ -269,6 +288,7 @@ function buildMenu() {
     { label: '🔄 تازه‌سازی', role: 'reload' },
     { label: '♻️ تازه‌سازی کامل', role: 'forcereload' },
     { label: '⛶ تمام‌صفحه', role: 'togglefullscreen' },
+    { label: '🖥️ اشتراک صفحه', accelerator: 'F9', click: shareScreen },
     { label: '🎧 وضعیت دوبله', click: showFF },
   ];
   if (local) base.push({ label: '📶 آدرس شبکه محلی', click: showAddr }, { label: '🔧 تشخیص', click: showDiag });
@@ -277,7 +297,7 @@ function buildMenu() {
 function makeWindow(url) {
   const opts = {
     width: 1250, height: 820, title: APP,
-    autoHideMenuBar: true, backgroundColor: '#07080d',
+    autoHideMenuBar: true, backgroundColor: '#040b18',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false },
   };
   const ic = path.join(__dirname, 'icon.png');
@@ -349,6 +369,34 @@ app.whenReady().then(async () => {
       if (!u) { try { u = wc.getURL(); } catch (e) { u = ''; } }
       return trusted(u);
     });
+    /* ───────── اشتراک‌گذاری صفحه (getDisplayMedia) ─────────
+       کروم/الکترون بدون این Handler اجازهٔ نمایش صفحه نمی‌دهد.
+       صفحهٔ اصلی نمایش داده می‌شود و در ویندوز صدای سیستم هم برداشته می‌شود. */
+    if (ses.setDisplayMediaRequestHandler) {
+      ses.setDisplayMediaRequestHandler(async (request, callback) => {
+        try {
+          /* فقط صفحه‌های خودمان اجازهٔ گرفتن تصویر دارند */
+          let o = '';
+          try { o = String((request && request.securityOrigin) || ''); } catch (e) { o = ''; }
+          if (o && !trusted(o)) return callback({});
+          let sources = await desktopCapturer.getSources({
+            types: ['screen'],
+            thumbnailSize: { width: 0, height: 0 },
+            fetchWindowIcons: false,
+          });
+          if (!sources || !sources.length) {
+            sources = await desktopCapturer.getSources({ types: ['window'], thumbnailSize: { width: 0, height: 0 } });
+          }
+          const src = sources && sources[0];
+          if (!src) return callback({});
+          const opts = { video: src };
+          if (process.platform === 'win32') opts.audio = 'loopback';
+          callback(opts);
+        } catch (err) {
+          try { callback({}); } catch (e2) {}
+        }
+      }, { useSystemPicker: false });
+    }
   } catch (e) {}
   getDevId();
   if (loadMode() === 'local') {

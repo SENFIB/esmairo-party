@@ -356,15 +356,15 @@ $('#membersBtn').onclick = () => { editing = ''; renderMembers(); SEN.openModal(
 const sty = document.createElement('style');
 sty.textContent =
 '#memList .mem{flex-wrap:wrap}' +
-'#memList .mrole{color:var(--gold,#d4a437);font-weight:700;font-size:11px}' +
-'#memList .mnick{color:var(--gold,#d4a437);font-size:12px}' +
+'#memList .mrole{color:var(--gold,#3b82f6);font-weight:700;font-size:11px}' +
+'#memList .mnick{color:var(--gold,#3b82f6);font-size:12px}' +
 '#memList .mact{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}' +
-'#memList .mbtn{padding:5px 10px;border-radius:9px;border:1px solid var(--line,#ffffff22);background:var(--card2,#1f1f29);color:var(--text,#fff);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}' +
+'#memList .mbtn{padding:5px 10px;border-radius:9px;border:1px solid var(--line,#ffffff22);background:var(--card2,#102441);color:var(--text,#fff);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}' +
 '#memList .mbtn.danger{color:#e5534b;border-color:#e5534b}' +
 '#memList .mnedit{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center}' +
-'#memList .mnedit input{flex:1;min-width:120px;padding:7px 9px;border-radius:9px;border:1px solid var(--line,#ffffff22);background:var(--card,#1b1b24);color:var(--text,#fff);font:inherit;font-size:13px}' +
+'#memList .mnedit input{flex:1;min-width:120px;padding:7px 9px;border-radius:9px;border:1px solid var(--line,#ffffff22);background:var(--card,#0b1a33);color:var(--text,#fff);font:inherit;font-size:13px}' +
 '#memList .mnhint{flex-basis:100%;font-size:11.5px;color:var(--muted,#999);line-height:1.7}' +
-'#chatLockBar{margin:6px 8px;padding:7px 12px;font-size:12.5px;line-height:1.7;border-radius:10px;background:rgba(255,170,0,.12);border:1px solid rgba(255,170,0,.35)}' +
+'#chatLockBar{margin:6px 8px;padding:7px 12px;font-size:12.5px;line-height:1.7;border-radius:10px;background:rgba(60,170,255,.12);border:1px solid rgba(60,170,255,.35)}' +
 '#chatLockBar[hidden],#chatLockBtn[hidden]{display:none!important}';
 document.head.appendChild(sty);
 applyLock();

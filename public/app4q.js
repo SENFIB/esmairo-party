@@ -429,7 +429,7 @@ function renderTiles() {
     + '#rxPanel[hidden],#emoPanel[hidden]{display:none!important}'
     + '#rxPanel button,#rxFsP button{border:0;background:none;font-size:28px;line-height:1.3;padding:6px 0;border-radius:12px;cursor:pointer;transition:transform .12s;color:inherit}'
     + '#rxPanel button:hover{background:var(--card2)}#rxPanel button:active,#rxFsP button:active{transform:scale(1.3)}#rxBtn{font-size:16px}'
-    + '#rxPanel button.rxOpt,#rxFsP button.rxOpt{grid-column:1/-1;font-size:12.5px;line-height:1.6;padding:7px 10px;text-align:start;border:1px solid rgba(255,215,130,.25);background:rgba(255,255,255,.06);border-radius:10px}'
+    + '#rxPanel button.rxOpt,#rxFsP button.rxOpt{grid-column:1/-1;font-size:12.5px;line-height:1.6;padding:7px 10px;text-align:start;border:1px solid rgba(155,217,255,.25);background:rgba(255,255,255,.06);border-radius:10px}'
     + '#rxPanel button.rxOpt:active,#rxFsP button.rxOpt:active{transform:none}'
     + '#rxLayer{position:fixed;z-index:500;pointer-events:none;overflow:hidden}'
     + '.rxf{position:absolute;bottom:6%;display:flex;flex-direction:column;align-items:center;animation:rxUp 2.6s ease-out forwards}'
@@ -437,13 +437,13 @@ function renderTiles() {
     + '.rxf small{font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:1px 7px;border-radius:9px;margin-top:2px;white-space:nowrap}'
     + '@keyframes rxUp{0%{opacity:0;transform:translateY(0) scale(.5)}12%{opacity:1;transform:translateY(-12px) scale(1.15)}100%{opacity:0;transform:translateY(-190px) scale(1)}}'
     /* دکمه و پنل واکنش داخل تمام‌صفحه */
-    + '#rxFs{position:absolute;right:10px;top:50%;margin-top:-22px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,215,130,.4);background:rgba(16,13,8,.72);color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;transition:opacity .35s,visibility .35s;-webkit-tap-highlight-color:transparent}'
+    + '#rxFs{position:absolute;right:10px;top:50%;margin-top:-22px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(155,217,255,.4);background:rgba(8,18,34,.72);color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;transition:opacity .35s,visibility .35s;-webkit-tap-highlight-color:transparent}'
     + '#rxFs.rxHide{opacity:0;visibility:hidden}'
-    + '#rxFsP{position:absolute;right:64px;top:50%;transform:translateY(-50%);z-index:61;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px;border-radius:16px;background:rgba(16,13,8,.94);border:1px solid rgba(255,215,130,.35);color:#fff;width:min(300px,calc(100% - 84px));max-height:calc(100% - 16px);overflow:auto;box-sizing:border-box}'
+    + '#rxFsP{position:absolute;right:64px;top:50%;transform:translateY(-50%);z-index:61;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px;border-radius:16px;background:rgba(8,18,34,.94);border:1px solid rgba(155,217,255,.35);color:#fff;width:min(300px,calc(100% - 84px));max-height:calc(100% - 16px);overflow:auto;box-sizing:border-box}'
     + '#rxFsP[hidden]{display:none!important}#rxFsP button{font-size:22px;padding:4px 0}'
     + '#stageWrap:not(.senFs) #rxFs,#stageWrap:not(.senFs) #rxFsP,#stageWrap:not(.senFs) #fsChatN{display:none!important}'
     + '#stageWrap.lockW .rxKeep,#stageWrap.lockW .rxKeep *{pointer-events:auto!important}'
-    + '#fsChatN{position:absolute;left:12px;bottom:12px;max-width:min(60%,420px);z-index:62;padding:5px 11px;border-radius:12px;background:rgba(16,13,8,.8);color:#fff;font-size:12px;line-height:1.5;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}'
+    + '#fsChatN{position:absolute;left:12px;bottom:12px;max-width:min(60%,420px);z-index:62;padding:5px 11px;border-radius:12px;background:rgba(8,18,34,.8);color:#fff;font-size:12px;line-height:1.5;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}'
     + '#fsChatN.on{opacity:1;transform:none}'
     + '#cFlip[hidden]{display:none!important}';
   document.head.appendChild(s);

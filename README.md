@@ -6,6 +6,11 @@
 فیلم یا موزیک را هم‌زمان ببینید و گوش بدهید؛ هر کس بتواند پخش، توقف یا جلو و عقب بزند، برای همه اعمال می‌شود.
 
 🌐 سایت: https://senparty.efmfib-1373.workers.dev/
+🛠️ پنل مدیریت: https://senparty.efmfib-1373.workers.dev/admin
+
+<p align="center">
+  <img src="docs/icon-preview.png" alt="ESMAIRO Party — آیکن برنامه و ادمین" width="820">
+</p>
 
 ---
 
@@ -62,6 +67,23 @@ SENParty یک «سینمای خانگی آنلاین» است. چند دوست �
 
 ---
 
+## 🎨 آیکن برنامه
+
+- **آیکن اصلی:** حباب گفتگوِ آبی با دکمهٔ پخش؛ یعنی «تماشا و گفتگو با هم».
+- **آیکن ادمین:** همان آیکن + یک آدمک در گوشهٔ پایین؛ یعنی «مدیر».
+- طرح کامل برداری است: `public/icon.svg` و `public/admin-icon.svg`.
+- همهٔ اندازه‌ها از همان دو فایل ساخته می‌شوند (وب، PWA، ویندوز `.ico` و اندروید `mipmap`):
+
+```bash
+npm install
+npm run icons          # همهٔ PNG/ICOهای وب
+npm run icons:preview  # ساخت docs/icon-preview.png
+node tools/gen-icons.js win app-windows main
+node tools/gen-icons.js android app-android/android/app/src/main/res main
+```
+
+---
+
 ## 🏗️ ساختار فنی (ساده)
 
 - **سرور:** Cloudflare Workers و Durable Objects (رایگان و دائمی). حساب‌ها، لایسنس‌ها، اتاق‌ها، هماهنگی اتصال WebRTC، پنل ادمین و بررسی پرداخت همه آنجاست.
@@ -76,8 +98,12 @@ SENParty/
 ├─ wrangler.jsonc         ← تنظیمات سرور، آدرس کیف پول، قیمت‌ها
 ├─ public/                ← خود سایت (app4.html، app4*.js، admin4.html)
 ├─ app-windows/           ← برنامهٔ ویندوز (Electron)
+├─ app-windows-admin/     ← برنامهٔ ویندوز ادمین (Electron)
 ├─ app-android/           ← برنامهٔ اندروید (Capacitor)
-└─ .github/workflows/     ← ساخت خودکار exe و apk
+├─ app-android-admin/     ← برنامهٔ اندروید ادمین (Capacitor)
+├─ site.config.json       ← تنها جای آدرس سایت (وب، ویندوز، اندروید و ادمین)
+├─ tools/gen-icons.js     ← ساخت همهٔ آیکن‌ها از دو فایل SVG
+└─ .github/workflows/     ← ساخت خودکار خروجی‌ها
 ```
 
 ---
@@ -99,12 +125,26 @@ SENParty/
 > ⚠️ هیچ رمز یا کلید خصوصی را داخل مخزن نگذارید. آدرس کیف پول عمومی است و مشکلی ندارد، ولی عبارت بازیابی (seed) و کلید خصوصی را هرگز در جایی ننویسید.
 
 ### ۲) ساخت برنامه‌ها (Actions)
-- **`Build SENParty Apps`** با هر تغییر در شاخهٔ `main` اجرا می‌شود. خروجی: برنامهٔ ویندوز (`SENParty-windows`) و APK آزمایشی.
-- **`Build SENParty Android (phone hosts network)`** دستی اجرا می‌شود (Run workflow). خروجی: APK امضاشدهٔ نهایی (`SENParty-android-phone`) با امکان ساخت شبکه روی گوشی، چرخش خودکار و هفتهٔ رایگان.
+
+با **هر Push** (روی `main` یا شاخه‌های `arena/**`) این چهار Workflow اجرا می‌شوند و **۵ خروجی** می‌سازند:
+
+| خروجی | فایل | Workflow |
+|---|---|---|
+| برنامهٔ اصلی اندروید | `ESMAIRO-Party-Android.apk` | `Build ESMAIRO Party (Android)` |
+| ادمین اندروید | `ESMAIRO-Party-Admin-Android.apk` | `Build ESMAIRO Party Admin (Windows + Android)` |
+| برنامهٔ اصلی ویندوز | `ESMAIRO-Party-Windows` | `Build ESMAIRO Party (Windows)` |
+| ادمین ویندوز | `ESMAIRO-Party-Admin-Windows` | `Build ESMAIRO Party Admin (Windows + Android)` |
+| نسخهٔ وب | `ESMAIRO-Party-Web.zip` | `Build ESMAIRO Party (Web)` |
+
+هر خروجی از تب **Actions** ← همان اجرا ← پایین صفحهٔ اجرا (Artifacts) قابل دانلود است. هر بار که کامیت می‌شود، هر پنج خروجی دوباره ساخته می‌شوند.
+
 - برای امضای اندروید این Secretها در GitHub لازم است: `ANDROID_KEYSTORE_BASE64`، `ANDROID_KEY_ALIAS`، `ANDROID_STORE_PASSWORD`، `ANDROID_KEY_PASSWORD`. فایل `upload.jks` و رمزش را جای امن نگه دارید، چون با گم‌شدنش دیگر نمی‌توان برنامه را به‌روزرسانی کرد.
+- اگر `CLOUDFLARE_API_TOKEN` (و در صورت نیاز `CLOUDFLARE_ACCOUNT_ID`) را هم به‌عنوان Secret بگذاری، نسخهٔ وب روی `main` خودکار روی Cloudflare Workers همان سرویس `senparty` منتشر می‌شود. نبودنش باعث خطا نمی‌شود؛ فقط انتشار انجام نمی‌شود.
 
 ### ۳) پنل ادمین
-آدرس `/admin` روی سایت. با `ADMIN_KEY` وارد شوید. از آنجا می‌توانید:
+آدرس درست پنل: **https://senparty.efmfib-1373.workers.dev/admin**
+(اگر `/admin.html` یا آدرس قدیمی را باز کنی، خودکار به همان `/admin` می‌رود.)
+با `ADMIN_KEY` وارد شوید. از آنجا می‌توانید:
 - کد فعال‌سازی بسازید،
 - کاربران را ببینید و روز اشتراک اضافه یا کم کنید،
 - سفارش‌های USDT را در تب «🧾 سفارش‌ها» ببینید و در صورت نیاز دستی تأیید کنید.
@@ -156,7 +196,7 @@ HandBrake، MKVToolNix، ffmpeg و VLC برای تبدیل و بررسی فای�
 **SENParty** is a free watch-party and listen-together app for 1–10 friends. Anyone in the room can play, pause or seek and it applies to everyone.
 
 - Modes: synced local file, direct link, live stream over WebRTC, and offline LAN/hotspot mode.
-- Apps: Windows (Electron) and Android (Capacitor), built by GitHub Actions. Server: Cloudflare Workers and Durable Objects.
+- Apps: main and admin, for Windows (Electron) and Android (Capacitor), built by GitHub Actions. Every push produces 5 downloads: main Android APK, admin Android APK, main Windows folder, admin Windows folder and a web zip. Server: Cloudflare Workers and Durable Objects.
 - UI languages: Persian, English, Arabic.
 - Subscription: activation codes from `/admin`, a 7-day free trial in the apps only, and USDT (TRC20) auto-checked payments for English and Arabic users. Persian users request a plan by email.
 - Extras: roles (admin and deputy), audio and subtitle track selection, 50+ music visual effects, lyrics, star-rating polls, a media library and a lock mode.

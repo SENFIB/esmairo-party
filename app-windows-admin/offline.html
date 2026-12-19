@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESMAIRO Party Admin</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; display: grid; place-items: center; padding: 26px;
+    color: #eaf4ff; font: 15px/1.9 Tahoma, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(900px 520px at 78% -12%, #1b5cff33, transparent 62%),
+      radial-gradient(760px 500px at -10% 112%, #35c5ff26, transparent 60%),
+      #04122b;
+  }
+  .card {
+    width: min(560px, 100%); padding: 26px; border-radius: 24px;
+    background: #082047cc; border: 1px solid #9ce6ff33;
+    box-shadow: 0 24px 70px #0009; backdrop-filter: blur(14px);
+  }
+  .brand { display: flex; align-items: center; gap: 13px; margin-bottom: 4px; }
+  .brand img { width: 58px; height: 58px; border-radius: 15px; box-shadow: 0 8px 24px #0007; }
+  .brand b { font-size: 20px; }
+  .brand small { display: block; color: #9fc4e8; font-weight: 400; font-size: 13px; }
+  h2 { margin: 12px 0 4px; font-size: 17px; }
+  p { margin: 0 0 14px; color: #a9c6e4; font-size: 13.5px; }
+  label { display: block; font-size: 12.5px; color: #8fb6dc; margin: 12px 0 6px; }
+  input {
+    width: 100%; padding: 12px 14px; border-radius: 13px; direction: ltr; text-align: left;
+    border: 1px solid #9ce6ff2e; background: #04152e; color: #eaf4ff; font: inherit; font-size: 14px;
+    outline: none;
+  }
+  input:focus { border-color: #4fb6ff; box-shadow: 0 0 0 3px #4fb6ff26; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  button {
+    cursor: pointer; font: inherit; font-weight: 700; padding: 11px 20px; border-radius: 13px;
+    border: 1px solid #9ce6ff2e; background: #0b2a54; color: #dcefff;
+  }
+  button.primary {
+    border: 0; color: #eaf9ff;
+    background: linear-gradient(135deg, #7ad9ff, #2f7bff 55%, #1a49c4);
+    box-shadow: 0 10px 26px #1d5bff4d;
+  }
+  .err { min-height: 20px; color: #ff9d9d; font-size: 12.5px; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <img src="icon.png" alt="">
+      <div>
+        <b>ESMAIRO Party Admin</b>
+        <small>پنل مدیریت</small>
+      </div>
+    </div>
+
+    <h2>اتصال به پنل برقرار نشد</h2>
+    <p>اینترنت را بررسی کن. اگر آدرس سایت عوض شده، آدرس جدید را اینجا بنویس؛ ذخیره می‌شود و دفعهٔ بعد هم استفاده می‌شود.</p>
+
+    <label for="site">آدرس سایت (بدون /admin)</label>
+    <input id="site" type="url" dir="ltr" spellcheck="false" placeholder="https://senparty.efmfib-1373.workers.dev">
+    <div class="err" id="err"></div>
+
+    <div class="row">
+      <button class="primary" id="go">ورود به پنل</button>
+      <button id="retry">تلاش دوباره</button>
+    </div>
+  </div>
+
+<script>
+  var q = new URLSearchParams(location.search);
+  var current = q.get('site') || (window.senAdmin ? window.senAdmin.current() : '') || 'https://senparty.efmfib-1373.workers.dev';
+  var err = q.get('err') || '';
+  var input = document.getElementById('site');
+  input.value = current;
+  if (err) document.getElementById('err').textContent = 'خطا: ' + err;
+
+  function clean(v) {
+    v = String(v || '').trim().replace(/\/+$/, '');
+    if (!/^https:\/\/\S+$/i.test(v)) return '';
+    return v;
+  }
+  function set(v) {
+    v = clean(v);
+    if (!v) { document.getElementById('err').textContent = 'آدرس باید با https:// شروع شود.'; return; }
+    if (window.senAdmin && window.senAdmin.save) {
+      window.senAdmin.save(v).then(function (r) {
+        if (r && r.err) document.getElementById('err').textContent = 'آدرس درست نیست.';
+      }).catch(function () { location.href = 'senadmin://set?u=' + encodeURIComponent(v); });
+      return;
+    }
+    location.href = 'senadmin://set?u=' + encodeURIComponent(v);
+  }
+  document.getElementById('go').onclick = function () { set(input.value); };
+  document.getElementById('retry').onclick = function () { set(input.value || current); };
+  input.onkeydown = function (e) { if (e.key === 'Enter') set(input.value); };
+  input.focus();
+  input.select();
+</script>
+</body>
+</html>

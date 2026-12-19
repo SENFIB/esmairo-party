@@ -696,7 +696,7 @@ function css(){
   s.textContent='.lb{padding:10px;display:flex;flex-direction:column;gap:10px}.lbTabs,.lbSeg,.lbBar{display:flex;gap:6px;flex-wrap:wrap}'+
   '.lbHead{font-weight:800;color:var(--gold);font-size:15px;padding:2px 2px 0}'+
   '.lb button{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 11px;cursor:pointer}'+
-  '.lb button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1200;border-color:transparent;font-weight:700}'+
+  '.lb button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#04162f;border-color:transparent;font-weight:700}'+
   '.lbTabs button,.lbSeg button{flex:1}.lb .sm{padding:3px 9px;flex:none}'+
   '.lbList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}'+
   '.lbIt,.lbF{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line)}'+
@@ -719,7 +719,7 @@ function css(){
   '.ftC p{margin:0}.ftC div{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.ftC div:empty{display:none}'+
   '.ftC button{flex:1;font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px;cursor:pointer}'+
   '.ftQ{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ftQ small{width:100%;margin:0;color:var(--muted)}.ftQ button{flex:1}'+
-  '.ftC button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1200;border-color:transparent;font-weight:700}';
+  '.ftC button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#04162f;border-color:transparent;font-weight:700}';
   document.head.appendChild(s);
 }
 function init(){
