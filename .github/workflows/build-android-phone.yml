@@ -207,7 +207,6 @@ jobs:
           echo "keep-alive service added for $PK"
 
       - name: Screen sharing (MediaProjection)
-        continue-on-error: true
         run: |
           cd app-android
           PK=$(node -p "require('./capacitor.config.json').appId")
@@ -226,8 +225,9 @@ jobs:
           fi
           grep -q "FOREGROUND_SERVICE_MEDIA_PROJECTION" "$M" || sed -i "s#<application#<uses-permission android:name=\"android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION\" />\n    <application#" "$M"
           grep -q "ScreenShareService" "$M" || sed -i "s#</application>#<service android:name=\"$PK.ScreenShareService\" android:exported=\"false\" android:foregroundServiceType=\"mediaProjection\" /></application>#" "$M"
-          echo "screen share ready for $PK"
-          grep -n "registerPlugin" "$D/MainActivity.java" || true
+          grep -q "registerPlugin(ScreenSharePlugin.class)" "$D/MainActivity.java" || { echo "::error::ScreenSharePlugin was not registered in MainActivity"; exit 1; }
+          ls -l "$D/ScreenSharePlugin.java" "$D/ScreenShareService.java"
+          echo "screen share plugin registered for $PK"
 
       - name: Set app version
         continue-on-error: true
@@ -296,6 +296,18 @@ jobs:
             set -e
             ./gradlew clean
             ./gradlew assembleRelease
+          fi
+
+      - name: Verify screen sharing is inside the APK
+        run: |
+          APK="app-android/android/app/build/outputs/apk/release/app-release.apk"
+          rm -rf /tmp/dex && mkdir -p /tmp/dex
+          unzip -o -q "$APK" 'classes*.dex' -d /tmp/dex || { echo "::error::cannot read the APK"; exit 1; }
+          ls -l /tmp/dex | head
+          if grep -alq "ScreenSharePlugin" /tmp/dex/*.dex; then
+            echo "screen share plugin is in the APK"
+          else
+            echo "::error::ScreenSharePlugin is missing from the APK"; exit 1
           fi
 
       - name: Verify APK signature and size
