@@ -206,6 +206,29 @@ jobs:
           sed -i "s#</application>#<service android:name=\"$PK.KeepAliveService\" android:exported=\"false\" android:foregroundServiceType=\"specialUse\"><property android:name=\"android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE\" android:value=\"local-network-server\" /></service></application>#" "$M"
           echo "keep-alive service added for $PK"
 
+      - name: Screen sharing (MediaProjection)
+        continue-on-error: true
+        run: |
+          cd app-android
+          PK=$(node -p "require('./capacitor.config.json').appId")
+          D=android/app/src/main/java/$(echo "$PK" | tr . /)
+          M=android/app/src/main/AndroidManifest.xml
+          SRC="$GITHUB_WORKSPACE/app-android/android-plugins"
+          [ -f "$SRC/ScreenSharePlugin.java" ] || { echo "::warning::ScreenShare sources missing."; exit 0; }
+          mkdir -p "$D"
+          for f in ScreenSharePlugin ScreenShareService; do
+            sed "s/__PK__/$PK/" "$SRC/$f.java" > "$D/$f.java"
+          done
+          if [ -f "$D/MainActivity.java" ]; then
+            grep -q "ScreenSharePlugin" "$D/MainActivity.java" || sed -i "s#super.onCreate(s);#registerPlugin(ScreenSharePlugin.class);\n              super.onCreate(s);#" "$D/MainActivity.java"
+          else
+            echo "::warning::MainActivity.java missing. Screen share plugin not registered."
+          fi
+          grep -q "FOREGROUND_SERVICE_MEDIA_PROJECTION" "$M" || sed -i "s#<application#<uses-permission android:name=\"android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION\" />\n    <application#" "$M"
+          grep -q "ScreenShareService" "$M" || sed -i "s#</application>#<service android:name=\"$PK.ScreenShareService\" android:exported=\"false\" android:foregroundServiceType=\"mediaProjection\" /></application>#" "$M"
+          echo "screen share ready for $PK"
+          grep -n "registerPlugin" "$D/MainActivity.java" || true
+
       - name: Set app version
         continue-on-error: true
         run: |

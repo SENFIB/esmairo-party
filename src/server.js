@@ -153,14 +153,14 @@ export default{
     const path=p==='/'?'/app4.html':(p==='/admin'||p==='/admin/')?'/admin/':p;
     /* کلید کشِ دارایی‌ها را با نسخهٔ ساخت عوض می‌کنیم تا HTML قدیمیِ کش‌شده سرو نشود */
     const au=new URL(path,url);
-    au.searchParams.set('__v','7');
+    au.searchParams.set('__v','9');
     const r=await env.ASSETS.fetch(new Request(au.toString(),req));
     const ct=r.headers.get('content-type')||'';
     if(ct.indexOf('text/html')>=0){
       const h=new Headers(r.headers);
       h.set('Cache-Control','no-store, max-age=0, must-revalidate');
       h.delete('ETag'); h.delete('Last-Modified'); h.delete('content-encoding'); h.delete('content-length');
-      h.set('x-sen-build','8');
+      h.set('x-sen-build','9');
       return new Response(r.body,{status:r.status,headers:h});
     }
     return r;

@@ -4,17 +4,25 @@ if (window.__senS) return; window.__senS = 1;
 const SEN = window.SEN; if (!SEN) return;
 const $ = (s) => document.querySelector(s);
 const T = (k, p) => SEN.t(k, p);
-/* گوشی: مرورگر داخلی اندروید و iOS اشتراک صفحه ندارند؛ دکمهٔ نمایش پنهان می‌شود (دیدن کار می‌کند) */
+/* گوشی: مرورگر داخلی اندروید و iOS اشتراک صفحه ندارند؛
+   در اپ اندروید یک پلاگین بومی (MediaProjection) این کار را انجام می‌دهد */
 const PH = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const CAP = () => {
+  const c = window.Capacitor;
+  if (!c || !c.Plugins || !c.Plugins.ScreenShare) return null;
+  try { if (typeof c.isPluginAvailable === 'function' && !c.isPluginAvailable('ScreenShare')) return null; } catch (e) {}
+  return c.Plugins.ScreenShare;
+};
+const NATIVE = !!CAP();
 /* فروش خاموش است؟ (سرور تاریخ پایان بسیار دور می‌دهد) */
 const subsOff = () => { const u = SEN.st.user; return !!u && u.exp > Date.now() + 2000 * 864e5; };
 SEN.addI18n({
-  fa: { 'sc.btn': '🖥️ صفحه', 'sc.stop': '⏹ توقف', 'sc.view': '👁 صفحه', 'sc.you': 'صفحهٔ تو برای بقیه نمایش داده می‌شود', 'sc.by': '{name} صفحهٔ خود را نمایش می‌دهد', 'sc.full': 'حداکثر ۴ نفر هم‌زمان می‌توانند صفحه نمایش بدهند', 'sc.nosup': 'این دستگاه نمایش صفحه را پشتیبانی نمی‌کند. با کامپیوتر (Chrome یا Edge) امتحان کن.', 'sc.insecure': 'این آدرس اجازهٔ نمایش صفحه نمی‌دهد (باید https یا همان دستگاه میزبان باشد).', 'sc.ended': 'نمایش صفحه تمام شد', 'sc.tap': 'برای شنیدن صدا روی تصویر بزن', 'sc.wait': 'در حال اتصال...', 'sc.fail': 'اتصال مستقیم برقرار نشد (شبکه‌ها اجازهٔ ارتباط مستقیم نمی‌دهند)', 'sc.pick': 'در پلن رایگان فقط یکی را می‌بینی؛ یکی را انتخاب کن (دیدن همه با Premium)' },
-  en: { 'sc.btn': '🖥️ Screen', 'sc.stop': '⏹ Stop', 'sc.view': '👁 Screen', 'sc.you': 'Your screen is being shown to everyone', 'sc.by': '{name} is sharing their screen', 'sc.full': 'Up to 4 people can share their screen at once', 'sc.nosup': 'This device cannot share its screen. Try a computer (Chrome or Edge).', 'sc.insecure': 'This address does not allow screen sharing (it must be https, or the host device itself).', 'sc.ended': 'Screen sharing ended', 'sc.tap': 'Tap the picture to hear the sound', 'sc.wait': 'Connecting...', 'sc.fail': 'Direct connection failed (the networks do not allow it)', 'sc.pick': 'On the free plan you watch one at a time; pick one (Premium shows all)' },
-  ar: { 'sc.btn': '🖥️ الشاشة', 'sc.stop': '⏹ إيقاف', 'sc.view': '👁 الشاشة', 'sc.you': 'شاشتك تُعرض للجميع الآن', 'sc.by': '{name} يعرض شاشته', 'sc.full': 'يمكن لـ 4 أشخاص كحد أقصى عرض شاشاتهم معًا', 'sc.nosup': 'هذا الجهاز لا يدعم مشاركة الشاشة. جرّب الكمبيوتر (Chrome أو Edge).', 'sc.insecure': 'هذا العنوان لا يسمح بمشاركة الشاشة (يجب أن يكون https أو جهاز المضيف نفسه).', 'sc.ended': 'انتهت مشاركة الشاشة', 'sc.tap': 'اضغط على الصورة لسماع الصوت', 'sc.wait': 'جارٍ الاتصال...', 'sc.fail': 'تعذّر الاتصال المباشر (الشبكات لا تسمح به)', 'sc.pick': 'في الخطة المجانية تشاهد واحدًا فقط؛ اختر واحدًا (Premium يعرض الكل)' },
+  fa: { 'sc.btn': '🖥️ صفحه', 'sc.stop': '⏹ توقف', 'sc.view': '👁 صفحه', 'sc.you': 'صفحهٔ تو برای بقیه نمایش داده می‌شود', 'sc.by': '{name} صفحهٔ خود را نمایش می‌دهد', 'sc.full': 'حداکثر ۴ نفر هم‌زمان می‌توانند صفحه نمایش بدهند', 'sc.nosup': 'این دستگاه نمایش صفحه را پشتیبانی نمی‌کند. با کامپیوتر (Chrome یا Edge) امتحان کن.', 'sc.insecure': 'این آدرس اجازهٔ نمایش صفحه نمی‌دهد (باید https یا همان دستگاه میزبان باشد).', 'sc.ended': 'نمایش صفحه تمام شد', 'sc.tap': 'برای شنیدن صدا روی تصویر بزن', 'sc.wait': 'در حال اتصال...', 'sc.fail': 'اتصال مستقیم برقرار نشد (شبکه‌ها اجازهٔ ارتباط مستقیم نمی‌دهند)', 'sc.pick': 'در پلن رایگان فقط یکی را می‌بینی؛ یکی را انتخاب کن (دیدن همه با Premium)', 'sc.starting': 'در حال آماده‌سازی اشتراک صفحه…', 'sc.allow': 'اجازهٔ ضبط صفحه را بده تا نمایش شروع شود' },
+  en: { 'sc.btn': '🖥️ Screen', 'sc.stop': '⏹ Stop', 'sc.view': '👁 Screen', 'sc.you': 'Your screen is being shown to everyone', 'sc.by': '{name} is sharing their screen', 'sc.full': 'Up to 4 people can share their screen at once', 'sc.nosup': 'This device cannot share its screen. Try a computer (Chrome or Edge).', 'sc.insecure': 'This address does not allow screen sharing (it must be https, or the host device itself).', 'sc.ended': 'Screen sharing ended', 'sc.tap': 'Tap the picture to hear the sound', 'sc.wait': 'Connecting...', 'sc.fail': 'Direct connection failed (the networks do not allow it)', 'sc.pick': 'On the free plan you watch one at a time; pick one (Premium shows all)', 'sc.starting': 'Preparing screen sharing…', 'sc.allow': 'Allow screen capture to start sharing' },
+  ar: { 'sc.btn': '🖥️ الشاشة', 'sc.stop': '⏹ إيقاف', 'sc.view': '👁 الشاشة', 'sc.you': 'شاشتك تُعرض للجميع الآن', 'sc.by': '{name} يعرض شاشته', 'sc.full': 'يمكن لـ 4 أشخاص كحد أقصى عرض شاشاتهم معًا', 'sc.nosup': 'هذا الجهاز لا يدعم مشاركة الشاشة. جرّب الكمبيوتر (Chrome أو Edge).', 'sc.insecure': 'هذا العنوان لا يسمح بمشاركة الشاشة (يجب أن يكون https أو جهاز المضيف نفسه).', 'sc.ended': 'انتهت مشاركة الشاشة', 'sc.tap': 'اضغط على الصورة لسماع الصوت', 'sc.wait': 'جارٍ الاتصال...', 'sc.fail': 'تعذّر الاتصال المباشر (الشبكات لا تسمح به)', 'sc.pick': 'في الخطة المجانية تشاهد واحدًا فقط؛ اختر واحدًا (Premium يعرض الكل)', 'sc.starting': 'جارٍ تحضير مشاركة الشاشة…', 'sc.allow': 'اسمح بتسجيل الشاشة لبدء العرض' },
 });
 /* list = من صفحه نشان می‌دهد؛ pcs = اتصال‌های من به بینندگان (وقتی خودم نشان می‌دهم)؛ vs = اتصال‌های من به نمایش‌دهنده‌ها */
-let myId = '', stream = null, list = [], sel = '', aud = '', hidden = false, iceC = null, iceT = 0;
+let myId = '', stream = null, list = [], sel = '', aud = '', hidden = false, iceC = null, iceT = 0, nativeStop = null;
 const pcs = {}, vs = {};
 const sig = (to, d) => SEN.send({ t: 'ssig', to, d });
 const others = () => list.filter((x) => x.id !== myId);
@@ -120,7 +128,7 @@ function mount() {
 function upd() {
   btn.textContent = stream ? T('sc.stop') : T('sc.btn');
   btn.classList.toggle('on', !!stream); btn.classList.toggle('red', !!stream);
-  btn.style.display = (PH && !stream) ? 'none' : '';
+  btn.style.display = (PH && !NATIVE && !stream) ? 'none' : '';
   const n = others().length;
   btnV.style.display = n ? '' : 'none';
   btnV.textContent = T('sc.view') + (n > 1 ? ' ' + n : '');
@@ -170,14 +178,99 @@ async function serve(id) {
   await pc.setLocalDescription(await pc.createOffer());
   sig(id, { k: 'offer', r: 's', sdp: pc.localDescription });
 }
+/* اشتراک صفحه در اپ اندروید: فریم‌های MediaProjection → canvas → captureStream */
+async function startNativeStream() {
+  const P = CAP();
+  if (!P) return null;
+  const cv = document.createElement('canvas');
+  cv.width = 720; cv.height = 1280;
+  const c2 = cv.getContext('2d');
+  const img = new Image();
+  let busy = false, ready = false, me = false;
+  let fh = null, sh = null;
+  const draw = (ev) => {
+    const d = ev && ev.d;
+    if (!d || busy) return;
+    busy = true;
+    img.onload = () => {
+      try {
+        if (img.naturalWidth && img.naturalHeight && (cv.width !== img.naturalWidth || cv.height !== img.naturalHeight)) {
+          cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+        }
+        c2.drawImage(img, 0, 0, cv.width, cv.height);
+        ready = true;
+      } catch {}
+      busy = false;
+    };
+    img.onerror = () => { busy = false; };
+    img.src = 'data:image/jpeg;base64,' + d;
+  };
+  try {
+    fh = await P.addListener('frame', draw);
+    sh = await P.addListener('stopped', () => { if (!me && stream) stop(); });
+    await P.start();
+  } catch (e) {
+    try { if (fh) fh.remove(); } catch {}
+    try { if (sh) sh.remove(); } catch {}
+    return null;
+  }
+  const t0 = Date.now();
+  while (!ready && Date.now() - t0 < 6000) await new Promise((r) => setTimeout(r, 100));
+  if (!ready) {
+    try { await P.stop(); } catch {}
+    try { if (fh) fh.remove(); } catch {}
+    try { if (sh) sh.remove(); } catch {}
+    return null;
+  }
+  const st = cv.captureStream(8);
+  return {
+    stream: st,
+    stop: async () => {
+      me = true;
+      try { if (fh) fh.remove(); } catch {}
+      try { if (sh) sh.remove(); } catch {}
+      try { await P.stop(); } catch {}
+      try { st.getTracks().forEach((t) => t.stop()); } catch {}
+    },
+  };
+}
 async function start() {
   if (!SEN.st.room || stream) return;
   if (!SEN.premium()) { SEN.needPrem('host'); return; }
   if (list.length >= 4) { SEN.toast(T('sc.full')); return; }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) { SEN.toast(T(window.isSecureContext === false ? 'sc.insecure' : 'sc.nosup'), 5000); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+    if (NATIVE) {
+      SEN.toast(T('sc.starting'), 2500);
+      const nat = await startNativeStream();
+      if (!nat) { SEN.toast(T('sc.nosup'), 5000); return; }
+      stream = nat.stream;
+      nativeStop = nat.stop;
+      const nvt = stream.getVideoTracks ? stream.getVideoTracks()[0] : null;
+      if (nvt) nvt.onended = () => stop();
+      upd();
+      SEN.send({ t: 'scr-start' });
+      return;
+    }
+    SEN.toast(T(window.isSecureContext === false ? 'sc.insecure' : 'sc.nosup'), 5000);
+    return;
+  }
   let s;
   try { s = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 24, max: 30 } }, audio: true }); }
-  catch (e) { if (!e || e.name !== 'NotAllowedError') SEN.toast(T('sc.nosup'), 5000); return; }
+  catch (e) {
+    if (!e || e.name !== 'NotAllowedError') {
+      if (NATIVE) {
+        const nat = await startNativeStream();
+        if (nat) {
+          stream = nat.stream; nativeStop = nat.stop;
+          const t2 = stream.getVideoTracks ? stream.getVideoTracks()[0] : null;
+          if (t2) t2.onended = () => stop();
+          upd(); SEN.send({ t: 'scr-start' }); return;
+        }
+      }
+      SEN.toast(T('sc.nosup'), 5000);
+    }
+    return;
+  }
   stream = s;
   const vt = s.getVideoTracks()[0];
   if (vt) vt.onended = () => stop();
@@ -185,6 +278,7 @@ async function start() {
   SEN.send({ t: 'scr-start' });
 }
 function stopLocal() {
+  if (nativeStop) { const f = nativeStop; nativeStop = null; try { f(); } catch {} }
   Object.keys(pcs).forEach(closeP);
   if (stream) { try { stream.getTracks().forEach((t) => t.stop()); } catch {} stream = null; }
   upd();
