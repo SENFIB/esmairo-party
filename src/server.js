@@ -150,8 +150,20 @@ export default{
       if(p==='/ws')return await wsEntry(req,env,url);
       if(p.startsWith('/api/'))return await api(req,env,url);
     }catch(e){return json({err:'server',msg:String((e&&e.message)||e)},500)}
-    const path=p==='/'?'/app4':(p==='/admin'||p==='/admin/')?'/admin4':p;
-    return env.ASSETS.fetch(new Request(new URL(path,url).toString(),req));
+    const path=p==='/'?'/app4.html':(p==='/admin'||p==='/admin/')?'/admin4.html':p;
+    /* کلید کشِ دارایی‌ها را با نسخهٔ ساخت عوض می‌کنیم تا HTML قدیمیِ کش‌شده سرو نشود */
+    const au=new URL(path,url);
+    au.searchParams.set('__v','5');
+    const r=await env.ASSETS.fetch(new Request(au.toString(),req));
+    const ct=r.headers.get('content-type')||'';
+    if(ct.indexOf('text/html')>=0){
+      const h=new Headers(r.headers);
+      h.set('Cache-Control','no-store, max-age=0, must-revalidate');
+      h.delete('ETag'); h.delete('Last-Modified'); h.delete('content-encoding'); h.delete('content-length');
+      h.set('x-sen-build','6');
+      return new Response(r.body,{status:r.status,headers:h});
+    }
+    return r;
   },
 };
 export class AuthDO{
